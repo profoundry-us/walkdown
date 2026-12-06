@@ -183,6 +183,17 @@ screens:
       - pin.save
       - pin.cancel
 
+  # Topher, 2026-12-05. Designed before it is built; no design yet, so no app.
+  - id: pin-unanchored
+    title: "A pin on an element with no anchor"
+    prototype: null
+    anchors:
+      - pin.hover
+      - pin.target
+      - pin.lost
+      - pin.note
+      - pin.save
+
   # 0.5.0, ADR 0015. Designed before it is built; no build yet, so no app.
   - id: design-version-switch
     title: "The design side offers a proposed version beside the accepted one"

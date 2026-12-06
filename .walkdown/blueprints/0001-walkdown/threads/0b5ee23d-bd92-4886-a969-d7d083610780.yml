@@ -1,0 +1,29 @@
+id: n-0656
+uuid: 0b5ee23d-bd92-4886-a969-d7d083610780
+kind: note
+reason: request
+author: agent
+created: 2026-12-06T00:27:23.524Z
+anchor:
+  screen: pin-unanchored
+status: addressed
+body: "Draw pin mode on an element with no anchor, for rules
+  embed.pin.hover-shows-what-you-will-mark, embed.pin.records-the-element and
+  embed.pin.lost-element-says-so. Four states of one page. Hovering an anchored
+  element, as today, with a small name beside it. Hovering an element with no
+  anchor: a dashed outline and a name that gives its kind and the first words of
+  its text. The pin form open on that element, naming it where it now says
+  pinned by position. A saved pin whose element is gone, saying so in its
+  tooltip."
+replies:
+  - author: agent
+    created: 2026-12-06T00:31:55Z
+    body: agent named /drafts/pin-unanchored.html as the version this request
+      proposes, in place of none.
+  - author: agent
+    created: 2026-12-06T00:31:55Z
+    body: "Drawn: prototype/drafts/pin-unanchored.html. The pin form is open on a
+      paragraph with no anchor and names it by its kind and first words. Four
+      smaller states below show both hovers, the saved pin, and the pin after
+      its paragraph is gone."
+proposes: /drafts/pin-unanchored.html

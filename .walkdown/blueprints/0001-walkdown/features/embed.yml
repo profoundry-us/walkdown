@@ -382,6 +382,74 @@ stories:
             - "`walkdown threads show` prints the same pair, with a dash for a half not given, and says when a note was reopened from a redline"
           statement_hash: sha256:8d45dfbf1888
 
+      - id: embed.pin.hover-shows-what-you-will-mark
+        origin: walkdown
+        created_at: 2026-12-05
+        verify: [checks]
+        signoff: [eng, product]
+        statement: In pin mode, hovering outlines the element a click would mark and names it, whether or not it carries an anchor.
+        because: A reviewer should see what a pin will be on before placing it, and most of a design has no anchor.
+        history: "Topher, 2026-12-05. Until then only an anchored element was outlined, and a click anywhere else pinned a bare position."
+        screens: [pin-unanchored]
+        steps:
+          given:
+            - Pin mode on, viewing the screen `pin-unanchored`
+          when:
+            - Hover an element inside an anchor, then one with no anchor above it, then walkdown's own bar
+          then:
+            - Inside an anchor, the anchored element is outlined as before, and anchor `pin.hover` names the anchor
+            - With no anchor above it, the innermost element under the cursor is outlined with a dashed line, unlike an anchored one
+            - There `pin.hover` names the kind of element and the first words of its text, and says it has no anchor
+            - The name stays clear of the cursor and inside the window
+            - Nothing of walkdown's own is outlined or named
+            - Leaving pin mode removes the outline and the name
+          statement_hash: sha256:adcd95da0585
+
+      - id: embed.pin.records-the-element
+        origin: walkdown
+        created_at: 2026-12-05
+        verify: [checks]
+        signoff: [eng, product]
+        statement: A pin placed on an element with no anchor records that element with the spot, and says what it is on wherever the pin is shown.
+        because: A position says where a reviewer clicked and not what they meant, and it points at something else once the page moves.
+        history: "Topher, 2026-12-05. An unanchored pin kept its position, surface and viewport, and its form said it was pinned by position."
+        screens: [pin-unanchored, thread-panel]
+        steps:
+          given:
+            - Pin mode on, viewing the screen `pin-unanchored`
+          when:
+            - Click an element with no anchor above it, write a note and save it
+            - Then make the page taller above that element and load it again
+          then:
+            - The form's anchor `pin.target` names the element as the hover did, where it used to say the pin was by position
+            - "The saved thread keeps a path to the element, its kind, the first words of its text and the spot within it, beside the position"
+            - It keeps no value typed into a field
+            - The pin's tooltip and the thread's `thread.provenance` say what the pin is on, and so does `walkdown threads show`
+            - After the page grows, the pin is drawn on the same element, at the same spot within it
+            - A pin placed on an anchored element is recorded as it was
+          statement_hash: sha256:2d96892b13d4
+
+      - id: embed.pin.lost-element-says-so
+        origin: walkdown
+        created_at: 2026-12-05
+        verify: [checks]
+        signoff: [eng, product]
+        statement: A pin whose recorded element is no longer on the page says so, and never moves to another element.
+        because: A path into a page is a guess that a redrawn design can break, and a pin that silently points elsewhere misleads whoever reads it.
+        history: "Topher, 2026-12-05."
+        screens: [pin-unanchored, thread-panel]
+        steps:
+          given:
+            - A pin on an element with no anchor, on the screen `pin-unanchored`
+          when:
+            - The element is removed from the page, or its text changes so the path finds a different one
+          then:
+            - The pin is drawn at the position it was placed
+            - Its tooltip, anchor `pin.lost`, says what it was on and that the element is no longer there
+            - The thread's `thread.provenance` says the same
+            - When the element comes back, the pin is drawn on it again and says nothing of the kind
+          statement_hash: sha256:24a6496e2002
+
   - id: embed.threads
     title: A thread you can read at a glance
     statement: As a reviewer opening a pin, I want the note itself - not a wall of provenance and instructions I have to read past.
