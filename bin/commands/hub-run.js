@@ -319,7 +319,8 @@ async function start(args) {
   if (!r.apps.length) return;
   if (r.up) {
     console.log('Waiting for each app to answer at its port...');
-    for (const a of r.apps) console.log(`  ${a.name.padEnd(12)}up at ${a.port}`);
+    for (const a of r.apps)
+      console.log(`  ${a.name.length >= 12 ? `${a.name} ` : a.name.padEnd(12)}up at ${a.port}`);
     console.log(`${label} is up after ${after(r.waitedMs)}.`);
     console.log(dim(`To stop it: walkdown hub stop --project ${word(label)}`));
     return;

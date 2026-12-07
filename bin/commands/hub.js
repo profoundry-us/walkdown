@@ -134,7 +134,7 @@ async function list(args) {
   console.log(HEADER);
   for (const p of shown) {
     console.log('');
-    console.log(`${p.name.padEnd(14)}${tilde(p.folder ?? '')}`.trimEnd());
+    console.log(`${padName(p.name, 14)}${tilde(p.folder ?? '')}`.trimEnd());
     console.log(`  range       ${p.range ? spanText(p.range) : 'none yet'}`);
     if (!p.apps.length) {
       console.log(
@@ -217,7 +217,7 @@ async function ports(args) {
     ),
   );
   for (const r of ranges) {
-    console.log(`${r.project.padEnd(14)}${`${r.first} to ${r.last}`}`);
+    console.log(`${padName(r.project, 14)}${`${r.first} to ${r.last}`}`);
     const apps = appsOf(r.project);
     for (const a of apps) {
       const own = a.place === null;
@@ -235,7 +235,7 @@ async function ports(args) {
     if (!project.apps.length) console.log('  no apps yet');
   }
   for (const p of projects.filter((x) => !x.range && x.apps.length)) {
-    console.log(`${p.name.padEnd(14)}no range yet`);
+    console.log(`${padName(p.name, 14)}no range yet`);
     for (const a of appsOf(p.name))
       console.log(row(2, a.app, a.port, a.state, a.listening ? a.usedBy : null, 'its own port'));
   }
@@ -566,7 +566,7 @@ function appList(args) {
         a.place === null
           ? 'its own port'
           : `place ${a.place}${p.range ? ` of ${spanText(p.range)}` : ''}`;
-      console.log(`    ${a.name.padEnd(12)}${String(a.port ?? '-').padEnd(7)}${where}`);
+      console.log(`    ${padName(a.name, 12)}${String(a.port ?? '-').padEnd(7)}${where}`);
     }
   }
 }
@@ -724,7 +724,7 @@ function claim(args) {
   if (!done) return;
   const entries = Object.entries(done.ports);
   console.log(`Ports for ${tilde(folder)}, from ${label}'s pool:`);
-  for (const [app, port] of entries) console.log(`  ${app.padEnd(12)}${port}`);
+  for (const [app, port] of entries) console.log(`  ${padName(app, 12)}${port}`);
   const last = Math.max(...entries.map(([, p]) => p));
   const project = hub.projects().find((p) => p.name === label);
   for (const c of hub.claims()) {
