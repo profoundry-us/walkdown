@@ -1,0 +1,23 @@
+{
+  "run_id": "2026-12-07T05-49-00Z-local-01",
+  "created": "2026-12-07T05:49:00Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "f405af4b-dirty",
+  "note": "ADR 0019 changed the rule; its build and its screen's new design are in hand the same night.",
+  "spec_hash": "sha256:0505fa84eb70",
+  "results": [
+    {
+      "rule": "locations.answer.serve-starts-anywhere",
+      "status": "blocked",
+      "statement_hash": "sha256:803303b5f609",
+      "evidence": [
+        "bin/commands/serve.js",
+        "prototype-cli/screens/serve-anywhere.html"
+      ],
+      "reasoning": "Blocked, not judged: the rule changed on 2026-12-06 for ADR 0019, so a serve started with no flags inside a registered project prefers no blueprint. bin/commands/serve.js still makes that project's blueprint the default, and the accepted serve-anywhere screen still says so. The new design is requested in n-0683 and the build follows it tonight; the rule is judged again once both exist."
+    }
+  ]
+}

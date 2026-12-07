@@ -30,4 +30,9 @@ replies:
       --first 6100, because ADR 0012 makes it a noun and then a verb. The
       refusal's example command is walkdown hub range set --project <name>
       --first 6100. It exits 2.
+  - author: agent
+    created: 2026-12-07T05:51:10Z
+    body: Redrawn with the command walkdown hub range set. Each sentence of the
+      refusal has its own line, and the example is walkdown hub range set
+      --project <name> --first 6100. It exits 2.
 proposes: /drafts/hub-write-needs-project.html

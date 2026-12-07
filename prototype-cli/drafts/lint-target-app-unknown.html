@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- DESIGN DRAFT: lint-target-app-unknown -->
 <!-- Drawn by the design agent for request n-0674. Not yet accepted. -->
-<!-- Intent: lint warns that the local target of checkout names the app web and this machine has no app named web for shop, gives the walkdown hub app command that declares one, counts it as a warning, and still exits 0. -->
+<!-- Intent: lint warns that checkout's local target names the app web and this machine has none for shop. Where shop has a range it gives the `hub app add` command; below, where shop has no range, it gives `hub range set` first and the app command after it. Each counts one warning and exits 0. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -35,7 +35,19 @@
     <div class="ln"></div>
     <div class="ln">WARNINGS</div>
     <div data-testid="cli.lint.warnings">
-      <div class="ln">  ⚠ [hub] checkout/spec.yml › runner.targets.local: the target names the app `web`, and this machine has no app named web for shop — declare it with `walkdown hub app --project shop --name web --place 0` (or `--port &lt;port&gt;` for an app that keeps a port of its own)</div>
+      <div class="ln">  ⚠ [hub] checkout/spec.yml › runner.targets.local: the target names the app `web`, and this machine has no app named web for shop — declare it with `walkdown hub app add --project shop --name web --place 0`</div>
+    </div>
+    <div class="ln"></div>
+    <div class="ln" data-testid="cli.lint.summary">✓ 9 rules, 6 screens, 21 anchors, 2 threads, 3 runs — 0 errors, 1 warning(s)</div>
+    <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
+    <div class="ln"></div>
+    <div class="ln"><span class="dim"># On a machine where shop has no range</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown lint</div>
+    <div class="ln">walkdown lint — ~/.walkdown/projects/shop/blueprints/checkout</div>
+    <div class="ln"></div>
+    <div class="ln">WARNINGS</div>
+    <div data-testid="cli.lint.warnings">
+      <div class="ln">  ⚠ [hub] checkout/spec.yml › runner.targets.local: the target names the app `web`, and this machine has no app named web for shop. shop has no range yet — give it one with `walkdown hub range set --project shop --first 6100`, then declare the app with `walkdown hub app add --project shop --name web --place 0`</div>
     </div>
     <div class="ln"></div>
     <div class="ln" data-testid="cli.lint.summary">✓ 9 rules, 6 screens, 21 anchors, 2 threads, 3 runs — 0 errors, 1 warning(s)</div>

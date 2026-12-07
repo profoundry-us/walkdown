@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- DESIGN DRAFT: serve-hub -->
 <!-- Drawn by the design agent for request n-0657. Not yet accepted. -->
-<!-- Intent: walkdown serve with no flags says it is this machine's hub on 4700, lists every registered blueprint at its own host name with none marked default, and keeps running; the same command given --blueprint and --port is shown below as an ordinary server with a default. -->
+<!-- Intent: walkdown serve with no flags, run inside ~/code/shop, is this machine's hub on 4700 and lists every registered blueprint at its own host name with none marked default; a serve given --blueprint and --port 6190 is shown below as an ordinary server whose list marks one default. The list gives each blueprint's address in place of its home folder, and its home is kept on the dim line under it. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -31,27 +31,31 @@
   <div class="term">
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown serve</div>
-    <div class="ln" data-testid="cli.serve.hub">walkdown serve is this machine's hub, listening on port 4700. It prefers no blueprint.</div>
+    <div class="ln" data-testid="cli.serve.hub">walkdown serve is this machine's hub, answering on port 4700. It prefers no blueprint.</div>
     <div class="ln">Every blueprint registered on this machine (3), each at an address of its own:</div>
     <div data-testid="cli.serve.blueprint">
       <div class="ln">  0001-sp-checkout  shop  http://0001-sp-checkout.walkdown.localhost:4700/</div>
+      <div class="ln"><span class="dim">      ~/.walkdown/projects/shop/blueprints/checkout</span></div>
       <div class="ln">  0002-sp-search    shop  http://0002-sp-search.walkdown.localhost:4700/</div>
+      <div class="ln"><span class="dim">      ~/.walkdown/projects/shop/blueprints/search</span></div>
       <div class="ln">  0003-bl-posts     blog  http://0003-bl-posts.walkdown.localhost:4700/</div>
+      <div class="ln"><span class="dim">      ~/.walkdown/projects/blog/blueprints/posts</span></div>
     </div>
     <div class="ln"><span class="dim">  No blueprint is the default. A page that names none shows this list, and you choose one.</span></div>
     <div class="ln">  review:  http://localhost:4700/</div>
-    <div class="ln">  ports, apps and commands:  http://localhost:4700/hub/</div>
+    <div class="ln">  ports, apps and commands:  http://hub.walkdown.localhost:4700/hub/</div>
     <div class="ln">  in your app:  &lt;script src="http://localhost:4700/embed.js" data-walkdown data-bp="&lt;id&gt;"&gt;&lt;/script&gt;</div>
     <div class="ln"><span class="dim">  Ctrl-C to stop</span></div>
     <div class="ln">^C</div>
     <div class="ln"></div>
-    <div class="ln"><span class="dim"># For comparison: given --blueprint and --port, a serve is an app like any other and not the hub</span></div>
-    <div class="ln prompt"><b>~/code/shop $</b> walkdown serve --blueprint checkout --port 4790</div>
-    <div class="ln">walkdown serve on port 4790. This is not the machine's hub.</div>
+    <div class="ln"><span class="dim"># For comparison: given --blueprint, a serve is an app like any other, not the hub.</span></div>
+    <div class="ln"><span class="dim"># It takes its port from shop's range.</span></div>
+    <div class="ln prompt"><b>~/code/shop $</b> walkdown serve --blueprint checkout --port 6190</div>
+    <div class="ln">walkdown serve on port 6190. This is not the machine's hub.</div>
     <div class="ln">Every blueprint registered on this machine (3), each at an address of its own:</div>
-    <div class="ln">  0001-sp-checkout  shop  http://0001-sp-checkout.walkdown.localhost:4790/  (default)</div>
-    <div class="ln">  0002-sp-search    shop  http://0002-sp-search.walkdown.localhost:4790/</div>
-    <div class="ln">  0003-bl-posts     blog  http://0003-bl-posts.walkdown.localhost:4790/</div>
+    <div class="ln">  0001-sp-checkout  shop  http://0001-sp-checkout.walkdown.localhost:6190/  (default)</div>
+    <div class="ln">  0002-sp-search    shop  http://0002-sp-search.walkdown.localhost:6190/</div>
+    <div class="ln">  0003-bl-posts     blog  http://0003-bl-posts.walkdown.localhost:6190/</div>
     <div class="ln"><span class="dim">  A page that names no blueprint opens 0001-sp-checkout.</span></div>
     <div class="ln"><span class="dim">  Ctrl-C to stop</span></div>
   </div>

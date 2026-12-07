@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-start-failed -->
 <!-- Drawn by the design agent for request n-0670. Not yet accepted. -->
-<!-- Intent: A start whose command printed an error and exited says web did not come up at 6100 and that the command exited, then shows the last lines it printed in a set-apart block with the error among them; below, a command still running after 30s says how long it waited. -->
+<!-- Intent: A start whose command printed an error and exited says web did not come up at 6100 and that the command exited, then shows its last lines in a set-apart block. A second moment, as a change from the example machine, is blog, whose command keeps running and never opens 6200: it says how long it waited and that the command is still running, and shows its last lines in the same kind of block. Each exits 1. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -33,7 +33,8 @@
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub start --project shop</div>
     <div class="ln">Running `bin/dev` in ~/code/shop, in your login shell and apart from this terminal.</div>
     <div data-testid="cli.hub.start.failed">
-      <div class="ln">web did not come up at 6100. The start command exited (status 1) after 2s.</div>
+      <div class="ln">web did not come up at 6100.</div>
+      <div class="ln">The start command exited with status 1 after 2s.</div>
     </div>
     <div class="ln"><span class="dim">The last lines it printed:</span></div>
     <div data-testid="cli.hub.start.output" class="out">
@@ -45,12 +46,21 @@
     <div class="ln">Fix the error above, then run `walkdown hub start --project shop` again.</div>
     <div class="ln exit bad" data-testid="cli.exit">[exit 1]</div>
     <div class="ln"></div>
-    <div class="ln"><span class="dim"># For comparison: a command that keeps running and never opens the port</span></div>
-    <div class="ln prompt"><b>~/code/blog $</b> walkdown hub start --project blog</div>
+    <div class="ln"><span class="dim"># As a change from the example machine: blog has web at 6200, and a start that never opens it</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/blog $</b> walkdown hub start --project blog</div>
     <div class="ln">Running `bin/dev` in ~/code/blog, in your login shell and apart from this terminal.</div>
-    <div class="ln">web did not come up at 6200 after waiting 30s. The start command is still running.</div>
-    <div class="ln">It may be slow, or stuck. Check on it, or stop it with: walkdown hub stop --project blog</div>
-    <div class="ln exit bad">[exit 1]</div>
+    <div data-testid="cli.hub.start.failed">
+      <div class="ln">web did not come up at 6200 after waiting 30s.</div>
+      <div class="ln">The start command is still running.</div>
+    </div>
+    <div class="ln"><span class="dim">The last lines it printed:</span></div>
+    <div data-testid="cli.hub.start.output" class="out">
+      <div class="ln">web.1  | booting blog</div>
+      <div class="ln">web.1  | waiting for the database at localhost:5433</div>
+      <div class="ln">web.1  | waiting for the database at localhost:5433</div>
+    </div>
+    <div class="ln">It may be slow, or stuck. To stop it: walkdown hub stop --project blog</div>
+    <div class="ln exit bad" data-testid="cli.exit">[exit 1]</div>
   </div>
 </body>
 </html>

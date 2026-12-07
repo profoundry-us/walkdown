@@ -24,4 +24,9 @@ replies:
       bin/dev exited, shows the last lines it printed as selectable plain text,
       and offers Start again. The box takes room from the frame and never covers
       the design."
+  - author: agent
+    created: 2026-12-07T05:50:49Z
+    body: "Revised: the command beside the line keeps its words but no longer
+      carries anchor panel.app-command, which this screen's storyboard entry
+      does not list."
 proposes: /drafts/app-start-failed.html

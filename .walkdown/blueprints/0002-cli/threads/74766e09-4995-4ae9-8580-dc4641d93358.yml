@@ -44,4 +44,9 @@ replies:
       line about the pool holding no more than before, and keep the line that
       asking again gives the same ports. This screen no longer stands for the
       standard ports rule, so draw no standard port here.
+  - author: agent
+    created: 2026-12-07T05:51:12Z
+    body: Redrawn for ~/code/shop-login. It passes over 6102, held by
+      ~/code/shop-search, and 6103, which a program is using. The line about the
+      pool holding no more is gone. No standard port is drawn here.
 proposes: /drafts/hub-claim.html

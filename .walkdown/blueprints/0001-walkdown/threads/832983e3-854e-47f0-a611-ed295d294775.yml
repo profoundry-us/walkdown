@@ -40,4 +40,14 @@ replies:
       use, declared as an app, or added on this machine. A line counts the free
       rest and opens the full list, as drawn. Shop has web 6100, api 6101 and db
       5432, blog has 6200 to 6299, and worktrees hold 6102, 6104 and 6105."
+  - author: agent
+    created: 2026-12-07T05:50:48Z
+    body: Revised to the reworded rule. The page is at hub.walkdown.localhost:4700.
+      Apps read up or not answering, and every other port reads in use by its
+      program, in use by unknown program, or free. Shop has web, api and db at
+      5432. The pool lists 6102, 6104 and 6105 with app and worktree, and 6103
+      and 6107 as not started by walkdown. Standard ports show 5432 and 6379,
+      then one line that counts the 22 free ones and opens the full list. This
+      machine gives no warning, so a warning from blog's range at 6150 is drawn
+      at the foot for comparison.
 proposes: /drafts/hub-page.html

@@ -27,4 +27,8 @@ replies:
     created: 2026-12-07T05:41:58Z
     body: Revised after the review. The link opens the hub's page at its own host,
       http://hub.walkdown.localhost:4700/hub/, at shop's entry.
+  - author: agent
+    created: 2026-12-07T05:50:48Z
+    body: "Revised: the link opens http://hub.walkdown.localhost:4700/hub/#shop, and
+      its tooltip no longer names a terminal command."
 proposes: /drafts/app-not-answering-unconfirmed.html

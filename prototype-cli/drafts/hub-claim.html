@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-claim -->
 <!-- Drawn by the design agent for request n-0664. Not yet accepted. -->
-<!-- Intent: walkdown hub claim gives ~/code/shop-login web at 6104 and api at 6105 from shop's pool, says which ports it passed over and why, and says asking again gives the same ports and how to give them back. -->
+<!-- Intent: walkdown hub claim gives ~/code/shop-login web 6104 and api 6105 from shop's pool, passes over 6102 (held by ~/code/shop-search) and 6103 (a program is using it), and says asking again gives the same ports. No standard port appears. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -30,16 +30,16 @@
 <body>
   <div class="term">
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
-    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub claim --project shop --for ../shop-login --app web --app api</div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub claim --project shop --for ~/code/shop-login --app web --app api</div>
     <div class="ln">Ports for ~/code/shop-login, from shop's pool:</div>
     <div data-testid="cli.hub.claim.port">
       <div class="ln">  web         6104</div>
       <div class="ln">  api         6105</div>
     </div>
-    <div class="ln"><span class="dim">Passed over: 6102, held by another worktree.</span></div>
-    <div class="ln"><span class="dim">Passed over: 6103, where node is listening and walkdown did not start it.</span></div>
-    <div class="ln">Asking again for ~/code/shop-login gives these same two ports. The pool holds no more than before.</div>
-    <div class="ln">Give them back with: walkdown hub release --for ../shop-login</div>
+    <div class="ln"><span class="dim">Passed over: 6102, held by ~/code/shop-search.</span></div>
+    <div class="ln"><span class="dim">Passed over: 6103, because a program is using it. It was not started by walkdown.</span></div>
+    <div class="ln">Asking again for ~/code/shop-login gives these same two ports.</div>
+    <div class="ln">To give them back: walkdown hub release --for ~/code/shop-login</div>
     <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
   </div>
 </body>

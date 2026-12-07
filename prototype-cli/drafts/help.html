@@ -1,14 +1,13 @@
 <!doctype html>
 <!-- DESIGN DRAFT: help -->
-<!-- Drawn by the design agent for request n-0343. Not yet accepted. -->
-<!-- Intent: one line of what walkdown is and how a command is shaped, then six short groups in the order a person meets them; each group shows the noun alone listing, so the rule is seen before it is read. -->
+<!-- Redrawn by the design agent for request n-0684, from the accepted screen. Not yet accepted. -->
+<!-- Intent: as accepted, plus one group, The hub, under The panel, listing every walkdown hub command; nothing else changed. -->
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>help</title>
-<style>
-:root { color-scheme: dark; }
+  <meta charset="utf-8">
+  <title>The help groups the commands under what they act on</title>
+  <style>
+  :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #14161a; }
   .term { box-sizing: border-box; min-height: 100%; padding: 18px 22px 28px;
     font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -22,68 +21,92 @@
   .exit { margin-top: 10px; color: #7d8590; }
   .exit.bad { color: #f0a36b; }
   [data-testid] { border-radius: 3px; }
+
 </style>
 </head>
 <body>
-<div class="term">
-  <div class="term-bar"><i></i><i></i><i></i><span>~/shop</span></div>
-  <div class="ln prompt" data-testid="cli.prompt"><b>~/shop $</b> walkdown help</div>
-  <div data-testid="cli.help.intro">
-    <div class="ln">walkdown keeps a spec beside your project: rules, the threads about them, and the runs that check them.</div>
-    <div class="ln"></div>
-    <div class="ln">Usage: walkdown &lt;noun&gt; [verb] [arguments]</div>
-    <div class="ln">A noun on its own lists them. walkdown &lt;noun&gt; help shows one noun's verbs.</div>
+  <div class="term">
+    <div class="term-bar"><i></i><i></i><i></i><span>~/shop</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/shop $</b> walkdown help</div>
+      <div data-testid="cli.help.intro">
+      <div class="ln">walkdown — verify that what you built is what you designed</div>
+      </div>
+      <div class="ln"></div>
+      <div class="ln">A command is a noun and then a verb; the noun alone lists, and</div>
+      <div class="ln">`walkdown &lt;noun&gt; help` lists its verbs. `walkdown &lt;command&gt; --help` says more.</div>
+      <div class="ln"></div>
+      <div data-testid="cli.help.ready">
+      <div class="ln">Getting ready</div>
+      <div class="ln">  walkdown init [--force]</div>
+      <div class="ln">  walkdown skills [--into &lt;dir&gt;] [--project] [--force]</div>
+      <div class="ln">  walkdown upgrade [--dry-run] [--code &lt;pc&gt;]</div>
+      </div>
+      <div class="ln"></div>
+      <div data-testid="cli.help.blueprints">
+      <div class="ln">Blueprints</div>
+      <div class="ln">  walkdown blueprints [list] [--stale]</div>
+      <div class="ln">  walkdown blueprints new [&lt;name&gt;] [--folder &lt;folder&gt;] [--commit none|spec|all] [--project &lt;label&gt;] [--code &lt;pc&gt;]</div>
+      <div class="ln">  walkdown blueprints import &lt;path&gt; [--all|--only &lt;folders&gt;] [--ephemeral] [--why &lt;reason&gt;]</div>
+      <div class="ln">  walkdown blueprints rename &lt;id&gt; &lt;new-name&gt; [--folder &lt;folder&gt;]</div>
+      <div class="ln">  walkdown blueprints commit &lt;none|spec|all&gt; --blueprint &lt;id&gt;</div>
+      <div class="ln">  walkdown blueprints forget &lt;id&gt;</div>
+      <div class="ln">  walkdown pointer [--dir &lt;root&gt;] [--into &lt;file&gt;]</div>
+      </div>
+      <div class="ln"></div>
+      <div data-testid="cli.help.records">
+      <div class="ln">Records</div>
+      <div class="ln">  walkdown records [list] [--blueprint &lt;id&gt;] [--json]</div>
+      <div class="ln">  walkdown records move &lt;kind&gt; --to &lt;path&gt; --blueprint &lt;id&gt;</div>
+      <div class="ln">  walkdown where [&lt;kind&gt;] [--blueprint &lt;id&gt;] [--json]</div>
+      </div>
+      <div class="ln"></div>
+      <div data-testid="cli.help.threads">
+      <div class="ln">Threads</div>
+      <div class="ln">  walkdown threads [list] [--rule &lt;id&gt;] [--all] [--blueprint &lt;id&gt;] [--json]</div>
+      <div class="ln">  walkdown threads new --rule &lt;id&gt; | --screen &lt;id&gt; --body &lt;text&gt; --blueprint &lt;id&gt; [--kind note|question] ...</div>
+      <div class="ln">  walkdown threads show &lt;id&gt;</div>
+      <div class="ln">  walkdown threads reply &lt;id&gt; &lt;text&gt; --blueprint &lt;id&gt; [--as-agent [--said &lt;text&gt;] [--added &lt;text&gt;]]</div>
+      <div class="ln">  walkdown threads set &lt;id&gt; --status &lt;s&gt; | --verify | --reopen | --waive --blueprint &lt;id&gt; [--reason &lt;text&gt;] [--reply &lt;text&gt;]</div>
+      <div class="ln">  walkdown threads relabel &lt;label|uuid&gt; --blueprint &lt;id&gt; [--yes]</div>
+      </div>
+      <div class="ln"></div>
+      <div data-testid="cli.help.verdicts">
+      <div class="ln">Rules and verdicts</div>
+      <div class="ln">  walkdown status [&lt;rule-id&gt;] [--blueprint &lt;id&gt;] [--target &lt;name&gt;] [--json]</div>
+      <div class="ln">  walkdown lint [--blueprint &lt;id&gt;] [--no-checks] [--json]</div>
+      <div class="ln">  walkdown hash [--blueprint &lt;id&gt;] [--write [--reword &lt;why&gt;]]    (--write needs --blueprint)</div>
+      <div class="ln">  walkdown run [--target &lt;name&gt;] [--rule &lt;id&gt;] [--blueprint &lt;id&gt;]</div>
+      <div class="ln">  walkdown judge &lt;rule-id&gt; --blueprint &lt;id&gt; [--target &lt;name&gt;] [--serve &lt;origin&gt;] [--json]</div>
+      <div class="ln">  walkdown sweep --why &lt;reason&gt; --blueprint &lt;id&gt; [--tiers checks,agent] [--target &lt;name&gt;]</div>
+      <div class="ln">  walkdown rules move &lt;rule|story|feature&gt;... --blueprint &lt;from&gt; --to &lt;blueprint&gt; [--dry-run]</div>
+      <div class="ln">  walkdown rules rename &lt;rule&gt; &lt;new-id&gt; --blueprint &lt;id&gt; [--dry-run]</div>
+      </div>
+      <div class="ln"></div>
+      <div data-testid="cli.help.panel">
+      <div class="ln">The panel</div>
+      <div class="ln">  walkdown serve [--blueprint &lt;id&gt;] [--port &lt;n&gt;]</div>
+      <div class="ln">  walkdown claims [--blueprint &lt;id&gt;] [--url &lt;address&gt;] [--json]</div>
+      </div>
+      <div class="ln"></div>
+      <div data-testid="cli.help.hub">
+      <div class="ln">The hub</div>
+      <div class="ln">  walkdown hub [list] [--json]</div>
+      <div class="ln">  walkdown hub ports [--json]</div>
+      <div class="ln">  walkdown hub standard [list] | add &lt;port&gt; --use &lt;text&gt; | remove &lt;port&gt;</div>
+      <div class="ln">  walkdown hub range [list] | set --project &lt;name&gt; --first &lt;port&gt;</div>
+      <div class="ln">  walkdown hub app [list] | add --project &lt;name&gt; --name &lt;app&gt; --place &lt;n&gt;|--port &lt;n&gt; | remove --project &lt;name&gt; --name &lt;app&gt;</div>
+      <div class="ln">  walkdown hub claim --project &lt;name&gt; --for &lt;folder&gt; --app &lt;app&gt;...</div>
+      <div class="ln">  walkdown hub release --for &lt;folder&gt;</div>
+      <div class="ln">  walkdown hub command [list] | set --project &lt;name&gt; [--start &lt;cmd&gt;] [--stop &lt;cmd&gt;] [--in &lt;folder&gt;]</div>
+      <div class="ln">  walkdown hub confirm --project &lt;name&gt;</div>
+      <div class="ln">  walkdown hub start|stop --project &lt;name&gt;</div>
+      <div class="ln">  walkdown hub install | uninstall</div>
+      </div>
+      <div class="ln"></div>
+      <div class="ln">--blueprint &lt;id&gt; names a blueprint. Reads cover every blueprint in the project</div>
+      <div class="ln">without it; anything that writes into one needs it, wherever it is run from.</div>
+      <div class="ln">`walkdown blueprints` lists the IDs.</div>
+    <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
   </div>
-  <div class="ln"></div>
-  <div data-testid="cli.help.ready">
-    <div class="ln">Getting ready</div>
-    <div class="ln">  init                         get walkdown ready on this machine</div>
-    <div class="ln">  skills                       link walkdown's skills into Claude Code</div>
-    <div class="ln">  where                        show where each blueprint and its records live</div>
-  </div>
-  <div class="ln"></div>
-  <div data-testid="cli.help.blueprints">
-    <div class="ln">Blueprints</div>
-    <div class="ln">  blueprints                   list this project's blueprints</div>
-    <div class="ln">  blueprints new [&lt;id&gt;]        start a blueprint for this project</div>
-    <div class="ln">  blueprints import &lt;path&gt;     register blueprints a repository declares</div>
-    <div class="ln">  blueprints rename &lt;id&gt; &lt;new&gt; change a blueprint's id</div>
-    <div class="ln">  blueprints commit none|spec|all</div>
-    <div class="ln">                               keep a blueprint in the repository, or out</div>
-    <div class="ln">  blueprints forget &lt;id&gt;       take a blueprint off this machine's list</div>
-    <div class="ln">  pointer                      show which blueprint this project points at</div>
-  </div>
-  <div class="ln"></div>
-  <div data-testid="cli.help.records">
-    <div class="ln">Records</div>
-    <div class="ln">  records move &lt;kind&gt; --to &lt;path&gt;</div>
-    <div class="ln">                               keep runs, threads, evidence or drafts elsewhere</div>
-  </div>
-  <div class="ln"></div>
-  <div data-testid="cli.help.threads">
-    <div class="ln">Threads</div>
-    <div class="ln">  threads                      list open threads</div>
-    <div class="ln">  threads new|show|reply|set</div>
-    <div class="ln">                               start, read, answer or change a thread</div>
-  </div>
-  <div class="ln"></div>
-  <div data-testid="cli.help.verdicts">
-    <div class="ln">Rules and verdicts</div>
-    <div class="ln">  status [&lt;rule&gt;]              what passes, and who each waiting item is for</div>
-    <div class="ln">  lint                         check the blueprint for mistakes</div>
-    <div class="ln">  run                          record the results of a test run</div>
-    <div class="ln">  judge &lt;rule&gt;                 prepare a rule for an agent to judge</div>
-    <div class="ln">  sweep --why &lt;reason&gt;         mark every verdict so far as stale</div>
-    <div class="ln">  hash                         print each rule's wording hash</div>
-    <div class="ln">  rules move &lt;rule&gt; --to &lt;id&gt;  move a rule to another blueprint, verdicts and all</div>
-  </div>
-  <div class="ln"></div>
-  <div data-testid="cli.help.panel">
-    <div class="ln">The panel</div>
-    <div class="ln">  serve                        open the panel in your browser</div>
-    <div class="ln">  claims &lt;url&gt;                 which blueprint claims a page</div>
-  </div>
-  <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
-</div>
 </body>
 </html>

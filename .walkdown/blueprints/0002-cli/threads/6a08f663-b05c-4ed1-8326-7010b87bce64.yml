@@ -29,4 +29,9 @@ replies:
       6150. Anchor cli.hub.range.set says blog's range is 6150 to 6249. Anchor
       cli.hub.warning says it overlaps shop's range at 6150 to 6199, and that
       moving one project's range settles it. It exits 0.
+  - author: agent
+    created: 2026-12-07T05:51:11Z
+    body: Redrawn as a change from the example machine. Blog has no range, and range
+      set --project blog --first 6150 records 6150 to 6249. The warning says it
+      overlaps shop's range at 6150 to 6199.
 proposes: /drafts/hub-range-overlap-warned.html

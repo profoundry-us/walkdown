@@ -39,4 +39,12 @@ replies:
       stop command and was not started by walkdown offers no Stop. Apps read up
       or not answering, never down. The page is at
       http://hub.walkdown.localhost:4700/hub/.
+  - author: agent
+    created: 2026-12-07T05:50:48Z
+    body: Revised to the reworded rule. The waiting line is gone, and Confirm says
+      it starts nothing. Text changed at a terminal is refused and shown again.
+      Blog has no stop command and offers Stop only after walkdown's start ran
+      it. A comparison shows blog up but not started by walkdown with no Stop.
+      Every command shown uses walkdown hub command set, and ports read in use
+      or free.
 proposes: /drafts/hub-page-confirm.html

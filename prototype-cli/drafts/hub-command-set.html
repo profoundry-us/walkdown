@@ -1,11 +1,11 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-command-set -->
 <!-- Drawn by the design agent for request n-0665. Not yet accepted. -->
-<!-- Intent: walkdown hub command records shop's start and stop commands and their folder, shows each in full, and says plainly that nothing runs until a person confirms them, at a terminal or on the hub's page. -->
+<!-- Intent: hub command set records shop's start command, stop command and folder in full, and says any change waits for a person to confirm it again, at a terminal or on the hub's page. A second moment shows --start given alone: it replaces the start, removes the old stop command and says so. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>walkdown hub command records the start and stop commands, which wait to be confirmed</title>
+<title>walkdown hub command set records the start and stop commands, which wait to be confirmed</title>
 <style>
   :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #14161a; }
@@ -30,20 +30,30 @@
 <body>
   <div class="term">
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
-    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub command --project shop --start "bin/dev" --stop "bin/dev stop" --in ~/code/shop</div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub command set --project shop --start "bin/dev" --stop "bin/dev stop" --in ~/code/shop</div>
     <div class="ln">Recorded for shop on this machine. Nothing was run.</div>
     <div data-testid="cli.hub.command">
       <div class="ln">  start       bin/dev</div>
       <div class="ln">  stop        bin/dev stop</div>
       <div class="ln">  in          ~/code/shop</div>
     </div>
+    <div class="ln"><span class="dim">Each command runs in the folder it is given.</span></div>
     <div data-testid="cli.hub.command.waits">
       <div class="ln">walkdown will not run these until a person confirms them. They run with that person's whole account.</div>
+      <div class="ln">Any change to a command or the folder waits to be confirmed again.</div>
       <div class="ln">  At a terminal:  walkdown hub confirm --project shop</div>
-      <div class="ln">  On the hub's page:  http://localhost:4700/hub/</div>
-      <div class="ln">A change to either command or to the folder asks again.</div>
+      <div class="ln">  On the hub's page:  http://hub.walkdown.localhost:4700/hub/</div>
     </div>
     <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
+    <div class="ln"></div>
+    <div class="ln"><span class="dim"># For comparison: a start command given alone, after the stop command was changed to bin/dev down</span></div>
+    <div class="ln prompt"><b>~/code/shop $</b> walkdown hub command set --project shop --start "foreman start"</div>
+    <div class="ln">Recorded for shop on this machine. Nothing was run.</div>
+    <div class="ln">  start       foreman start</div>
+    <div class="ln">  in          ~/code/shop</div>
+    <div class="ln">The stop command bin/dev down was removed, because it went with the old start command.</div>
+    <div class="ln">Both wait to be confirmed again: walkdown hub confirm --project shop</div>
+    <div class="ln exit">[exit 0]</div>
   </div>
 </body>
 </html>

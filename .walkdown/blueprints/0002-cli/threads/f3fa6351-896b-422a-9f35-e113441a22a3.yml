@@ -38,4 +38,9 @@ replies:
       walkdown hub range set --project shop --first <a free range> first, and
       the app command after it. Where shop has a range, it gives walkdown hub
       app add --project shop --name web --place 0.
+  - author: agent
+    created: 2026-12-07T05:51:15Z
+    body: Redrawn with two moments. Where shop has a range, the warning gives hub
+      app add. Where it has none, the warning gives hub range set first and hub
+      app add after it. Both exit 0.
 proposes: /drafts/lint-target-app-unknown.html

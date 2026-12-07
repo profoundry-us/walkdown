@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-list -->
 <!-- Drawn by the design agent for request n-0658. Not yet accepted. -->
-<!-- Intent: walkdown hub lists each project by its registry name, with its range, its apps at their ports and whether each is up (web up though started outside walkdown, api not answering), says whether shop's start command is confirmed, and says blog has no range and how to give it one. -->
+<!-- Intent: walkdown hub lists shop and blog by registry name and folder, each with its range and apps (web up and not started by walkdown, api not answering, db up), says shop's start command is confirmed and blog has none, and uses the same columns as hub ports. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -32,20 +32,22 @@
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub</div>
     <div class="ln">walkdown hub: 2 projects on this machine</div>
-    <div class="ln"><span class="dim">  NAME        PORT   NOW            PROGRAM       DETAIL</span></div>
+    <div class="ln"><span class="dim">  NAME        PORT   NOW            PROGRAM         DETAIL</span></div>
     <div class="ln"></div>
-    <div class="ln" data-testid="cli.hub.project">shop        ~/code/shop</div>
+    <div class="ln" data-testid="cli.hub.project">shop          ~/code/shop</div>
     <div class="ln" data-testid="cli.hub.range">  range       6100 to 6199</div>
-    <div class="ln" data-testid="cli.hub.app">  web         6100   up             node          started outside walkdown</div>
-    <div class="ln" data-testid="cli.hub.app">  api         6101   not answering  -             </div>
-    <div class="ln">  start       bin/dev, in ~/code/shop. <span class="dim">Waiting for you to confirm it.</span></div>
+    <div class="ln" data-testid="cli.hub.app">  web         6100   up             node            not started by walkdown</div>
+    <div class="ln" data-testid="cli.hub.app">  api         6101   not answering  -               </div>
+    <div class="ln" data-testid="cli.hub.app">  db          5432   up             postgres        its own port, outside the range</div>
+    <div class="ln">  start       bin/dev, in ~/code/shop. Confirmed.</div>
     <div class="ln"></div>
-    <div class="ln" data-testid="cli.hub.project">blog        ~/code/blog</div>
-    <div class="ln" data-testid="cli.hub.range">  range       none yet. Give it one with: walkdown hub range --project blog --first &lt;port&gt;</div>
+    <div class="ln" data-testid="cli.hub.project">blog          ~/code/blog</div>
+    <div class="ln" data-testid="cli.hub.range">  range       6200 to 6299</div>
+    <div class="ln">  apps        none yet. Add one with: walkdown hub app add --project blog --name &lt;app&gt; --place 0</div>
+    <div class="ln">  start       none. Set one with: walkdown hub command set --project blog --start "&lt;command&gt;"</div>
     <div class="ln"></div>
     <div class="ln"><span class="dim">An app is up when its port answers, whoever started it.</span></div>
-    <div class="ln"><span class="dim">A start command waits until you confirm it: walkdown hub confirm --project shop</span></div>
-    <div class="ln"><span class="dim">Every port, and what is listening on it: walkdown hub ports</span></div>
+    <div class="ln"><span class="dim">Every port, and what is using it: walkdown hub ports</span></div>
     <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
   </div>
 </body>

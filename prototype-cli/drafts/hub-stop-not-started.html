@@ -1,11 +1,11 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-stop-not-started -->
 <!-- Drawn by the design agent for request n-0671. Not yet accepted. -->
-<!-- Intent: walkdown hub stop for blog stops nothing, because walkdown did not start blog's app and blog has no stop command; it says how to give blog one. -->
+<!-- Intent: blog has a confirmed start command and no stop command, and its app was started by hand. hub stop is refused: without a stop command walkdown stops only what its own start ran, and blog's app was not started by walkdown. It offers `hub command set --stop` then `hub confirm`; exit 2. A second moment shows shop, started by walkdown, stopped. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>walkdown hub stop refuses an app walkdown did not start</title>
+<title>walkdown hub stop refuses an app walkdown did not start, when there is no stop command</title>
 <style>
   :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #14161a; }
@@ -32,15 +32,21 @@
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/blog</span></div>
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/blog $</b> walkdown hub stop --project blog</div>
     <div data-testid="cli.refusal">
-      <div class="ln">Nothing was stopped. walkdown did not start blog's app, and blog has no stop command.</div>
-      <div class="ln">So there is nothing walkdown may stop.</div>
-      <div class="ln">A program started by hand is yours to stop. walkdown never stops one it did not start.</div>
+      <div class="ln">Nothing was stopped.</div>
+      <div class="ln">Without a stop command, walkdown stops only what its own start ran.</div>
+      <div class="ln">blog's app was not started by walkdown.</div>
     </div>
     <div class="ln"></div>
-    <div class="ln">To let walkdown stop blog, give it a stop command, then confirm it:</div>
-    <div class="ln">  walkdown hub command --project blog --stop "&lt;the command that stops blog&gt;"</div>
+    <div class="ln">To give blog a stop command, then confirm it:</div>
+    <div class="ln">  walkdown hub command set --project blog --stop "&lt;the command that stops blog&gt;"</div>
     <div class="ln">  walkdown hub confirm --project blog</div>
     <div class="ln exit bad" data-testid="cli.exit">[exit 2]</div>
+    <div class="ln"></div>
+    <div class="ln"><span class="dim"># For comparison: shop has no stop command, and walkdown started it</span></div>
+    <div class="ln prompt"><b>~/code/shop $</b> walkdown hub stop --project shop</div>
+    <div class="ln">Stopped what shop's start ran, with everything it started.</div>
+    <div class="ln">shop's apps are not answering.</div>
+    <div class="ln exit">[exit 0]</div>
   </div>
 </body>
 </html>

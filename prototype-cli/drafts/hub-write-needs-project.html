@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-write-needs-project -->
 <!-- Drawn by the design agent for request n-0659. Not yet accepted. -->
-<!-- Intent: A hub write run with no --project is refused: it says the command changes one project's record on this machine and is never guessed from the folder, lists the registered projects, shows the command again with --project, and says nothing was written. -->
+<!-- Intent: A hub write run with no --project is refused, one sentence to a line: it says the command changes one project's record, lists the registered projects, shows the command with --project <name>, and says nothing was written; exit 2. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -30,12 +30,13 @@
 <body>
   <div class="term">
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/walkdown</span></div>
-    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/walkdown $</b> walkdown hub range --first 6100</div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/walkdown $</b> walkdown hub range set --first 6100</div>
     <div data-testid="cli.refusal">
-      <div class="ln">`walkdown hub range` changes one project's record on this machine.</div>
+      <div class="ln">`walkdown hub range set` changes one project's record on this machine.</div>
       <div class="ln">It does not choose the project for you, even from inside that project's folder.</div>
       <div class="ln">The projects registered here are walkdown, journeymetrics.</div>
-      <div class="ln">Name one with `--project &lt;name&gt;`, for example `walkdown hub range --project walkdown --first 6100`.</div>
+      <div class="ln">Name one with `--project &lt;name&gt;`, for example:</div>
+      <div class="ln">  walkdown hub range set --project &lt;name&gt; --first 6100</div>
       <div class="ln">Nothing was written.</div>
     </div>
     <div class="ln exit bad" data-testid="cli.exit">[exit 2]</div>

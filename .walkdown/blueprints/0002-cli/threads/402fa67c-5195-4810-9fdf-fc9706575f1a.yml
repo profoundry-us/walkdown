@@ -6,7 +6,7 @@ author: agent
 created: 2026-12-07T05:41:52.282Z
 anchor:
   screen: hub-standard
-status: open
+status: addressed
 body: "`walkdown hub standard` on the example machine. Shop declares db at 5432,
   Postgres runs on 5432, Redis runs on 6379, and this machine added 5450 for the
   team's mail catcher. Every standard port is listed, one per line, in anchor
@@ -15,3 +15,14 @@ body: "`walkdown hub standard` on the example machine. Shop declares db at 5432,
   and by which program, or free. 5432 reads in use by postgres and names shop's
   db. 6379 reads in use by redis. Exit 0. Rule:
   hub.ports.standard-ports-left-alone."
+replies:
+  - author: agent
+    created: 2026-12-07T05:51:26Z
+    body: agent named /drafts/hub-standard.html as the version this request
+      proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:51:27Z
+    body: "Drawn: prototype-cli/drafts/hub-standard.html. All 25 standard ports, one
+      per line in port order, each with what it is for, whether it came with
+      walkdown or was added here, and in use or free. 5432 names shop's db."
+proposes: /drafts/hub-standard.html

@@ -1,11 +1,11 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-app-added -->
 <!-- Drawn by the design agent for request n-0663. Not yet accepted. -->
-<!-- Intent: walkdown hub app records web at place 0 and says it is at 6100 in shop's range; below, an app given --port says its port is its own and outside the range. -->
+<!-- Intent: As a change from the example machine, shop has range 6100 to 6199 and no apps. `hub app add --place 0` says web is at 6100, place 0 of the range. A second moment adds db at its own port 5432 while Postgres runs, says postgres is using it and that this is not a warning, and says what walkdown does about it. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>walkdown hub app records an app at a place in the range</title>
+<title>walkdown hub app add records an app at a place in the range</title>
 <style>
   :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #14161a; }
@@ -30,17 +30,17 @@
 <body>
   <div class="term">
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
-    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub app --project shop --name web --place 0</div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub app add --project shop --name web --place 0</div>
     <div class="ln" data-testid="cli.hub.app.added">web is at 6100, place 0 of shop's range 6100 to 6199.</div>
     <div class="ln"><span class="dim">A blueprint of shop can now name it: `app: web` in its local target.</span></div>
     <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
     <div class="ln"></div>
-    <div class="ln"><span class="dim"># For comparison: an app that cannot be told its port</span></div>
-    <div class="ln prompt"><b>~/code/shop $</b> walkdown hub app --project shop --name db --port 5432</div>
-    <div class="ln">db is at 5432. That port is its own, outside shop's range 6100 to 6199.</div>
-    <div class="ln"><span class="dim">walkdown checks it like any other port.</span></div>
-    <div class="ln"><span class="dim">Port 5432 is also on walkdown's standard list (PostgreSQL). It is recorded as shop's db.</span></div>
-    <div class="ln exit">[exit 0]</div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub app add --project shop --name db --port 5432</div>
+    <div class="ln" data-testid="cli.hub.app.added">db is at 5432. That port is its own, outside shop's range 6100 to 6199.</div>
+    <div class="ln" data-testid="cli.hub.app.in-use">postgres is using 5432 now. That is what a database is for, so it is not a warning.</div>
+    <div class="ln">`walkdown hub ports` lists it.</div>
+    <div class="ln">walkdown warns if another project declares the same port.</div>
+    <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
   </div>
 </body>
 </html>

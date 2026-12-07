@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- DESIGN DRAFT: serve-newer-blueprint -->
 <!-- Drawn by the design agent for request n-0673. Not yet accepted. -->
-<!-- Intent: The hub starts with two blueprints served and a third refused because a newer walkdown (0.6.0) wrote it; the refused line names both versions and says to update the hub, and says the project's own walkdown still reads it. It keeps running, so there is no exit line. -->
+<!-- Intent: The hub starts with the same lines as serve-hub, lists the two blueprints it can read, and refuses the third because walkdown 0.6.0 wrote it and this hub is 0.5.0. The refusal gives the update as the git commands on the clone, UPGRADING.md and a restart. It says nothing about the project's own walkdown. No exit line, as the server keeps running. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -31,22 +31,29 @@
   <div class="term">
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown serve</div>
-    <div class="ln">walkdown serve is this machine's hub, listening on port 4700. It prefers no blueprint.</div>
+    <div class="ln">walkdown serve is this machine's hub, answering on port 4700. It prefers no blueprint.</div>
     <div class="ln">Every blueprint this hub can read (2 of 3), each at an address of its own:</div>
     <div data-testid="cli.serve.blueprint">
       <div class="ln">  0001-sp-checkout  shop  http://0001-sp-checkout.walkdown.localhost:4700/</div>
+      <div class="ln"><span class="dim">      ~/.walkdown/projects/shop/blueprints/checkout</span></div>
       <div class="ln">  0003-bl-posts     blog  http://0003-bl-posts.walkdown.localhost:4700/</div>
+      <div class="ln"><span class="dim">      ~/.walkdown/projects/blog/blueprints/posts</span></div>
     </div>
+    <div class="ln"><span class="dim">  No blueprint is the default. A page that names none shows this list, and you choose one.</span></div>
     <div class="ln"></div>
     <div data-testid="cli.serve.refused" class="warn">
       <div class="ln">⚠ Refused (1):</div>
       <div class="ln">  0002-sp-search    shop  written by walkdown 0.6.0. This hub is walkdown 0.5.0.</div>
-      <div class="ln">  The hub needs updating before it can show this blueprint. Update it with: npm install -g walkdown</div>
+      <div class="ln">  The hub must be updated before it can show this blueprint. To update it:</div>
+      <div class="ln">    git -C ~/.walkdown/walkdown fetch --tags</div>
+      <div class="ln">    git -C ~/.walkdown/walkdown checkout v0.6.0</div>
+      <div class="ln">  Then follow UPGRADING.md, section by section, and restart the hub.</div>
     </div>
     <div class="ln"><span class="dim">  Its page on the hub says the same and shows none of its rules.</span></div>
-    <div class="ln"><span class="dim">  shop's own walkdown still reads it at the command line.</span></div>
     <div class="ln"></div>
     <div class="ln">  review:  http://localhost:4700/</div>
+    <div class="ln">  ports, apps and commands:  http://hub.walkdown.localhost:4700/hub/</div>
+    <div class="ln">  in your app:  &lt;script src="http://localhost:4700/embed.js" data-walkdown data-bp="&lt;id&gt;"&gt;&lt;/script&gt;</div>
     <div class="ln"><span class="dim">  Ctrl-C to stop</span></div>
   </div>
 </body>

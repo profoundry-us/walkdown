@@ -45,4 +45,10 @@ replies:
       The rule now says the hub opens no blueprint for a page that names none,
       wherever it is started. The hub already answering on 4700 is its own
       screen, serve-hub-already-running, request n-0680.
+  - author: agent
+    created: 2026-12-07T05:51:10Z
+    body: Redrawn from the revised rule. The second server is now --blueprint
+      checkout --port 6190, with a port from shop's range. The list keeps each
+      blueprint's home on a dim line under its address. Lines name the hub page
+      and the embed.
 proposes: /drafts/serve-hub.html

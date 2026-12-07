@@ -1,0 +1,34 @@
+id: n-0684
+uuid: 6cbceb06-2838-4632-967f-c4fba5789ba4
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:46:11.994Z
+anchor:
+  screen: help
+status: addressed
+body: "ADR 0019 adds one command group, walkdown hub, and help must list it.
+  Draw help with a sixth group, 'The hub', under 'The panel' (new anchor
+  cli.help.hub), holding these lines and nothing else changed: walkdown hub
+  [list] [--json] / walkdown hub ports [--json] / walkdown hub standard [list] |
+  add <port> --use <text> | remove <port> / walkdown hub range [list] | set
+  --project <name> --first <port> / walkdown hub app [list] | add --project
+  <name> --name <app> --place <n>|--port <n> | remove --project <name> --name
+  <app> / walkdown hub claim --project <name> --for <folder> --app <app>... /
+  walkdown hub release --for <folder> / walkdown hub command [list] | set
+  --project <name> [--start <cmd>] [--stop <cmd>] [--in <folder>] / walkdown hub
+  confirm --project <name> / walkdown hub start|stop --project <name> / walkdown
+  hub install | uninstall. The serve line reads the same; a serve with no flags
+  is the hub. Built tonight ahead of Topher's walk at his word (ADR 0019
+  status)."
+replies:
+  - author: agent
+    created: 2026-12-07T05:51:29Z
+    body: agent named /drafts/help.html as the version this request proposes, in
+      place of none.
+  - author: agent
+    created: 2026-12-07T05:51:29Z
+    body: "Drawn: prototype-cli/drafts/help.html. The accepted screen with one added
+      group, The hub, under The panel, in anchor cli.help.hub. Nothing else
+      changed."
+proposes: /drafts/help.html

@@ -37,4 +37,8 @@ replies:
       and exits 2. The confirm with no terminal to ask is its own screen,
       hub-confirm-no-terminal, request n-0682. Give each sentence of the refusal
       a line of its own.
+  - author: agent
+    created: 2026-12-07T05:51:13Z
+    body: Redrawn with each sentence of the refusal on its own line. It exits 2. The
+      confirm with no terminal is its own screen, hub-confirm-no-terminal.
 proposes: /drafts/hub-confirm-agent-refused.html

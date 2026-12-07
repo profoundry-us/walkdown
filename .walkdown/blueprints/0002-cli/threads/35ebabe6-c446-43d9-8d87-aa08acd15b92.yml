@@ -47,4 +47,9 @@ replies:
       a change to either asks again. Confirming runs nothing, so drop any line
       about a waiting start having run. Draw the answer no as a second moment
       that records nothing and exits 2."
+  - author: agent
+    created: 2026-12-07T05:51:12Z
+    body: Redrawn with a question. After the three lines, anchor cli.hub.confirm.ask
+      asks for a yes. A yes records the confirmation, and nothing is run. A
+      second moment answers no, records nothing and exits 2.
 proposes: /drafts/hub-confirm.html

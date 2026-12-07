@@ -33,4 +33,9 @@ replies:
       hub command lists each project's commands. The other moments are in the
       rule's steps. A --stop given alone keeps the start command, and a --start
       given alone removes the stop command and says so.
+  - author: agent
+    created: 2026-12-07T05:51:12Z
+    body: Redrawn with walkdown hub command set. Anchor cli.hub.command.waits says
+      any change waits to be confirmed again. A second moment shows --start
+      given alone, which removes the old stop command and says so.
 proposes: /drafts/hub-command-set.html

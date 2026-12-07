@@ -1,11 +1,11 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-confirm -->
 <!-- Drawn by the design agent for request n-0666. Not yet accepted. -->
-<!-- Intent: A person confirms shop's commands: the start command, the stop command and the folder are shown in full as what is being confirmed, and the done line says it is recorded against exactly those, that a change asks again, that nothing was run, and how to start the project. -->
+<!-- Intent: At a terminal, hub confirm shows the start command, the stop command and the folder, then asks for a yes. A yes records the confirmation against those commands and that folder, says a change asks again, and says nothing was run. A second moment answers no: nothing is recorded, exit 2. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>A person confirms a project's commands at a terminal</title>
+<title>A person confirms a project's commands at a terminal, after a yes</title>
 <style>
   :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #14161a; }
@@ -31,18 +31,31 @@
   <div class="term">
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub confirm --project shop</div>
-    <div class="ln">Confirming these commands for shop, to run with your account:</div>
+    <div class="ln">Confirm these commands for shop:</div>
     <div data-testid="cli.hub.confirm.command">
       <div class="ln">  start       bin/dev</div>
       <div class="ln">  stop        bin/dev stop</div>
       <div class="ln">  in          ~/code/shop</div>
     </div>
+    <div class="ln" data-testid="cli.hub.confirm.ask">Run these for shop with your account? [y/N] y</div>
     <div data-testid="cli.hub.confirm.done">
-      <div class="ln">Confirmed. The confirmation is recorded against exactly these commands and this folder.</div>
-      <div class="ln">If either command or the folder changes, walkdown asks again. Nothing was run.</div>
-      <div class="ln">To start shop: walkdown hub start --project shop</div>
+      <div class="ln">Confirmed. It is recorded against exactly these commands and this folder.</div>
+      <div class="ln">If either command or the folder changes, walkdown asks again.</div>
     </div>
+    <div class="ln">Nothing was run. To start shop: walkdown hub start --project shop</div>
     <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
+    <div class="ln"></div>
+    <div class="ln"><span class="dim"># For comparison: the same command, answered no</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub confirm --project shop</div>
+    <div class="ln">Confirm these commands for shop:</div>
+    <div data-testid="cli.hub.confirm.command">
+      <div class="ln">  start       bin/dev</div>
+      <div class="ln">  stop        bin/dev stop</div>
+      <div class="ln">  in          ~/code/shop</div>
+    </div>
+    <div class="ln" data-testid="cli.hub.confirm.ask">Run these for shop with your account? [y/N] n</div>
+    <div class="ln">Nothing was recorded. shop's commands are still not confirmed.</div>
+    <div class="ln exit bad" data-testid="cli.exit">[exit 2]</div>
   </div>
 </body>
 </html>

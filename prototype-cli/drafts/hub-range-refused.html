@@ -1,11 +1,11 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-range-refused -->
 <!-- Drawn by the design agent for request n-0661. Not yet accepted. -->
-<!-- Intent: A range of 4750 to 4849 is refused because it would overlap the hub's own ports 4700 to 4799; nothing is recorded, and a free range with no standard port in it is offered as a command ready to run. -->
+<!-- Intent: A range of 4750 is refused because it would hold walkdown's own ports 4700 to 4799, one sentence to a line; a range must lie within 1024 to 49151 so its first port is from 1024 to 49052; a free range with no standard port is offered as a command ready to run; exit 2. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>A range over the hub's own ports is refused, and a free one offered</title>
+<title>A range over walkdown's own ports is refused, and a free one offered</title>
 <style>
   :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #14161a; }
@@ -30,14 +30,16 @@
 <body>
   <div class="term">
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
-    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub range --project shop --first 4750</div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub range set --project shop --first 4750</div>
     <div data-testid="cli.refusal">
-      <div class="ln">The range 4750 to 4849 would overlap this hub's own ports, 4700 to 4799. Nothing was recorded.</div>
-      <div class="ln">A range may start anywhere from 1024 to 49151, and may not hold a port from 4700 to 4799.</div>
+      <div class="ln">The range 4750 to 4849 would overlap walkdown's own ports, 4700 to 4799.</div>
+      <div class="ln">Those ports hold the hub, its scratch copies and walkdown's own dev servers.</div>
+      <div class="ln">A range must lie within 1024 to 49151, so its first port is from 1024 to 49052.</div>
+      <div class="ln">Nothing was recorded.</div>
     </div>
     <div data-testid="cli.hub.range.suggested">
       <div class="ln">Ports 6100 to 6199 are free on this machine and hold no standard port. To use them:</div>
-      <div class="ln">  walkdown hub range --project shop --first 6100</div>
+      <div class="ln">  walkdown hub range set --project shop --first 6100</div>
     </div>
     <div class="ln exit bad" data-testid="cli.exit">[exit 2]</div>
   </div>

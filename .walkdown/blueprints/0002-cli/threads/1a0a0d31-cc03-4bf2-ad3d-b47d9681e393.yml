@@ -35,4 +35,9 @@ replies:
       of its apps answers at its port. Anchor cli.hub.start.up names each app:
       web up at 6100, api up at 6101, and db up at 5432. It exits 0 once all
       three are up."
+  - author: agent
+    created: 2026-12-07T05:51:13Z
+    body: Redrawn so shop is up once each app answers. Anchor cli.hub.start.up names
+      web at 6100, api at 6101 and db at 5432. A second start says shop is
+      already up.
 proposes: /drafts/hub-start.html

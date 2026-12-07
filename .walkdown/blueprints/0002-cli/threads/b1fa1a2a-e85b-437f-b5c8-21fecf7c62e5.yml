@@ -44,4 +44,10 @@ replies:
       started by walkdown. Api at 6101 is not answering, and db at 5432 is up.
       Blog has no apps. Shop's start command bin/dev is confirmed, and blog has
       no command.
+  - author: agent
+    created: 2026-12-07T05:51:10Z
+    body: Redrawn on the example machine. Apps read up or not answering. Web is up
+      and not started by walkdown, api is not answering, db is up. Shop's start
+      command is confirmed, and blog has no apps and no command. The range sits
+      under PORT.
 proposes: /drafts/hub-list.html

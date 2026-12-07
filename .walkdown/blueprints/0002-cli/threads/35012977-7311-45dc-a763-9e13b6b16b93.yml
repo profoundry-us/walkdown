@@ -77,4 +77,10 @@ replies:
       with range 6200 to 6299. Worktree ~/code/shop-search holds 6102, and
       ~/code/shop-login holds 6104 and 6105. A program not started by walkdown
       uses 6103, and Redis uses 6379.
+  - author: agent
+    created: 2026-12-07T05:51:11Z
+    body: Redrawn with no --all flag. It lists the standard ports in use or
+      declared, then one line, cli.hub.ports.standard-rest, counts the free rest
+      and points to walkdown hub standard. Ports read in use or free, 6107 reads
+      unknown program, and the app sits in NAME on pool rows.
 proposes: /drafts/hub-ports.html

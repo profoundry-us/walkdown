@@ -44,4 +44,9 @@ replies:
       ~/.walkdown/walkdown checkout <tag>, then UPGRADING.md, then a restart of
       the hub. This rule waits on a version stamp nobody has decided, so it will
       not be built tonight.
+  - author: agent
+    created: 2026-12-07T05:51:14Z
+    body: Redrawn with the same lines as serve-hub. The update is the two git
+      commands on the clone, UPGRADING.md, and a restart. The line about the
+      project's own walkdown is gone.
 proposes: /drafts/serve-newer-blueprint.html

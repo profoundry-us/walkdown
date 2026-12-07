@@ -48,4 +48,10 @@ replies:
       started. Anchor cli.hub.install.port-in-use names the program where the
       system says, and says to stop it and run walkdown hub install again. That
       moment exits 1.
+  - author: agent
+    created: 2026-12-07T05:51:14Z
+    body: Redrawn so install starts the hub now. It names
+      ~/.walkdown/walkdown/bin/walkdown.js with its version. A second install
+      changes nothing. A third moment has a program using 4700, names it and
+      exits 1.
 proposes: /drafts/hub-install.html

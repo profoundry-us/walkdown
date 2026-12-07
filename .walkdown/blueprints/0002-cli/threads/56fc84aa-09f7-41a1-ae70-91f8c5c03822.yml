@@ -40,4 +40,9 @@ replies:
       to confirm it. A start never waits, so no line says it does. It exits 2,
       like every refusal that ran nothing. Exit 1 means a start that ran and
       failed."
+  - author: agent
+    created: 2026-12-07T05:51:13Z
+    body: Redrawn with anchor cli.hub.start.unconfirmed. It says nothing was started
+      because no person has confirmed the start command, and nothing waits. It
+      names the command, the folder and the hub page, and it exits 2.
 proposes: /drafts/hub-start-unconfirmed.html

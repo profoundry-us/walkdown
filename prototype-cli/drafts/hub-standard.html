@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- DESIGN DRAFT: hub-standard -->
+<!-- Drawn by the design agent for request n-0681. Not yet accepted. -->
+<!-- Intent: walkdown hub standard lists all 25 standard ports, one per line, in port order: what each is usually for, whether it came with walkdown or was added on this machine, and in use by which program or free. 5432 reads in use by postgres and names shop's db; 6379 reads in use by redis; 5450 is added on this machine. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>walkdown hub standard lists every standard port, what it is for, and whether it is in use</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #14161a; }
+  .term { box-sizing: border-box; min-height: 100%; padding: 18px 22px 28px;
+    font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #d7dae0; tab-size: 12; }
+  .term-bar { display: flex; align-items: center; gap: 7px; margin: 0 0 14px; color: #7d8590; font-size: 11.5px; }
+  .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3f47; display: inline-block; }
+  .term-bar span { margin-left: 8px; }
+  .ln { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.55em; }
+  .prompt { color: #8fbcff; }
+  .prompt b { color: #7d8590; font-weight: 400; }
+  .dim { color: #7d8590; }
+  .head { color: #e8eaee; }
+  .warn { color: #e6c07b; }
+  .out { color: #aab0ba; border-left: 2px solid #3a3f47; padding-left: 10px; margin: 2px 0 2px 2px; }
+  .exit { margin-top: 10px; color: #7d8590; }
+  .exit.bad { color: #f0a36b; }
+  [data-testid] { border-radius: 3px; }
+</style>
+</head>
+<body>
+  <div class="term">
+    <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub standard</div>
+    <div class="ln">walkdown hub standard: 25 ports that common tools use by default</div>
+    <div class="ln"><span class="dim">Never given out from a pool, and never inside a suggested range.</span></div>
+    <div class="ln"><span class="dim">24 came with walkdown. 1 was added on this machine.</span></div>
+    <div class="ln"><span class="dim">  NAME        PORT   NOW            PROGRAM         DETAIL</span></div>
+    <div class="ln" data-testid="cli.hub.standard.port">  mail        1025   free           -               SMTP for mail catchers. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  database    1433   free           -               SQL Server. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  dev server  3000   free           -               Rails and Node. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  database    3306   free           -               MySQL. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  dev server  4200   free           -               Angular. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  dev server  4321   free           -               Astro. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  macOS       5000   free           -               AirPlay Receiver. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  dev server  5173   free           -               Vite. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  database    5432   in use         postgres        PostgreSQL. shop's db. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  mail        5450   free           -               the team's mail catcher. Added on this machine</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  search      5601   free           -               Kibana. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  queue       5672   free           -               RabbitMQ. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  cache       6379   in use         redis           Redis. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  macOS       7000   free           -               AirPlay Receiver. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  dev server  8000   free           -               Django and other dev servers. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  mail        8025   free           -               MailHog page. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  dev server  8080   free           -               proxies and dev servers. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  dev server  8081   free           -               Metro, for React Native. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  notebook    8888   free           -               Jupyter. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  dev server  9000   free           -               PHP-FPM and other tools. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  monitoring  9090   free           -               Prometheus. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  queue       9092   free           -               Kafka. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  search      9200   free           -               Elasticsearch. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  cache       11211  free           -               memcached. Came with walkdown</div>
+    <div class="ln" data-testid="cli.hub.standard.port">  database    27017  free           -               MongoDB. Came with walkdown</div>
+    <div class="ln"></div>
+    <div class="ln"><span class="dim">2 are in use. To add a port: walkdown hub standard add &lt;port&gt; --use &lt;text&gt;</span></div>
+    <div class="ln"><span class="dim">To remove one added here: walkdown hub standard remove &lt;port&gt;. Ports that came with walkdown stay.</span></div>
+    <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
+  </div>
+</body>
+</html>

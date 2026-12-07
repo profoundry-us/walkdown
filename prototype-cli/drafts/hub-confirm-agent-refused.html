@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-confirm-agent-refused -->
 <!-- Drawn by the design agent for request n-0667. Not yet accepted. -->
-<!-- Intent: An agent's confirm is refused: only a person confirms a command, because it runs with their whole account; nothing was confirmed, and the line says how the person does it, at a terminal or on the hub's page. -->
+<!-- Intent: An agent's confirm (--as-agent) is refused outright, one sentence to a line: only a person confirms a command, because it runs with their whole account; nothing was confirmed; it says how a person confirms it; exit 2. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -32,14 +32,14 @@
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub confirm --project shop --as-agent</div>
     <div data-testid="cli.refusal">
-      <div class="ln">An agent cannot confirm a command. Only a person does,</div>
-      <div class="ln">because the command runs with that person's whole account.</div>
+      <div class="ln">An agent cannot confirm a command.</div>
+      <div class="ln">Only a person does, because the command runs with that person's whole account.</div>
       <div class="ln">Nothing was confirmed.</div>
     </div>
     <div class="ln"></div>
-    <div class="ln">Ask the person to confirm shop's commands, at a terminal or on the hub's page:</div>
+    <div class="ln">A person confirms shop's commands at a terminal, or on the hub's page:</div>
     <div class="ln">  walkdown hub confirm --project shop</div>
-    <div class="ln">  http://localhost:4700/hub/</div>
+    <div class="ln">  http://hub.walkdown.localhost:4700/hub/</div>
     <div class="ln exit bad" data-testid="cli.exit">[exit 2]</div>
   </div>
 </body>

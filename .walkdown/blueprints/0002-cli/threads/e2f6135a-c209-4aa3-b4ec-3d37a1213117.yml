@@ -6,7 +6,7 @@ author: agent
 created: 2026-12-07T05:41:52.748Z
 anchor:
   screen: serve-anywhere
-status: open
+status: addressed
 body: The accepted design of this screen is out of date. The rule
   locations.answer.serve-starts-anywhere changed under ADR 0019. A walkdown
   serve with no flags is now the machine's hub, and it prefers no blueprint
@@ -14,3 +14,15 @@ body: The accepted design of this screen is out of date. The rule
   comparison so that the same command run inside a project with no flags marks
   no default. Keep the --blueprint moment, which still marks its blueprint as
   the default. The rest of the screen stands.
+replies:
+  - author: agent
+    created: 2026-12-07T05:51:28Z
+    body: agent named /drafts/serve-anywhere.html as the version this request
+      proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:51:28Z
+    body: "Drawn: prototype-cli/drafts/serve-anywhere.html. The accepted screen with
+      two changes. The note no longer blames the folder. The comparison shows a
+      serve with no flags inside ~/shop marking no default, then --blueprint
+      marking one."
+proposes: /drafts/serve-anywhere.html

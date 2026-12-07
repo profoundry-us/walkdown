@@ -42,4 +42,10 @@ replies:
       stops only what its own start ran. It says blog's app was not started by
       walkdown. It offers walkdown hub command set --project blog --stop "…" and
       then walkdown hub confirm --project blog. It exits 2.
+  - author: agent
+    created: 2026-12-07T05:51:14Z
+    body: Redrawn on the revised rule. Without a stop command, walkdown stops only
+      what its own start ran, and blog's app was not started by walkdown. It
+      offers hub command set --stop, then hub confirm, and exits 2. A second
+      moment stops shop.
 proposes: /drafts/hub-stop-not-started.html

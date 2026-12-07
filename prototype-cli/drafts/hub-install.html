@@ -1,11 +1,11 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-install -->
 <!-- Drawn by the design agent for request n-0672. Not yet accepted. -->
-<!-- Intent: walkdown hub install on macOS registers the hub with launchd so it starts at login, names the walkdown it will run by path and version as this machine's walkdown, and says how to take it out; the same command run again says it is already installed. -->
+<!-- Intent: hub install starts the hub now and has launchd start it at every login, says it is running on 4700, and names the walkdown it runs, ~/.walkdown/walkdown/bin/walkdown.js, with its version. Run again it changes nothing. A third moment, with a program not started by walkdown on 4700: the hub stays registered, nothing is started, the program is named, it says to stop it and run install again, and it exits 1. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>walkdown hub install has the system start the hub at login</title>
+<title>walkdown hub install starts the hub now and at every login</title>
 <style>
   :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #14161a; }
@@ -32,19 +32,27 @@
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub install</div>
     <div data-testid="cli.hub.install.registered">
-      <div class="ln">The hub is registered with launchd and starts whenever you log in.</div>
-      <div class="ln">It will run this machine's walkdown:</div>
-      <div class="ln">  /opt/homebrew/lib/node_modules/walkdown/bin/walkdown.js  (version 0.5.0)</div>
-      <div class="ln">Registered in ~/Library/LaunchAgents/dev.walkdown.hub.plist</div>
+      <div class="ln">The hub is registered with launchd and running on port 4700.</div>
+      <div class="ln">It starts again at every login.</div>
+      <div class="ln">It runs this walkdown:</div>
+      <div class="ln">  ~/.walkdown/walkdown/bin/walkdown.js  (version 0.5.0)</div>
     </div>
-    <div class="ln">To start it now without logging out: walkdown serve</div>
-    <div class="ln">To take it out: walkdown hub uninstall</div>
+    <div class="ln">To stop it and take it out: walkdown hub uninstall</div>
     <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
     <div class="ln"></div>
     <div class="ln"><span class="dim"># For comparison: run again</span></div>
     <div class="ln prompt"><b>~/code/shop $</b> walkdown hub install</div>
-    <div class="ln">The hub is already installed. It runs the same walkdown (version 0.5.0). Nothing changed.</div>
+    <div class="ln">The hub is already installed and running on port 4700. Nothing changed.</div>
     <div class="ln exit">[exit 0]</div>
+    <div class="ln"></div>
+    <div class="ln"><span class="dim"># For comparison: after an uninstall, with a program not started by walkdown on 4700</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub install</div>
+    <div data-testid="cli.hub.install.port-in-use">
+      <div class="ln">The hub is registered with launchd, and nothing was started.</div>
+      <div class="ln">A program not started by walkdown is using port 4700: node (pid 4821).</div>
+      <div class="ln">Stop it, then run `walkdown hub install` again.</div>
+    </div>
+    <div class="ln exit bad" data-testid="cli.exit">[exit 1]</div>
   </div>
 </body>
 </html>

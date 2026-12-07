@@ -1,11 +1,11 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-start -->
 <!-- Drawn by the design agent for request n-0669. Not yet accepted. -->
-<!-- Intent: walkdown hub start runs shop's confirmed command in its folder through the person's login shell and apart from this terminal, waits for web's port, and says web is up at 6100 and how to stop it. -->
+<!-- Intent: hub start runs shop's confirmed command in its folder, apart from this terminal, and says shop is up once each app answers: web at 6100, api at 6101 and db at 5432, each named. A second start runs nothing and says shop is already up. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>walkdown hub start runs the confirmed command and says when the app is up</title>
+<title>walkdown hub start runs the confirmed command and says when each app is up</title>
 <style>
   :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #14161a; }
@@ -35,17 +35,19 @@
       <div class="ln">Running `bin/dev` in ~/code/shop, in your login shell and apart from this terminal.</div>
       <div class="ln">It keeps running if this terminal closes or the hub restarts.</div>
     </div>
-    <div class="ln"><span class="dim">Waiting for web on port 6100...</span></div>
+    <div class="ln"><span class="dim">Waiting for each app to answer at its port...</span></div>
     <div data-testid="cli.hub.start.up">
-      <div class="ln">web is up at 6100, after 4s. shop is up.</div>
-      <div class="ln">Open it: http://localhost:6100/</div>
+      <div class="ln">  web         up at 6100</div>
+      <div class="ln">  api         up at 6101</div>
+      <div class="ln">  db          up at 5432</div>
+      <div class="ln">shop is up after 4s.</div>
     </div>
     <div class="ln">To stop it: walkdown hub stop --project shop</div>
     <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
     <div class="ln"></div>
-    <div class="ln"><span class="dim"># For comparison: the same start when web already answers</span></div>
+    <div class="ln"><span class="dim"># For comparison: the same start again</span></div>
     <div class="ln prompt"><b>~/code/shop $</b> walkdown hub start --project shop</div>
-    <div class="ln">web is already up at 6100. Nothing was run.</div>
+    <div class="ln">shop is already up: web at 6100, api at 6101 and db at 5432 answer. Nothing was run.</div>
     <div class="ln exit">[exit 0]</div>
   </div>
 </body>

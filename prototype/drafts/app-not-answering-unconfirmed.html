@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- DESIGN DRAFT: app-not-answering-unconfirmed -->
-<!-- Drawn for design request n-0678 (rule panel.apps.unconfirmed-sends-to-the-hub), from the accepted app-not-answering and the app-not-answering-start draft. Not yet accepted. -->
+<!-- Drawn for design request n-0678 (rule panel.apps.unconfirmed-sends-to-the-hub), from the accepted app-not-answering and the app-not-answering-start draft. Not yet accepted. Revised after the review, 2026-12-06: the link goes to the hub's own host. -->
 <!-- Intent: as app-not-answering-start, but shop's command is not confirmed: the line shows the command and its folder with no Start, and a link says it must be confirmed on the hub's page first and opens that page at shop; once it is confirmed there, Start appears without a reload. -->
 <html lang="en" data-theme="wireframe">
 <head>
@@ -121,8 +121,8 @@
     <span class="app-command" data-testid="panel.app-command" id="command"
           title="shop's start command on this machine. It has not been confirmed, so walkdown will not run it.">shop starts with <code>bin/dev</code>, in <code>~/code/shop</code>. Not confirmed yet.</span>
     <a class="confirm-on-hub" data-testid="panel.app-confirm-on-hub" id="confirm-link"
-       href="http://localhost:4700/hub/#shop" target="_blank" rel="noopener"
-       title="Opens the hub's page at shop, in a new tab. A person may also confirm it at a terminal: walkdown hub confirm --project shop">It must be confirmed on the hub's page first ↗</a>
+       href="http://hub.walkdown.localhost:4700/hub/#shop" target="_blank" rel="noopener"
+       title="Opens the hub's page at shop's entry, in a new tab">It must be confirmed on the hub's page first ↗</a>
     <!-- No Start while the command is unconfirmed. The mockup adds it, with its
          anchor panel.app-start, only once the hub's page has confirmed it. -->
     <button class="btn btn-xs btn-neutral" id="start-btn" hidden

@@ -1,11 +1,11 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-ports -->
 <!-- Drawn by the design agent for request n-0660. Not yet accepted. -->
-<!-- Intent: walkdown hub ports lists, in the same columns as walkdown hub, every range and its apps, every pool port a worktree holds, and the standard ports that matter, each saying whether something is listening and which program; quiet standard ports are counted on one line and --all lists them. -->
+<!-- Intent: walkdown hub ports on the example machine: ranges with apps (up or not answering), pool ports taken with the app, the project and the worktree, the two standard ports that matter (5432 shop's db, 6379 redis), and one line counting the free rest and pointing to walkdown hub standard. Every other port reads in use or free, and a program the system will not name reads unknown program. Same columns as walkdown hub; no line passes 100 columns. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>walkdown hub ports lists every range, pool port and standard port, and what listens</title>
+<title>walkdown hub ports lists every range, pool port and standard port that matters</title>
 <style>
   :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #14161a; }
@@ -32,43 +32,39 @@
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub ports</div>
     <div class="ln">walkdown hub ports: every port walkdown knows of on this machine</div>
-    <div class="ln"><span class="dim">  NAME        PORT   NOW            PROGRAM       DETAIL</span></div>
+    <div class="ln"><span class="dim">  NAME        PORT   NOW            PROGRAM         DETAIL</span></div>
     <div class="ln"></div>
     <div data-testid="cli.hub.ports.range">
       <div class="ln"><span class="dim">RANGES  a hundred ports each, named by the first</span></div>
-      <div class="ln">hub         4700 to 4799   walkdown's own; no project's range may hold them</div>
-      <div class="ln">  hub         4700   <span data-testid="cli.hub.ports.listening">listening      node</span>          this hub</div>
-      <div class="ln">shop        6100 to 6199</div>
-      <div class="ln">  web         6100   <span data-testid="cli.hub.ports.listening">listening      node</span>          </div>
-      <div class="ln">  db          5432   <span data-testid="cli.hub.ports.listening">listening      postgres</span>      its own port, outside the range</div>
-      <div class="ln">blog        6200 to 6299</div>
-      <div class="ln">  web         6200   <span data-testid="cli.hub.ports.listening">not answering  -</span>             </div>
+      <div class="ln">walkdown      4700 to 4799   walkdown's own: the hub, its scratch copies and dev servers</div>
+      <div class="ln">  hub         4700   <span data-testid="cli.hub.ports.listening">in use         node</span>            this hub</div>
+      <div class="ln">shop          6100 to 6199</div>
+      <div class="ln">  web         6100   <span data-testid="cli.hub.ports.listening">up             node</span>            </div>
+      <div class="ln">  api         6101   <span data-testid="cli.hub.ports.listening">not answering  -</span>               </div>
+      <div class="ln">  db          5432   <span data-testid="cli.hub.ports.listening">up             postgres</span>        its own port, outside the range</div>
+      <div class="ln">blog          6200 to 6299</div>
+      <div class="ln">  no apps yet</div>
     </div>
     <div class="ln"></div>
     <div data-testid="cli.hub.ports.pool">
-      <div class="ln"><span class="dim">POOL  the rest of each range, given to worktrees one port per app and given back</span></div>
-      <div class="ln">  shop        6101   <span data-testid="cli.hub.ports.listening">listening      node</span>          nobody holds it; not started by walkdown</div>
-      <div class="ln">  shop        6102   <span data-testid="cli.hub.ports.listening">listening      node</span>          held by ~/code/shop-search, for web</div>
-      <div class="ln">  shop        6103   <span data-testid="cli.hub.ports.listening">not answering  -</span>             held by ~/code/shop-login, for web</div>
-      <div class="ln">  Free to give out: shop 96 of 99, blog 99 of 99.</div>
-      <div class="ln">  A port with a program walkdown did not start is skipped.</div>
+      <div class="ln"><span class="dim">POOL  the rest of each range. A worktree is given one port per app, and gives it back</span></div>
+      <div class="ln">  web         6102   <span data-testid="cli.hub.ports.listening">in use         node</span>            shop, ~/code/shop-search</div>
+      <div class="ln">  -           6103   <span data-testid="cli.hub.ports.listening">in use         node</span>            shop. Not started by walkdown; passed over</div>
+      <div class="ln">  web         6104   <span data-testid="cli.hub.ports.listening">free           -</span>               shop, ~/code/shop-login</div>
+      <div class="ln">  api         6105   <span data-testid="cli.hub.ports.listening">free           -</span>               shop, ~/code/shop-login</div>
+      <div class="ln">  -           6107   <span data-testid="cli.hub.ports.listening">in use         unknown program</span> shop. Nobody holds it; passed over</div>
+      <div class="ln">  Free to give out: shop 93 of 98, blog 100 of 100.</div>
     </div>
     <div class="ln"></div>
+    <div class="ln"><span class="dim">STANDARD  ports common tools use by default. Never given out, never inside a suggested range</span></div>
     <div data-testid="cli.hub.ports.standard">
-      <div class="ln"><span class="dim">STANDARD  ports common tools use by default; never given out, never inside a suggested range</span></div>
-      <div class="ln">  database    5432   <span data-testid="cli.hub.ports.listening">listening      postgres</span>      PostgreSQL. shop's db, declared as its own port</div>
-      <div class="ln">  dev server  3000   <span data-testid="cli.hub.ports.listening">listening      ruby</span>          the usual Rails and Node default</div>
-      <div class="ln">  macOS       5000   <span data-testid="cli.hub.ports.listening">listening      ControlCenter</span> AirPlay Receiver</div>
-      <div class="ln">  macOS       7000   <span data-testid="cli.hub.ports.listening">listening      ControlCenter</span> AirPlay Receiver</div>
-      <div class="ln">  mail        5450   <span data-testid="cli.hub.ports.listening">not answering  -</span>             the team's mail catcher. Added on this machine</div>
-      <div class="ln">  Shown: a port something listens on, one a project declared, and one this machine added.</div>
-      <div class="ln">  20 other standard ports have nothing listening and are not shown.</div>
-      <div class="ln">  `walkdown hub ports --all` lists every standard port, with what it is usually for.</div>
+      <div class="ln">  database    5432   <span data-testid="cli.hub.ports.listening">in use         postgres</span>        PostgreSQL. shop's db</div>
+      <div class="ln">  cache       6379   <span data-testid="cli.hub.ports.listening">in use         redis</span>           Redis. No project declares it</div>
     </div>
+    <div class="ln" data-testid="cli.hub.ports.standard-rest">  22 other standard ports are free. `walkdown hub standard` lists them all.</div>
     <div class="ln"></div>
-    <div class="ln"><span class="dim">listening: something is on the port now, and the program where the system says.</span></div>
-    <div class="ln"><span class="dim">not answering: nothing is.</span></div>
-    <div class="ln"><span class="dim">The same list as data: walkdown hub ports --json</span></div>
+    <div class="ln"><span class="dim">up: an app's port answers. in use: a program is on the port now, named where the system says.</span></div>
+    <div class="ln"><span class="dim">free and not answering: nothing is on it. The same list as data: walkdown hub ports --json</span></div>
     <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
   </div>
 </body>

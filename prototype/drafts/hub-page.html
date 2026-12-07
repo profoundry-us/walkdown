@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-page -->
-<!-- Drawn for design request n-0675 (rule hubpage.list.one-page). Not yet accepted. -->
-<!-- Intent: the hub's own page at localhost:4700/hub/ is the browser's view of `walkdown hub ports`: warnings first, then each project with its range and apps, the pool ports in use and their worktrees, and the standard ports, each port saying listening or not answering and which program; quiet standard ports are counted on one line and open on request. -->
+<!-- Drawn for design request n-0675 (rule hubpage.list.one-page). Not yet accepted. Revised after the review, 2026-12-06. -->
+<!-- Intent: the hub's own page at hub.walkdown.localhost:4700/hub/ is the browser's view of `walkdown hub ports`: warnings first, then each project with its range and apps reading up or not answering, the pool ports taken with their app and worktree, and the standard ports that matter, every other port reading in use (and by which program) or free; one line counts the free standard ports and opens the full list. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -37,21 +37,21 @@
   .card { background: var(--b1); border: 1.5px dashed var(--line); border-radius: .25rem; padding: .75rem .9rem; }
   .kicker { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; opacity: .45; margin: 0 0 .4rem; }
   .sub { font-size: 11.5px; opacity: .6; }
+  .calm { font-size: 12.5px; opacity: .6; margin: 0; }
 
   /* Warnings: the one coloured thing on the page besides "up". */
   .warnings { border-color: color-mix(in oklab, var(--warn) 60%, transparent);
     background: color-mix(in oklab, var(--warn) 7%, var(--b1)); }
   .warning { display: flex; gap: .5rem; font-size: 13px; }
-  .warning + .warning { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--line); }
   .warning .mark { color: var(--warn); font-weight: 700; flex: none; }
   .warning p { margin: 0; }
   .warning p + p { margin-top: .2rem; }
 
-  /* A project. Its head names it as the registry does, then its folder and range. */
+  /* A project. Its head names it as the registry does, then its folder, whether
+     it is up, and its range. */
   .project-head { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; margin-bottom: .35rem; }
   .project-head .pname { font-size: 15px; font-weight: 700; }
   .project-head .range { margin-left: auto; font-size: 12.5px; }
-  .project-head .none { margin-left: auto; font-size: 12.5px; opacity: .7; }
 
   /* One table shape for every port, so the columns line up down the page as
      they do in `walkdown hub ports`. */
@@ -60,60 +60,85 @@
   td { padding: .3rem .5rem .3rem 0; border-top: 1px dashed var(--b3); vertical-align: baseline; }
   td.port, th.port { width: 4.5rem; font-family: var(--mono); font-size: 12px; }
   td.who, th.who { width: 9rem; }
-  td.now, th.now { width: 8.5rem; }
-  td.prog, th.prog { width: 8rem; font-family: var(--mono); font-size: 12px; }
+  td.now, th.now { width: 15rem; }
   td.detail { opacity: .7; font-size: 12.5px; }
 
-  .now span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-  .now i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .state { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .state i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .state code { font-size: 11.5px; }
   .is-up i { background: var(--up); }
   .is-up { color: var(--up); font-weight: 600; }
+  .is-used i { background: color-mix(in oklab, var(--ink) 70%, transparent); }
   .is-quiet i { background: transparent; border: 1.5px solid color-mix(in oklab, var(--ink) 35%, transparent); }
   .is-quiet { opacity: .7; }
-
-  .badge { display: inline-block; font-size: 10.5px; padding: 0 .4rem; border: 1px dashed var(--line); border-radius: .25rem; margin-left: .35rem; opacity: .8; white-space: nowrap; }
+  .project-head .state { font-size: 12px; }
 
   .foot { margin-top: .5rem; font-size: 12px; opacity: .65; }
   .foot p { margin: .15rem 0; }
 
+  /* The free standard ports: one line that counts them and opens the list. */
   details summary { cursor: pointer; list-style: none; margin-top: .5rem; font-size: 12.5px; }
   details summary::-webkit-details-marker { display: none; }
   details summary .open { text-decoration: underline dashed; text-underline-offset: 2px; font-weight: 600; margin-left: .35rem; }
-  details[open] summary .open::after { content: ' — hide them'; font-weight: 400; }
+  details[open] summary .open::after { content: ' (close it)'; font-weight: 400; }
   details table { margin-top: .4rem; }
 
   .no-command { margin-top: .5rem; padding-top: .5rem; border-top: 1px dashed var(--line); font-size: 12.5px; }
   .no-command code { background: var(--b2); padding: 1px 4px; border-radius: .2rem; }
+  .elsewhere { margin-top: .5rem; padding-top: .5rem; border-top: 1px dotted var(--line); font-size: 12px; opacity: .5; font-style: italic; }
 
   .legend { font-size: 12px; opacity: .6; }
   .legend p { margin: .15rem 0; }
+
+  /* A project's commands, and the buttons that run them. */
+  .commands { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--line); font-size: 13px; }
+  .commands.flush { border-top: 0; margin-top: 0; padding-top: 0; }
+  .commands.needs-you .cmd-state b { color: var(--warn); }
+  .cmd-state { margin: 0 0 .4rem; }
+  .cmd-state.done b { color: var(--up); }
+  .cmd-grid { display: grid; grid-template-columns: 3.5rem 1fr; gap: .25rem .5rem; align-items: baseline; }
+  .cmd-grid + .cmd-grid { margin-top: .25rem; }
+  .cmd-label { font-size: 11.5px; opacity: .6; }
+  code.cmd { display: block; background: var(--b2); padding: .25rem .5rem; border-radius: .25rem;
+    white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+  code.cmd mark { background: color-mix(in oklab, var(--warn) 20%, transparent); color: inherit; padding: 0 2px; }
+  code.cmd .was { opacity: .55; margin-left: .75rem; font-family: var(--sans); font-size: 11.5px; }
+  .actions { display: flex; align-items: center; gap: .75rem; margin-top: .6rem; flex-wrap: wrap; }
+  .btn { font: 600 12px/1 var(--sans); height: 1.75rem; padding: 0 .75rem; border-radius: .25rem; cursor: pointer;
+    border: 1px solid var(--line); background: var(--b1); color: var(--ink); display: inline-flex; align-items: center; gap: .4rem; }
+  .btn-neutral { background: var(--neutral); color: var(--neutral-ink); border-color: transparent; }
+  .btn code { font-size: 11.5px; font-weight: 600; }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .commands.failed .cmd-state { color: var(--warn); }
+  .commands.failed .cmd-state code { color: var(--ink); }
+  .output { margin: .4rem 0 0; padding: .4rem .6rem; max-height: 9rem; overflow: auto; border-radius: .25rem;
+    background: var(--b2); font: 11.5px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+  .elided { opacity: .6; border-style: dotted; }
+
+  /* Mockup framing, not part of the design. */
+  .moments-head { margin-top: 1.5rem; padding-top: 1rem; border-top: 2px dashed var(--line);
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; opacity: .5; }
+  .moment-label { margin: .5rem 0 -.5rem; font-size: 12px; font-style: italic; opacity: .65; }
 </style>
 </head>
 <body>
   <header>
     <span class="name">walkdown</span>
-    <span class="where">hub · this machine · localhost:4700</span>
+    <span class="where">hub · this machine · hub.walkdown.localhost:4700</span>
     <!-- Whether each app is up is kept current without a reload. -->
     <span class="live" title="The page checks every port again every few seconds">
       <i></i>Kept current. Checked 2s ago.</span>
   </header>
 
   <main>
-    <p class="lede">Every port walkdown knows of on this machine, whose it is, and whether something
-      is listening on it now. The same list as <code>walkdown hub ports</code>.</p>
+    <p class="lede">Every port walkdown knows of on this machine, whose it is, and whether it is in use now.
+      The same list as <code>walkdown hub ports</code>.</p>
 
-    <!-- Warnings first: they are why most people open this page. Each is the
-         command line's warning, word for word, with how to settle it. -->
-    <section class="card warnings" aria-label="Warnings">
-      <p class="kicker">1 warning</p>
-      <div class="warning" data-testid="hub.warning">
-        <span class="mark">⚠</span>
-        <div>
-          <p>blog's web is declared at 6150, which lies in shop's range 6100 to 6199.</p>
-          <p class="sub">Two apps could be given the same port. Moving one project's range on this machine settles it.
-            For example, to give blog a range of its own: <code>walkdown hub range --project blog --first 6200</code></p>
-        </div>
-      </div>
+    <!-- Warnings head the page when `walkdown hub ports` gives any. This
+         machine gives none, so the place says so; a warning as it reads is at
+         the foot of the draft, for comparison. -->
+    <section class="card" aria-label="Warnings">
+      <p class="calm">No warnings. No two ranges overlap, and no app's port lies in another project's range.</p>
     </section>
 
     <!-- The hub's own hundred ports, which no project's range may hold. -->
@@ -125,8 +150,7 @@
       </div>
       <table>
         <tr><td class="who">this hub</td><td class="port">4700</td>
-          <td class="now" data-testid="hub.listening"><span class="is-up"><i></i>listening</span></td>
-          <td class="prog">node</td><td class="detail">this page</td></tr>
+          <td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>node</code></span></td><td class="detail">this page</td></tr>
       </table>
     </section>
 
@@ -136,114 +160,146 @@
       <div class="project-head" data-testid="hub.project">
         <span class="pname">shop</span>
         <span class="mono sub">~/code/shop</span>
+        <span class="state is-quiet"><i></i>not answering</span>
         <span class="range mono" data-testid="hub.range">6100 to 6199</span>
       </div>
       <table>
-        <tr><th class="who">App</th><th class="port">Port</th><th class="now">Now</th><th class="prog">Program</th><th>Detail</th></tr>
+        <tr><th class="who">App</th><th class="port">Port</th><th class="now">Now</th><th>Detail</th></tr>
         <tr data-testid="hub.app"><td class="who">web</td><td class="port">6100</td>
-          <td class="now" data-testid="hub.listening"><span class="is-up"><i></i>up</span></td>
-          <td class="prog">node</td><td class="detail">started outside walkdown</td></tr>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">not started by walkdown</td></tr>
         <tr data-testid="hub.app"><td class="who">api</td><td class="port">6101</td>
-          <td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td>
-          <td class="prog">–</td><td class="detail"></td></tr>
+          <td class="now"><span class="state is-quiet"><i></i>not answering</span></td><td class="detail"></td></tr>
+        <tr data-testid="hub.app"><td class="who">db</td><td class="port">5432</td>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">its own port, outside the range. Not started by walkdown</td></tr>
       </table>
-      <div class="no-command">No start command on this machine. Give it one with
-        <code>walkdown hub command --project shop --start "&lt;command&gt;" --in &lt;folder&gt;</code></div>
+      <p class="elsewhere">shop's commands, Confirm, Start and Stop: as drawn on hub-page-confirm.</p>
     </section>
 
     <section class="card" id="blog" aria-label="blog">
       <div class="project-head" data-testid="hub.project">
         <span class="pname">blog</span>
         <span class="mono sub">~/code/blog</span>
-        <span class="none">No range yet. Give it one with <code>walkdown hub range --project blog --first &lt;port&gt;</code></span>
+        <span class="state is-quiet"><i></i>not answering</span>
+        <span class="range mono" data-testid="hub.range">6200 to 6299</span>
       </div>
       <table>
-        <tr><th class="who">App</th><th class="port">Port</th><th class="now">Now</th><th class="prog">Program</th><th>Detail</th></tr>
-        <tr data-testid="hub.app"><td class="who">web</td><td class="port">6150</td>
-          <td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td>
-          <td class="prog">–</td><td class="detail">its own port, inside shop's range ⚠</td></tr>
+        <tr><th class="who">App</th><th class="port">Port</th><th class="now">Now</th><th>Detail</th></tr>
+        <tr data-testid="hub.app"><td class="who">web</td><td class="port">6200</td>
+          <td class="now"><span class="state is-quiet"><i></i>not answering</span></td><td class="detail"></td></tr>
       </table>
-      <div class="no-command">No start command on this machine. Give it one with
-        <code>walkdown hub command --project blog --start "&lt;command&gt;" --in &lt;folder&gt;</code></div>
+      <p class="elsewhere">blog's commands, Start and Stop: as drawn on hub-page-confirm.</p>
     </section>
 
-    <!-- Pool ports in use: the worktree folder is the thing a person looks for. -->
-    <section class="card" data-testid="hub.pool" aria-label="Pool ports in use">
-      <p class="kicker">Pool ports in use</p>
+    <!-- Pool ports taken: the worktree folder is the thing a person looks for. -->
+    <section class="card" data-testid="hub.pool" aria-label="Pool ports taken">
+      <p class="kicker">Pool ports taken</p>
       <p class="sub" style="margin:0 0 .4rem">The rest of each range, given to worktrees one port per app, and given back when the worktree is gone.</p>
       <table>
-        <tr><th class="who">Project</th><th class="port">Port</th><th class="now">Now</th><th class="prog">Program</th><th>Held by</th></tr>
-        <tr><td class="who">shop · web</td><td class="port">6110</td>
-          <td class="now" data-testid="hub.listening"><span class="is-up"><i></i>listening</span></td>
-          <td class="prog">node</td><td class="detail mono">~/code/shop-search</td></tr>
-        <tr><td class="who">shop · api</td><td class="port">6111</td>
-          <td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td>
-          <td class="prog">–</td><td class="detail mono">~/code/shop-search</td></tr>
-        <tr><td class="who">shop</td><td class="port">6105</td>
-          <td class="now" data-testid="hub.listening"><span class="is-up"><i></i>listening</span></td>
-          <td class="prog">node</td><td class="detail">nobody holds it, and walkdown did not start it. It is skipped when ports are given out.</td></tr>
+        <tr><th class="who">Taken for</th><th class="port">Port</th><th class="now">Now</th><th>Held by</th></tr>
+        <tr><td class="who">shop · web</td><td class="port">6102</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>node</code></span></td><td class="detail"><span class="mono">~/code/shop-search</span></td></tr>
+        <tr><td class="who">shop · web</td><td class="port">6104</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"><span class="mono">~/code/shop-login</span></td></tr>
+        <tr><td class="who">shop · api</td><td class="port">6105</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"><span class="mono">~/code/shop-login</span></td></tr>
+        <tr><td class="who">shop</td><td class="port">6103</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>node</code></span></td><td class="detail">nobody holds it. Not started by walkdown, so it is skipped when ports are given out</td></tr>
+        <tr><td class="who">shop</td><td class="port">6107</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by unknown program</span></td><td class="detail">nobody holds it. Not started by walkdown, so it is skipped when ports are given out</td></tr>
       </table>
-      <div class="foot"><p>Free to give out: shop 95 of 98. blog has no range, so no pool.</p></div>
+      <div class="foot"><p>Free to give out: shop 93 of 98, blog 99 of 99.</p></div>
     </section>
 
-    <!-- Standard ports. Shown: one something listens on, one a project declared,
-         and one this machine added. The quiet rest are counted on one line and
-         open on request, as `walkdown hub ports --all` lists them. -->
+    <!-- Standard ports: those in use, declared as an app, or added on this
+         machine. One line under them counts the free rest and opens the full
+         list, as `walkdown hub standard` gives it at a terminal. -->
     <section class="card" data-testid="hub.standard" aria-label="Standard ports">
       <p class="kicker">Standard ports</p>
       <p class="sub" style="margin:0 0 .4rem">Ports common tools use by default. walkdown never gives one out of a pool, and never suggests a range that holds one.</p>
       <table>
-        <tr><th class="who">Usually for</th><th class="port">Port</th><th class="now">Now</th><th class="prog">Program</th><th>Detail</th></tr>
+        <tr><th class="who">Usually for</th><th class="port">Port</th><th class="now">Now</th><th>Detail</th></tr>
         <tr><td class="who">PostgreSQL</td><td class="port">5432</td>
-          <td class="now" data-testid="hub.listening"><span class="is-up"><i></i>listening</span></td>
-          <td class="prog">postgres</td><td class="detail"></td></tr>
-        <tr><td class="who">dev servers</td><td class="port">3000</td>
-          <td class="now" data-testid="hub.listening"><span class="is-up"><i></i>listening</span></td>
-          <td class="prog">ruby</td><td class="detail">the usual Rails and Node default</td></tr>
-        <tr><td class="who">macOS</td><td class="port">5000</td>
-          <td class="now" data-testid="hub.listening"><span class="is-up"><i></i>listening</span></td>
-          <td class="prog">ControlCenter</td><td class="detail">AirPlay Receiver</td></tr>
-        <tr><td class="who">macOS</td><td class="port">7000</td>
-          <td class="now" data-testid="hub.listening"><span class="is-up"><i></i>listening</span></td>
-          <td class="prog">ControlCenter</td><td class="detail">AirPlay Receiver</td></tr>
-        <tr><td class="who">mail catcher</td><td class="port">5450</td>
-          <td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td>
-          <td class="prog">–</td><td class="detail">the team's mail catcher <span class="badge">added on this machine</span></td></tr>
+          <td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>postgres</code></span></td><td class="detail">shop's db</td></tr>
+        <tr><td class="who">Redis</td><td class="port">6379</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>redis</code></span></td><td class="detail"></td></tr>
       </table>
       <details>
-        <summary>20 other standard ports have nothing listening.<span class="open">Show them</span></summary>
+        <summary>22 other standard ports are free.<span class="open">Open the full list</span></summary>
         <table>
-          <tr><td class="who">MySQL</td><td class="port">3306</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail"></td></tr>
-          <tr><td class="who">Redis</td><td class="port">6379</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail"></td></tr>
-          <tr><td class="who">MongoDB</td><td class="port">27017</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail"></td></tr>
-          <tr><td class="who">Memcached</td><td class="port">11211</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail"></td></tr>
-          <tr><td class="who">Elasticsearch</td><td class="port">9200</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail"></td></tr>
-          <tr><td class="who">RabbitMQ</td><td class="port">5672</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail"></td></tr>
-          <tr><td class="who">SQL Server</td><td class="port">1433</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail"></td></tr>
-          <tr><td class="who">dev servers</td><td class="port">3001</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail">the next one up from 3000</td></tr>
-          <tr><td class="who">dev servers</td><td class="port">4000</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail">Phoenix, Jekyll</td></tr>
-          <tr><td class="who">dev servers</td><td class="port">4200</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail">Angular</td></tr>
-          <tr><td class="who">dev servers</td><td class="port">5173</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail">Vite</td></tr>
-          <tr><td class="who">dev servers</td><td class="port">4173</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail">Vite preview</td></tr>
-          <tr><td class="who">dev servers</td><td class="port">8000</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail">Django, Python</td></tr>
-          <tr><td class="who">dev servers</td><td class="port">8080</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail">the usual second HTTP port</td></tr>
-          <tr><td class="who">dev servers</td><td class="port">8081</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail">Metro</td></tr>
-          <tr><td class="who">dev servers</td><td class="port">1313</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail">Hugo</td></tr>
-          <tr><td class="who">dev servers</td><td class="port">6006</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail">Storybook</td></tr>
-          <tr><td class="who">dev servers</td><td class="port">19006</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail">Expo</td></tr>
-          <tr><td class="who">notebooks</td><td class="port">8888</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail">Jupyter</td></tr>
-          <tr><td class="who">app servers</td><td class="port">9000</td><td class="now" data-testid="hub.listening"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail">PHP-FPM, SonarQube</td></tr>
+        <tr><td class="who">MySQL</td><td class="port">3306</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+        <tr><td class="who">MongoDB</td><td class="port">27017</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+        <tr><td class="who">Memcached</td><td class="port">11211</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+        <tr><td class="who">Elasticsearch</td><td class="port">9200</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+        <tr><td class="who">RabbitMQ</td><td class="port">5672</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+        <tr><td class="who">SQL Server</td><td class="port">1433</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+        <tr><td class="who">dev servers</td><td class="port">3000</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">the usual Rails and Node default</td></tr>
+        <tr><td class="who">dev servers</td><td class="port">3001</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">the next one up from 3000</td></tr>
+        <tr><td class="who">dev servers</td><td class="port">4000</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">Phoenix, Jekyll</td></tr>
+        <tr><td class="who">dev servers</td><td class="port">4200</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">Angular</td></tr>
+        <tr><td class="who">dev servers</td><td class="port">5173</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">Vite</td></tr>
+        <tr><td class="who">dev servers</td><td class="port">4173</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">Vite preview</td></tr>
+        <tr><td class="who">dev servers</td><td class="port">8000</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">Django, Python</td></tr>
+        <tr><td class="who">dev servers</td><td class="port">8080</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">the usual second HTTP port</td></tr>
+        <tr><td class="who">dev servers</td><td class="port">8081</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">Metro</td></tr>
+        <tr><td class="who">dev servers</td><td class="port">1313</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">Hugo</td></tr>
+        <tr><td class="who">dev servers</td><td class="port">6006</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">Storybook</td></tr>
+        <tr><td class="who">dev servers</td><td class="port">19006</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">Expo</td></tr>
+        <tr><td class="who">notebooks</td><td class="port">8888</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">Jupyter</td></tr>
+        <tr><td class="who">app servers</td><td class="port">9000</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">PHP-FPM, SonarQube</td></tr>
+        <tr><td class="who">macOS</td><td class="port">5000</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">AirPlay Receiver</td></tr>
+        <tr><td class="who">macOS</td><td class="port">7000</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">AirPlay Receiver</td></tr>
         </table>
       </details>
-      <div class="foot"><p>Add one of your own with <code>walkdown hub standard add &lt;port&gt; --use "&lt;what it is for&gt;"</code>.</p></div>
     </section>
 
     <div class="legend">
-      <p><b>up</b>, <b>listening</b>: something answers on the port now. The program is named where the system says.
-        An app is up when its port answers, whoever started it.</p>
-      <p><b>not answering</b>: nothing does.</p>
+      <p><b>up</b>: the app answers at its port, whoever started it. <b>not answering</b>: it does not.
+        A project is up once each of its apps answers.</p>
+      <p><b>in use</b>: a program has the port now, named where the system says, and otherwise <b>unknown program</b>.
+        <b>free</b>: nothing has it.</p>
       <p>The same list as data: <code>walkdown hub ports --json</code></p>
     </div>
+
+    <!-- ===================================================================
+         For comparison, not this machine: how a warning reads when
+         `walkdown hub ports` gives one. It takes the place of "No warnings"
+         at the top of the page.
+         =================================================================== -->
+    <div class="moments-head">For comparison: the top of the page when a warning is given</div>
+    <p class="moment-label">After <code>walkdown hub range set --project blog --first 6150</code> on this machine.</p>
+    <section class="card warnings" aria-label="Warnings">
+      <p class="kicker">1 warning</p>
+      <div class="warning" data-testid="hub.warning">
+        <span class="mark">⚠</span>
+        <div>
+          <p>blog's range 6150 to 6249 overlaps shop's range at 6150 to 6199.</p>
+          <p class="sub">Two apps could be given the same port. Moving one project's range on this machine settles it.
+            For example: <code>walkdown hub range set --project blog --first 6200</code></p>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>

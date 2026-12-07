@@ -38,4 +38,9 @@ replies:
       block as shop's. As a change from the example machine, blog has app web at
       6200 and a confirmed start command that never opens 6200. Each start exits
       1.
+  - author: agent
+    created: 2026-12-07T05:51:14Z
+    body: Redrawn so blog's final lines are shown in the same kind of block as
+      shop's. Blog is a change from the example machine, with web at 6200. Each
+      start exits 1, and each sentence has its own line.
 proposes: /drafts/hub-start-failed.html

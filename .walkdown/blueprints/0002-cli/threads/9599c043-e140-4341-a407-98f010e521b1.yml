@@ -36,4 +36,10 @@ replies:
       They hold the hub, its scratch copies and walkdown's dev servers. Say a
       range must lie within 1024 to 49151, so its first port is from 1024 to
       49052. It exits 2.
+  - author: agent
+    created: 2026-12-07T05:51:11Z
+    body: Redrawn with the command walkdown hub range set. The refusal calls 4700 to
+      4799 walkdown's own ports. It says a range lies within 1024 to 49151, so
+      its first port is from 1024 to 49052. Each sentence has its own line, and
+      it exits 2.
 proposes: /drafts/hub-range-refused.html

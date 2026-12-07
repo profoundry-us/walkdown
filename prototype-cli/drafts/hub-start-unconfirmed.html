@@ -1,11 +1,11 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-start-unconfirmed -->
 <!-- Drawn by the design agent for request n-0668. Not yet accepted. -->
-<!-- Intent: An agent's start of shop runs nothing, because its command is not confirmed: the line names the command and its folder and says where a person confirms it, and the exit is non-zero since nothing started. -->
+<!-- Intent: An agent's start of shop runs nothing and says so: no person has confirmed shop's start command. It names the command, the folder and where to confirm it, keeps the line to run the start again, and exits 2. Nothing waits. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>An agent's start of an unconfirmed command waits for the person</title>
+<title>A start of an unconfirmed command runs nothing</title>
 <style>
   :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #14161a; }
@@ -31,15 +31,15 @@
   <div class="term">
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub start --project shop --as-agent</div>
-    <div data-testid="cli.hub.start.waits">
-      <div class="ln">Nothing was started. shop's start command has not been confirmed by a person, so it waits.</div>
+    <div data-testid="cli.hub.start.unconfirmed">
+      <div class="ln">Nothing was started, because no person has confirmed shop's start command.</div>
       <div class="ln">  start       bin/dev</div>
       <div class="ln">  in          ~/code/shop</div>
       <div class="ln">A person confirms it at a terminal with `walkdown hub confirm --project shop`, or on the hub's page:</div>
-      <div class="ln">  http://localhost:4700/hub/</div>
-      <div class="ln">When it is confirmed, run the start again.</div>
+      <div class="ln">  http://hub.walkdown.localhost:4700/hub/</div>
     </div>
-    <div class="ln exit bad" data-testid="cli.exit">[exit 1]</div>
+    <div class="ln">When it is confirmed, run the start again.</div>
+    <div class="ln exit bad" data-testid="cli.exit">[exit 2]</div>
   </div>
 </body>
 </html>

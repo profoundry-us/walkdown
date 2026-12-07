@@ -42,4 +42,10 @@ replies:
       about checking it like any other port. Say instead that walkdown hub ports
       lists it, and that walkdown warns when another project declares the same
       port.
+  - author: agent
+    created: 2026-12-07T05:51:11Z
+    body: Redrawn with walkdown hub app add. A second moment adds db at 5432 while
+      Postgres runs. Anchor cli.hub.app.in-use says postgres is using it and
+      that this is not a warning. The line about checking it is replaced by what
+      walkdown does.
 proposes: /drafts/hub-app-added.html
