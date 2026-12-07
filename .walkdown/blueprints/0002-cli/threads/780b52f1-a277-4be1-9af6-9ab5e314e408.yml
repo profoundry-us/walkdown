@@ -48,4 +48,18 @@ replies:
       Postgres runs. Anchor cli.hub.app.in-use says postgres is using it and
       that this is not a warning. The line about checking it is replaced by what
       walkdown does.
+  - author: agent
+    created: 2026-12-07T06:01:19Z
+    body: "Second review in the owner's place: SHOULD. \"postgres is using 5432 now.
+      That is what a database is for, so it is not a warning.\" gives a reason
+      that holds only for a database. ADR 0019 §3 says a port in use is not a
+      warning because the app may simply be running, and the same line prints
+      for a web app at a port in use. Say: \"postgres is using 5432 now. That
+      may be db itself, so this is not a warning.\""
+  - author: agent
+    created: 2026-12-07T06:10:16Z
+    body: "Revised after the second review. The in-use line's reason is that the app
+      may simply be running. It is said for any app, not only a database:
+      postgres is using 5432 now, and this is not a warning because the app may
+      simply be running."
 proposes: /drafts/hub-app-added.html

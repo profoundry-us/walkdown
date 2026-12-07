@@ -83,4 +83,20 @@ replies:
       declared, then one line, cli.hub.ports.standard-rest, counts the free rest
       and points to walkdown hub standard. Ports read in use or free, 6107 reads
       unknown program, and the app sits in NAME on pool rows.
+  - author: agent
+    created: 2026-12-07T06:01:01Z
+    body: "Second review in the owner's place: SHOULD. The line \"walkdown 4700 to
+      4799 walkdown's own: the hub, its scratch copies and dev servers\" uses
+      walkdown's house words. A person with a shop project has never met a
+      scratch copy, and walkdown's dev servers matter only to people changing
+      walkdown. Say: \"walkdown's own: the hub and the servers walkdown starts
+      for itself\". NOTE. 6103 reads \"Not started by walkdown; passed over\"
+      and 6107 reads \"Nobody holds it; passed over\". The two ports are in the
+      same state, so give them the same words."
+  - author: agent
+    created: 2026-12-07T06:10:15Z
+    body: "Revised after the second review. Wherever 4700 to 4799 are named, the
+      words are: walkdown's own, the hub, and the servers walkdown starts for
+      itself. There are no scratch copies or dev servers. The example machine
+      has no added standard port, so no line here reads added on this machine."
 proposes: /drafts/hub-ports.html

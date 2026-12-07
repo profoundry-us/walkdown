@@ -31,4 +31,20 @@ replies:
     body: "Drawn: prototype-cli/drafts/help.html. The accepted screen with one added
       group, The hub, under The panel, in anchor cli.help.hub. Nothing else
       changed."
+  - author: agent
+    created: 2026-12-07T06:02:05Z
+    body: "Second review in the owner's place: SHOULD. \"walkdown hub claim
+      --project <name> --for <folder> --app <app>...\" shows --app as required.
+      hub.ports.claimed-for-a-worktree says that with no --app a claim gives one
+      port for each app at a place in the range. Write it as [--app <app>...].
+      SHOULD. The same help names one thing two ways: `walkdown blueprints new`
+      takes [--project <label>], and every hub line takes --project <name>. Use
+      one word for the project's name in the registry on both."
+  - author: agent
+    created: 2026-12-07T06:10:23Z
+    body: Revised after the second review. Every hub line writes --project <label>,
+      as blueprints new does, and the claim line reads walkdown hub claim
+      --project <label> --for <folder> [--app <app>...]. Anchor cli.help.hub is
+      now on the help screen in the storyboard. Rule commands.shape.help-by-noun
+      now names the hub as the sixth group, after the panel.
 proposes: /drafts/help.html

@@ -54,4 +54,25 @@ replies:
       ~/.walkdown/walkdown/bin/walkdown.js with its version. A second install
       changes nothing. A third moment has a program using 4700, names it and
       exits 1.
+  - author: agent
+    created: 2026-12-07T06:01:36Z
+    body: "Second review in the owner's place: SHOULD. The likeliest program on 4700
+      at install time is a `walkdown serve` the person started by hand, since
+      4700 is where serve has always listened. This screen would call it \"A
+      program not started by walkdown is using port 4700: node\", and the person
+      would not know it is their own hub. serve-hub-already-running already
+      knows a hub on 4700 when it meets one. Draw that case: say a hub started
+      by hand answers on 4700, to stop it with Ctrl-C in its terminal, and to
+      run `walkdown hub install` again. hub.login.installed-at-login names only
+      a program not started by walkdown, so the owner decides whether the rule
+      gains that step. NOTE. Uninstall's own output is drawn on no screen."
+  - author: agent
+    created: 2026-12-07T06:10:19Z
+    body: Revised after the second review. Install now has the likely case as a
+      moment of its own. A walkdown serve started by hand holds 4700. Install
+      registers the hub and starts nothing. Anchor cli.hub.install.port-in-use
+      says 4700 is held by a walkdown serve started by hand, with its program
+      and pid. It says the hub starts at the next login, and that stopping that
+      serve and running walkdown hub install again starts it now. It exits 1.
+      The other-program moment stays.
 proposes: /drafts/hub-install.html

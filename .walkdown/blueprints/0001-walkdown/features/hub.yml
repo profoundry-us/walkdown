@@ -20,20 +20,24 @@ stories:
             - Project shop in ~/code/shop, with range 6100 to 6199, web at 6100, api at 6101, and db at its own port 5432
             - Project blog in ~/code/blog, with range 6200 to 6299
             - Worktree ~/code/shop-search holding 6102, worktree ~/code/shop-login holding 6104 and 6105, and a program not started by walkdown on 6103
-            - Web up, api not answering, Postgres on 5432, and Redis on 6379
+            - Web up, api not answering, Postgres on 5432, Redis on 6379, and a program the system will not name on 6107
+            - Blog has no apps
           when:
             - Open http://hub.walkdown.localhost:4700/hub/
           then:
             - Anchor `hub.project` heads each project by its name in the registry
+            - A project's head reads up when each of its apps answers, and otherwise names the apps that are not answering, such as api not answering
             - Anchor `hub.range` gives each project's range, and each `hub.app` gives an app, its port, and up or not answering
             - Anchor `hub.pool` lists 6102, 6104 and 6105, each with the app it was taken for and the folder of the worktree holding it
             - Anchor `hub.standard` lists each standard port that is in use, declared as an app, or added on this machine, with what it is usually for
             - One line under it counts the other standard ports, which are free, and opens the full list
             - Anchor `hub.listening` says on each port in use or free and names the program, or reads unknown program where the system will not say
-            - 6103 reads in use and not started by walkdown
+            - 6103 and 6107, used by programs and held by nobody, are listed apart from the pool ports that worktrees hold
+            - Each reads a program is using it, so it is passed over when ports are given out. 6103 reads not started by walkdown
+            - The key says free means nothing is on it
             - Each warning `walkdown hub ports` gives is shown in anchor `hub.warning`
             - The page agrees with `walkdown hub ports --json`, and whether each app is up stays current without a reload
-          statement_hash: sha256:527298bb6201
+          statement_hash: sha256:1d3c32e4d629
 
   - id: hubpage.commands
     title: A person confirms, starts and stops a project on the hub's page
@@ -51,23 +55,24 @@ stories:
         screens: [hub-page-confirm]
         steps:
           given:
-            - Project shop in ~/code/shop, with start command bin/dev and stop command bin/dev stop, not yet confirmed
-            - Project blog in ~/code/blog, with app web at 6200, a confirmed start command bin/dev and no stop command, and web not answering
+            - As a change from the example machine, shop in ~/code/shop has start command bin/dev and stop command bin/dev stop, not yet confirmed
+            - Project blog in ~/code/blog has no start command, as on the example machine
           when:
             - Open the hub's page at http://hub.walkdown.localhost:4700/hub/
+            - Change shop's start command at a terminal while the page is open
             - Press anchor `hub.confirm` on shop
-            - Change shop's start command at a terminal, then press `hub.confirm` on the page still showing the old one
-            - Press anchor `hub.start` on blog
+            - Press anchor `hub.start` on shop, then anchor `hub.stop` once shop is up
           then:
-            - Anchor `hub.command` shows shop's start and stop commands in full, and `hub.command-folder` the folder they run in
-            - Confirm records the confirmation against exactly the text shown, starts nothing, and then offers Start
-            - Confirm on text that has since changed is refused, and the page shows the new text to confirm
-            - Blog offers Start and no Confirm, and Start names the command it will run
-            - Starting says it is starting, and once web answers, blog reads up
-            - Blog then offers Stop only if walkdown's start ran it or blog has a stop command, as anchor `hub.stop`
+            - Anchor `hub.command` shows shop's start and stop commands in full, wrapping and never cut short, and `hub.command-folder` the folder they run in
+            - The page's live check updates whether ports answer, and never redraws a command's text under a Confirm button
+            - When the command changes, the page says shop's commands changed, shows the new text beside what it was, and offers Confirm again only for the new text
+            - Confirm records the confirmation against exactly the text shown, starts nothing, and then offers Start bin/dev
+            - Starting says it is starting, and shop's head reads up once each of its apps answers
+            - Anchor `hub.stop` then reads Stop bin/dev stop, and runs that command
+            - A project with no stop command that walkdown's start ran offers a plain Stop, with a line saying it ends what walkdown's start ran
             - A failed start shows the final lines of the command's output under the project, in anchor `hub.start-output`
-            - A project with no start command offers neither, and says how to give it one with `walkdown hub command set`
-          statement_hash: sha256:6809e61d8106
+            - Blog offers neither Confirm nor Start, and says how to give it a start command with `walkdown hub command set`
+          statement_hash: sha256:0dbaf220ba7e
 
   - id: panel.apps
     title: The panel can start an app that is not answering
@@ -81,7 +86,7 @@ stories:
         signoff: [eng, product]
         statement: When the app is not answering and its project has a confirmed start command on this machine, the panel's not-answering line offers Start and shows the command it will run.
         because: The person already knows what is wrong when the app is not answering, and a button that fixes it saves a trip to a terminal.
-        history: "ADR 0019 §5 and part 3 of its consequences. The line it adds to belongs to panel.dock.app-not-answering, whose accepted design is unchanged."
+        history: "ADR 0019 §5 and part 3 of its consequences. The line belongs to panel.dock.app-not-answering. Where this machine knows a start command for the app, the line's words change from that rule's accepted design."
         screens: [app-not-answering-start]
         steps:
           given:
@@ -90,11 +95,12 @@ stories:
             - Open the panel on a screen with an app path
             - Press anchor `panel.app-start`
           then:
-            - Anchor `panel.app-down` says web is not answering, and anchor `panel.app-command` shows the command and its folder
-            - Anchor `panel.app-start` offers Start
+            - Anchor `panel.app-down` reads web is not answering at localhost:6100
+            - Anchor `panel.app-command` shows the command and its folder in full at any width, wrapping onto another row and never cut short
+            - Anchor `panel.app-start` reads Start bin/dev
             - Pressed, it says it is starting, and the App side comes back without a reload once web answers
-            - A project with no start command on this machine shows the line as before, with no Start
-          statement_hash: sha256:65e5732e4747
+            - "Where this machine knows no start command for the app, the accepted line stays: Nothing answers at the address. Start the app, or remove this screen's app path. It offers no Start"
+          statement_hash: sha256:3c233b812ca9
 
       - id: panel.apps.unconfirmed-sends-to-the-hub
         origin: walkdown
@@ -112,11 +118,11 @@ stories:
             - Open the panel on a screen with an app path
             - Follow anchor `panel.app-confirm-on-hub`
           then:
-            - Anchor `panel.app-command` shows the command and its folder
+            - Anchor `panel.app-command` shows the command and its folder in full at any width, wrapping onto another row and never cut short
             - There is no Start, and anchor `panel.app-confirm-on-hub` says the command must be confirmed on the hub's page first
             - The link opens the hub's page at its own host, hub.walkdown.localhost on port 4700, at shop's entry
             - Once the command is confirmed there, the panel offers Start without a reload
-          statement_hash: sha256:d5ad46c10926
+          statement_hash: sha256:4fc2af892ff4
 
       - id: panel.apps.failed-start-shows-output
         origin: walkdown
@@ -130,11 +136,14 @@ stories:
         steps:
           given:
             - Shop's confirmed start command bin/dev in ~/code/shop, which prints an error and exits before web answers at 6100
+            - As a second case, the same command keeps running and web never answers
           when:
             - Press anchor `panel.app-start`
           then:
             - Anchor `panel.app-start-failed` says web did not come up
             - Anchor `panel.app-start-output` shows the final lines the command printed, as plain text that can be copied
-            - Anchor `panel.app-start` offers another try
+            - The command and its folder stay shown in full, wrapping and never cut short
+            - Anchor `panel.app-start` reads Start bin/dev again
+            - In the second case, the panel says web is still starting, shows the output so far in `panel.app-start-output`, and offers no second Start
             - The design side stays shown, as it does while the app is not answering
-          statement_hash: sha256:5590bfeba543
+          statement_hash: sha256:9c6186d039be

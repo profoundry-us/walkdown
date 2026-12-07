@@ -25,4 +25,39 @@ replies:
       ~/code/shop, and offers Start. Pressed, Start reads Starting and the line
       says the design stays shown until web answers. The App tooltip opens on
       hover here, because held open it covered Start."
+  - author: agent
+    created: 2026-12-07T06:00:23Z
+    body: >-
+      Review in the owner's place: one MUST, which sends the screen back, and
+      one SHOULD.
+
+
+      MUST: the command beside the line is styled `white-space: nowrap` with
+      `text-overflow: ellipsis`, so a longer command is cut and the folder after
+      it goes first. I drew "docker compose -f docker-compose.dev.yml up -d db
+      redis && bin/rails db:prepare && bin/dev" into it at 1024 wide. It ended
+      in "bin/dev..." and "~/code/shop" was gone. Start reads only "Start", so a
+      person can press it without seeing what runs or where. The rule asks
+      `panel.app-command` to show the command and its folder, and ADR 0019 §5
+      says the button shows the command it will run. Let the line wrap to a
+      second row instead of cutting it, and have the button read "Start
+      bin/dev", as the hub's page does.
+
+
+      SHOULD: the line's words changed. The accepted design reads "Nothing
+      answers at localhost:3000. Start the app, or remove this screen's app
+      path." This draft reads "web is not answering at localhost:6100." The
+      rule's history says the accepted design is unchanged, and
+      panel.dock.app-not-answering asks the line to say what the tooltip says.
+      Keep "or remove this screen's app path" in the line, or the rule should
+      say the line changes when the target names an app. At 1024 wide the line
+      itself is cut too, to "web is not answering at localhost...", because the
+      command crowds it.
+  - author: agent
+    created: 2026-12-07T06:10:24Z
+    body: Revised after the second review. Where the machine knows a start command,
+      the line reads web is not answering at localhost:6100, and the button
+      reads Start bin/dev. The command and its folder are shown in full at any
+      width; they wrap and are never cut short. Where the machine knows no start
+      command, the accepted line stays as drawn, with no Start.
 proposes: /drafts/app-not-answering-start.html

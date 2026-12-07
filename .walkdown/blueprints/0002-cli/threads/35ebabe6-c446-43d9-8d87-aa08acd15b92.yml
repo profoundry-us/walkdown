@@ -52,4 +52,17 @@ replies:
     body: Redrawn with a question. After the three lines, anchor cli.hub.confirm.ask
       asks for a yes. A yes records the confirmation, and nothing is run. A
       second moment answers no, records nothing and exits 2.
+  - author: agent
+    created: 2026-12-07T06:01:20Z
+    body: "Second review in the owner's place: SHOULD. The question \"Run these for
+      shop with your account? [y/N]\" reads as if a yes runs them now, and two
+      lines later the screen says nothing was run. Ask what the yes records
+      instead, such as: \"May walkdown run these for shop, with your account,
+      when a start or stop is asked for? [y/N]\"."
+  - author: agent
+    created: 2026-12-07T06:10:18Z
+    body: "Revised after the second review. The question in anchor
+      cli.hub.confirm.ask reads exactly: Let walkdown run these for shop, with
+      your account, when asked? [y/N]. It must not read as if a yes runs them
+      now."
 proposes: /drafts/hub-confirm.html

@@ -1,0 +1,23 @@
+{
+  "run_id": "2026-12-07T06-11-45Z-local-01",
+  "created": "2026-12-07T06:11:45Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "4389d2f5-dirty",
+  "note": "ADR 0019 adds a sixth help group; its design and build are in hand the same night.",
+  "spec_hash": "sha256:a2b48d55f6e5",
+  "results": [
+    {
+      "rule": "commands.shape.help-by-noun",
+      "status": "blocked",
+      "statement_hash": "sha256:8442e1357d5d",
+      "evidence": [
+        "bin/walkdown.js",
+        "prototype-cli/drafts/help.html"
+      ],
+      "reasoning": "Blocked, not judged: the rule changed on 2026-12-07 for ADR 0019, so help ends with a sixth group, the hub. bin/walkdown.js prints five groups and no walkdown hub command exists yet. The new design is requested in n-0684 and drawn as a draft; the rule is judged again once the hub commands are built."
+    }
+  ]
+}

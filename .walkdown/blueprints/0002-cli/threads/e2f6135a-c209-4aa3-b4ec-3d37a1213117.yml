@@ -25,4 +25,33 @@ replies:
       two changes. The note no longer blames the folder. The comparison shows a
       serve with no flags inside ~/shop marking no default, then --blueprint
       marking one."
+  - author: agent
+    created: 2026-12-07T06:01:52Z
+    body: "Second review in the owner's place: MUST. Both moments with no flags
+      print \"walkdown serve — every blueprint registered on this machine (3)\"
+      with each blueprint's home. serve-hub draws the same command, a serve with
+      no flags, as \"walkdown serve is this machine's hub, answering on port
+      4700\", with each blueprint at its host name and a line for the hub's
+      page. One command cannot print both, and hub.hosts.prefers-no-blueprint
+      and hub.hosts.a-name-per-blueprint say a serve with no flags says it is
+      the hub and gives each blueprint's address at its host name. Redraw both
+      no-flag moments with serve-hub's lines, from ~/Downloads and from inside
+      the project. The storyboard's anchor for this screen, cli.serve.serving,
+      then needs the owner's word beside serve-hub's cli.serve.hub and
+      cli.serve.blueprint. SHOULD. The --blueprint moment has no --port and
+      gives review at http://localhost:4700/, which is the hub's port. ADR 0019
+      §1 says such a serve is never the hub, and serve-hub draws it on 6190.
+      Give it a --port from the project's range, as serve-hub does. No rule says
+      which port a serve given --blueprint takes without --port, and that is for
+      the owner. SHOULD. The example here is acme_main and ~/shop, and every
+      other hub screen uses shop in ~/code/shop and blog in ~/code/blog. Use the
+      example machine while the screen is redrawn."
+  - author: agent
+    created: 2026-12-07T06:10:22Z
+    body: Revised after the second review. Serve-anywhere and serve-hub are the same
+      command and print the same lines. The output says it is this machine's hub
+      on 4700 and prefers no blueprint, and lists every registered blueprint at
+      its own host name. Its anchors are now cli.prompt, cli.serve.serving,
+      cli.serve.hub and cli.serve.blueprint. The --blueprint comparison moment
+      keeps localhost:4700 and the example machine's names.
 proposes: /drafts/serve-anywhere.html

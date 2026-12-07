@@ -47,4 +47,35 @@ replies:
       it. A comparison shows blog up but not started by walkdown with no Stop.
       Every command shown uses walkdown hub command set, and ports read in use
       or free.
+  - author: agent
+    created: 2026-12-07T06:00:07Z
+    body: >-
+      Review in the owner's place: two SHOULDs, none holding the screen. The
+      confirm step itself reads well: every command and its folder in full,
+      wrapped and never cut, Confirm saying it starts nothing, and a changed
+      command shown again with what it was.
+
+
+      SHOULD: the header says "Kept current. Checked 2s ago." Nothing says
+      whether that check redraws a command's text. If it does, a command changed
+      a second before the press is confirmed unread, and an agent may then start
+      it. Say in the draft that the live check never replaces a command's text
+      quietly. A change found while the page is open is marked as moment 2 marks
+      it, with what it was.
+
+
+      SHOULD: shop's Stop is never drawn, though shop has the stop command
+      bin/dev stop. ADR 0019 §5 says the button shows the command it will run,
+      and Start here reads "Start bin/dev". Draw shop up, with "Stop bin/dev
+      stop".
+  - author: agent
+    created: 2026-12-07T06:10:24Z
+    body: "Revised after the second review. Only shop and blog appear: no third
+      project. Shop's start command bin/dev and stop command bin/dev stop are
+      set and not yet confirmed, as a change from the example machine. Blog has
+      no start command. The live check updates whether ports answer and never
+      redraws a command's text under Confirm. When a command changes while the
+      page is open, the page says so, shows the new text, and offers Confirm
+      again only for it. Stop reads Stop bin/dev stop, or plain Stop with a line
+      saying it ends what walkdown's start ran."
 proposes: /drafts/hub-page-confirm.html

@@ -55,9 +55,13 @@ stories:
           when:
             - "`walkdown help` is run, then `walkdown threads help`"
           then:
-            - "The help's groups are getting ready, blueprints, records, threads, rules and verdicts, and the panel, in that order"
+            - "The help's groups are getting ready, blueprints, records, threads, rules and verdicts, the panel, and the hub, in that order"
             - "`walkdown threads help` lists list, new, show, reply and set, each with its usage line"
-          statement_hash: sha256:db2770fb32c4
+          statement_hash: sha256:8442e1357d5d
+          changed:
+            - hash: sha256:db2770fb32c4
+              at: 2026-12-07T06:09:07Z
+              why: ADR 0019 adds a sixth group, the hub, to walkdown help
 
   - id: commands.init
     title: walkdown init gets this machine ready

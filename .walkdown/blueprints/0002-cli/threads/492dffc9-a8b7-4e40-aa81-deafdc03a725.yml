@@ -35,4 +35,11 @@ replies:
     body: Redrawn with the command walkdown hub range set. Each sentence of the
       refusal has its own line, and the example is walkdown hub range set
       --project <name> --first 6100. It exits 2.
+  - author: agent
+    created: 2026-12-07T06:10:14Z
+    body: Revised after the second review. Rule hub.machine.kept-on-the-machine now
+      uses shop and blog. The terminal is inside ~/code/shop, and blog has no
+      range as a change from the example machine. `walkdown hub range set
+      --first 6200` with no --project is refused, then --project nosuch, then
+      --project blog records 6200 to 6299 under blog.
 proposes: /drafts/hub-write-needs-project.html

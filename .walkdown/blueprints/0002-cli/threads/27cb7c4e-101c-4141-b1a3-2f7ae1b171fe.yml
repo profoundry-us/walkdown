@@ -48,4 +48,19 @@ replies:
       what its own start ran, and blog's app was not started by walkdown. It
       offers hub command set --stop, then hub confirm, and exits 2. A second
       moment stops shop.
+  - author: agent
+    created: 2026-12-07T06:01:36Z
+    body: "Second review in the owner's place: SHOULD.
+      hub.running.stops-only-its-own says the refusal offers `walkdown hub
+      command set --project blog --stop \"…\"` and then `walkdown hub confirm
+      --project blog`. Both commands sit below anchor cli.refusal, outside it,
+      so a check that reads the refusal finds neither. Put the two commands, and
+      the line before them, inside cli.refusal, as hub-write-needs-project does
+      with its example."
+  - author: agent
+    created: 2026-12-07T06:10:18Z
+    body: Revised after the second review. The two commands the refusal offers sit
+      inside anchor cli.refusal, as part of it. Blog having app web, a confirmed
+      start command and no stop command is a change from the example machine,
+      and the screen should say so where it sets the scene.
 proposes: /drafts/hub-stop-not-started.html

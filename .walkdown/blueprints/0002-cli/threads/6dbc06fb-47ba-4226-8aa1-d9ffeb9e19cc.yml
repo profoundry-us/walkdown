@@ -38,4 +38,16 @@ replies:
     body: Redrawn with walkdown hub command set. Anchor cli.hub.command.waits says
       any change waits to be confirmed again. A second moment shows --start
       given alone, which removes the old stop command and says so.
+  - author: agent
+    created: 2026-12-07T06:01:19Z
+    body: "Second review in the owner's place: SHOULD. In the second moment, \"Both
+      wait to be confirmed again\" follows a line saying the stop command was
+      removed, so only the start command and the folder are left. A reader looks
+      for a second command. Say: \"The start command waits to be confirmed
+      again: walkdown hub confirm --project shop\"."
+  - author: agent
+    created: 2026-12-07T06:10:17Z
+    body: Revised after the second review. After --start alone removed the stop
+      command, the line says the start command waits to be confirmed again. It
+      names one command, not both.
 proposes: /drafts/hub-command-set.html

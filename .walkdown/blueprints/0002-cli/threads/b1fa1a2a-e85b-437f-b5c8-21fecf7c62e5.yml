@@ -50,4 +50,22 @@ replies:
       and not started by walkdown, api is not answering, db is up. Shop's start
       command is confirmed, and blog has no apps and no command. The range sits
       under PORT.
+  - author: agent
+    created: 2026-12-07T06:01:01Z
+    body: "Second review in the owner's place: SHOULD. hub.ports.a-range-per-project
+      names this screen, and its last step says `walkdown hub range` lists each
+      project's range and says which projects have none. This screen runs
+      `walkdown hub`, and every project on it has a range, so no screen draws
+      that step. Draw a second moment, `walkdown hub range`, with a project that
+      has no range, or take hub-list off that rule's screens. The second is a
+      change to the rule, and the owner's call. NOTE. The project rows start two
+      columns left of the header, so ~/code/shop sits under PORT."
+  - author: agent
+    created: 2026-12-07T06:10:13Z
+    body: "Revised after the second review. The screen draws two more moments. One
+      is `walkdown hub range` on the example machine plus a third project, notes
+      in ~/code/notes, with no range: shop 6100 to 6199, blog 6200 to 6299, and
+      notes said to have none, in anchor cli.hub.range. The other is `walkdown
+      hub` on a machine where nothing is set up: it says no project has a range
+      yet, gives the `walkdown hub range set` command, and exits 0."
 proposes: /drafts/hub-list.html

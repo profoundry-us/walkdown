@@ -42,4 +42,21 @@ replies:
       4799 walkdown's own ports. It says a range lies within 1024 to 49151, so
       its first port is from 1024 to 49052. Each sentence has its own line, and
       it exits 2.
+  - author: agent
+    created: 2026-12-07T06:01:19Z
+    body: "Second review in the owner's place: SHOULD. \"Ports 6100 to 6199 are free
+      on this machine\" uses free in another sense than the set does. On every
+      other hub screen free means nothing is on the port, and on the example
+      machine programs use 6103 and 6107. Say: \"Ports 6100 to 6199 belong to no
+      project and hold no standard port.\" SHOULD. \"Those ports hold the hub,
+      its scratch copies and walkdown's own dev servers.\" uses house words a
+      person with a shop project has never met. Say: \"Those ports hold the hub
+      and the servers walkdown starts for itself.\""
+  - author: agent
+    created: 2026-12-07T06:10:15Z
+    body: "Revised after the second review. The refusal says 4700 to 4799 are
+      walkdown's own: the hub, and the servers walkdown starts for itself.
+      Anchor cli.hub.range.suggested offers a first port as a ready command, and
+      says no range holds those hundred ports and none is a standard port. It
+      never calls them free, because a program may be on one."
 proposes: /drafts/hub-range-refused.html

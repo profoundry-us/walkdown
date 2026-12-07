@@ -332,18 +332,22 @@ stories:
           when:
             - "`walkdown serve` is started there"
           then:
-            - It starts, and lists every blueprint registered on this machine by id with the project it belongs to, not only how many there are
+            - It starts as this machine's hub on 4700. Anchor `cli.serve.serving` is its first line, and anchor `cli.serve.hub` says it is the hub and prefers no blueprint
+            - Anchor `cli.serve.blueprint` lists every blueprint registered on this machine by id, with the project it belongs to and its address at its own host name
             - Its root, opened with no blueprint in the address, shows the registered blueprints to choose from, and no rules
             - Named by id, any registered blueprint is served as it would be by a server started in its own project
             - A request that needs a blueprint and names none is refused, and the refusal says how to name one
-            - Started with `--blueprint`, that blueprint is the one a page naming none shows, and the list marks it as the default
+            - Started with `--blueprint` and no --port, it takes 4700 when it is free, and that blueprint is the one a page naming none shows. The list marks it as the default
             - Started with no flags inside a registered project, it prefers no blueprint, as it does anywhere else
             - A blueprint registered, or a storyboard edited, after the server started is recognised from its own app pages without a restart
-          statement_hash: sha256:803303b5f609
+          statement_hash: sha256:d10908820de6
           changed:
             - hash: sha256:07405f98cd04
               at: 2026-12-07T05:40:14Z
               why: ADR 0019 makes a serve with no flags the machine's hub, which prefers no blueprint wherever it is started
+            - hash: sha256:803303b5f609
+              at: 2026-12-07T06:09:07Z
+              why: ADR 0019 makes a serve with no flags the machine's hub, which says so and lists each blueprint at its own host name
 
       - id: locations.answer.adapters-file-where-walkdown-says
         origin: walkdown

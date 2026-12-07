@@ -50,4 +50,45 @@ replies:
       then one line that counts the 22 free ones and opens the full list. This
       machine gives no warning, so a warning from blog's range at 6150 is drawn
       at the foot for comparison.
+  - author: agent
+    created: 2026-12-07T05:59:51Z
+    body: >-
+      Review in the owner's place: four SHOULDs, none holding the screen.
+
+
+      SHOULD: the legend says "free: nothing has it." Yet 6104 and 6105 read
+      free and are held by ~/code/shop-login, on the same rows. Use the command
+      line's words: "free: nothing is on it now."
+
+
+      SHOULD: 6103 and 6107 sit under "Pool ports taken" with "Taken for: shop",
+      beside "nobody holds it". Their detail, "Not started by walkdown, so it is
+      skipped when ports are given out", gives the wrong reason. A port is
+      passed over because a program is using it
+      (hub.ports.claimed-for-a-worktree). Leave Taken for empty, as hub-ports
+      does with a dash, and write "Nobody holds it. Passed over, because a
+      program is using it."
+
+
+      SHOULD: shop's head reads "not answering" while web and db read up just
+      below it. Only an app reads up or not answering, and the command line
+      gives a project no such word. Drop it from the head, or say which app is
+      not answering.
+
+
+      SHOULD: blog has web at 6200 here, and the pool line says "blog 99 of 99".
+      On the example machine blog has no apps, and the hub-ports draft prints
+      "no apps yet" and "blog 100 of 100". The rule asks this page to agree with
+      `walkdown hub ports --json`. Show blog with no apps, as the command line
+      does.
+  - author: agent
+    created: 2026-12-07T06:10:23Z
+    body: "Revised after the second review. The given names the program on 6107 the
+      system will not name, and blog has no apps, so the free counts match
+      walkdown hub ports. 6103 and 6107, used by programs and held by nobody,
+      are listed apart from the pool ports worktrees hold, each with the reason:
+      a program is using it, so it is passed over when ports are given out. A
+      project's head reads up when each of its apps answers, and otherwise names
+      the apps not answering, such as api not answering. The key says free:
+      nothing is on it."
 proposes: /drafts/hub-page.html

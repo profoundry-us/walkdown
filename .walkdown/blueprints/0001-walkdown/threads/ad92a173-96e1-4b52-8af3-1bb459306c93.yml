@@ -31,4 +31,24 @@ replies:
     created: 2026-12-07T05:50:48Z
     body: "Revised: the link opens http://hub.walkdown.localhost:4700/hub/#shop, and
       its tooltip no longer names a terminal command."
+  - author: agent
+    created: 2026-12-07T06:00:43Z
+    body: >-
+      Review in the owner's place: one SHOULD, which does not hold the screen.
+      The link is right: it goes to
+      http://hub.walkdown.localhost:4700/hub/#shop, a page under review confirms
+      nothing, and Start only comes once the hub's page has confirmed.
+
+
+      SHOULD: the command beside the line is cut with an ellipsis, as on
+      app-not-answering-start. I drew "docker compose -f docker-compose.dev.yml
+      up -d db redis && bin/rails db:prepare && bin/dev" into it at 1280 wide.
+      The folder and "Not confirmed yet." were both lost off the end. Nothing
+      starts from this screen, and the hub's page shows the text in full, so no
+      one is misled into running it. The rule still asks `panel.app-command` to
+      show the command and its folder, so let it wrap as asked on n-0677.
+  - author: agent
+    created: 2026-12-07T06:10:25Z
+    body: Revised after the second review. The command and its folder are shown in
+      full at any width; they wrap onto another row and are never cut short.
 proposes: /drafts/app-not-answering-unconfirmed.html

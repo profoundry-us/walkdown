@@ -29,4 +29,32 @@ replies:
     body: "Revised: the command beside the line keeps its words but no longer
       carries anchor panel.app-command, which this screen's storyboard entry
       does not list."
+  - author: agent
+    created: 2026-12-07T06:00:43Z
+    body: >-
+      Review in the owner's place: two SHOULDs, none holding the screen. The
+      failure box is clear, its output is plain text to select, and it takes
+      room from the frame without covering the design.
+
+
+      SHOULD: "Start again" does not say what it runs. The folder sits in the
+      line above, which is cut with an ellipsis for a longer command, as on
+      app-not-answering-start. Read "Start bin/dev again", and let the line
+      wrap, as asked on n-0677.
+
+
+      SHOULD: only a command that exited is drawn. A command that keeps running
+      and never opens 6100 is the other way a start fails; hub-start-failed at
+      the terminal draws blog's. The hub refuses a second start while the first
+      still runs, so "Start again" would be refused there. Draw that case: how
+      long it waited, that the command is still running, its last lines, and
+      Stop in place of Start again. The rule
+      panel.apps.failed-start-shows-output needs a step for it too.
+  - author: agent
+    created: 2026-12-07T06:10:26Z
+    body: "Revised after the second review. The button after a failure reads Start
+      bin/dev again, and the command and its folder stay in full, wrapping and
+      never cut short. A second moment is needed: the command is still running
+      and web has not answered. The panel says web is still starting, shows the
+      output so far, and offers no second Start."
 proposes: /drafts/app-start-failed.html

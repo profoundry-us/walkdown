@@ -25,4 +25,20 @@ replies:
     body: "Drawn: prototype-cli/drafts/hub-standard.html. All 25 standard ports, one
       per line in port order, each with what it is for, whether it came with
       walkdown or was added here, and in use or free. 5432 names shop's db."
+  - author: agent
+    created: 2026-12-07T06:01:02Z
+    body: "Second review in the owner's place: SHOULD. This list holds 5450, added
+      on this machine, and hub-ports on the same machine does not show it.
+      hub.ports.one-list lists each standard port that was added, so the two
+      screens disagree about the example machine. In the rule's steps the add
+      comes after the first `walkdown hub standard`. Draw `walkdown hub standard
+      add 5450 --use \"the team's mail catcher\"` first, with its line, and then
+      this list. That also draws the add's own output, which no screen shows
+      yet."
+  - author: agent
+    created: 2026-12-07T06:10:21Z
+    body: Revised after the second review. The example machine has no added standard
+      port. The screen draws `walkdown hub standard add 5450 --use "the team's
+      mail catcher"` first and the list after it, so 5450 reads added on this
+      machine here and nowhere else.
 proposes: /drafts/hub-standard.html

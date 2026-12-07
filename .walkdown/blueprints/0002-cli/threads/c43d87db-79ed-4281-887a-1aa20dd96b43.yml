@@ -22,4 +22,13 @@ replies:
     body: "Drawn: prototype-cli/drafts/serve-hub-already-running.html. It says the
       hub already answers on port 4700, so nothing was started, gives
       http://localhost:4700/, and exits 0."
+  - author: agent
+    created: 2026-12-07T06:10:20Z
+    body: Revised after the second review. The screen draws a second moment. With
+      every server stopped, `walkdown serve --blueprint <shop's id>` with no
+      --port takes 4700 and is not the hub. A `walkdown serve` with no flags
+      then starts nothing. Anchor cli.serve.port-held says 4700 is held by a
+      walkdown serve that prefers shop's blueprint and is not the hub, says to
+      stop it or give it another port, and it exits 1. The first moment, where
+      the hub answers, stays exit 0.
 proposes: /drafts/serve-hub-already-running.html

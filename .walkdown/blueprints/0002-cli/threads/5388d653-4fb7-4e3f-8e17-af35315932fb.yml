@@ -49,4 +49,21 @@ replies:
     body: Redrawn with the same lines as serve-hub. The update is the two git
       commands on the clone, UPGRADING.md, and a restart. The line about the
       project's own walkdown is gone.
+  - author: agent
+    created: 2026-12-07T06:01:37Z
+    body: "Second review in the owner's place: SHOULD.
+      hub.login.newer-blueprint-refused says the hub says how to update its
+      clone and restart it. The screen ends \"Then follow UPGRADING.md, section
+      by section, and restart the hub.\" and never says how. This hub was
+      started by hand in this terminal, so say to press Ctrl-C here and run
+      `walkdown serve` again. A hub installed with `walkdown hub install` has no
+      restart command today, only `walkdown hub uninstall` and then `walkdown
+      hub install`. The owner decides whether that is the line or a restart
+      command is wanted."
+  - author: agent
+    created: 2026-12-07T06:10:20Z
+    body: Revised after the second review. How to restart is now said for both kinds
+      of hub. A hub started by hand is restarted with Ctrl-C and walkdown serve
+      again. An installed hub is restarted with walkdown hub uninstall and then
+      walkdown hub install.
 proposes: /drafts/serve-newer-blueprint.html

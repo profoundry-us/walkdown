@@ -65,6 +65,7 @@ screens:
       - cli.help.threads
       - cli.help.verdicts
       - cli.help.panel
+      - cli.help.hub
       - cli.exit
 
   - id: help-one-noun
@@ -512,6 +513,8 @@ screens:
     anchors:
       - cli.prompt
       - cli.serve.serving
+      - cli.serve.hub
+      - cli.serve.blueprint
 
   - id: hash-reword-adds-excuse
     title: "hash --reword refuses a rule that gained an excuse"
@@ -1391,19 +1394,21 @@ screens:
     prototype: null
     anchors:
       - cli.prompt
+      - cli.serve.serving
       - cli.serve.hub
       - cli.serve.blueprint
 
   - id: serve-hub-already-running
-    title: "walkdown serve with no flags, while the hub already answers on 4700, starts nothing"
+    title: "walkdown serve with no flags starts nothing while 4700 is taken by the hub, or by a serve that is not the hub"
     prototype: null
     anchors:
       - cli.prompt
       - cli.serve.already-running
+      - cli.serve.port-held
       - cli.exit
 
   - id: hub-list
-    title: "walkdown hub lists each project, its range, its apps and whether each is up"
+    title: "walkdown hub lists each project, its range, its apps and whether each is up; walkdown hub range lists the ranges; an empty machine says so"
     prototype: null
     anchors:
       - cli.prompt
