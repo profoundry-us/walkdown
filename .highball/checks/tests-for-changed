@@ -3,7 +3,8 @@
 // seconds. Every changed JS file is parsed, and each changed module's own
 // unit tests run — `lib/threads.js` maps to `test/threads.test.js` and
 // `test/thread-*.test.js`, `bin/commands/status.js` to `test/status*.test.js`,
-// a changed test file runs itself. The panel and embed sources have no unit
+// anything under `lib/hub/` to the hub suites, and a changed test file runs
+// itself. The panel and embed sources have no unit
 // tests (a browser is their test), so they are parsed and left to
 // `panel-built`.
 //
@@ -32,7 +33,12 @@ const SLOW = new Set([
   "commands",
   // ADR 0014: real git repos, clones and moves on throwaway machines -
   // judged-edges alone is 13s.
-  "judged-edges", "worktree", "upgrade", "thread-labels", "folder-names", "records-yml"
+  "judged-edges", "worktree", "upgrade", "thread-labels", "folder-names", "records-yml",
+  // ADR 0019: hub-cli spawns the CLI and real programs on throwaway machines
+  // (36s), hub-store waits out a 5s lock, and hub-running and serve-hub-cli
+  // start programs and servers (4s to 5s each). Unlisted, they timed the edit
+  // hook out 84 times on 2026-12-07.
+  "hub-cli", "hub-store", "hub-running", "serve-hub-cli"
 ]);
 
 const changed = (process.env.HIGHBALL_CHANGED_FILES ?? "")
@@ -52,10 +58,19 @@ const testsFor = (stem) => suites.filter((name) =>
 const tests = new Set();
 for (const file of changed) {
   let stems = [];
-  if (/^lib\/[^/]+\.js$/.test(file)) stems = [ basename(file, ".js") ];
+  // The hub is a folder of modules that share a store and a model, so a
+  // change to any of them runs every hub suite that is not slow (about 2s).
+  // lib/machine-hub.js is the one door into that folder, and goes with it.
+  if (/^lib\/hub\//.test(file) || file === "lib/machine-hub.js") stems = [ "hub" ];
+  else if (/^lib\/[^/]+\.js$/.test(file)) stems = [ basename(file, ".js") ];
   else if (/^bin\/commands\/[^/]+\.js$/.test(file)) stems = [ basename(file, ".js"), "cli-usage" ];
   else if (/^bin\/walkdown\.js$/.test(file)) stems = [ "cli-usage" ];
-  else if (/^test\/[^/]+\.test\.js$/.test(file)) stems = [ basename(file, ".test.js") ];
+  // A changed test file runs itself and nothing else. Through `testsFor` it
+  // ran every suite sharing its first word: one hub test file ran all thirteen.
+  else if (/^test\/[^/]+\.test\.js$/.test(file)) {
+    const name = basename(file, ".test.js");
+    if (existsSync(file) && !SLOW.has(name)) tests.add(`test/${name}.test.js`);
+  }
   for (const stem of stems) {
     for (const name of testsFor(stem)) {
       if (!SLOW.has(name)) tests.add(`test/${name}.test.js`);
