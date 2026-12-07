@@ -1,0 +1,25 @@
+{
+  "run_id": "2026-12-07T08-15-38Z-local-04",
+  "created": "2026-12-07T08:15:38Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.login.installed-at-login",
+      "status": "pass",
+      "statement_hash": "sha256:0a7949a26509",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-38Z/hub-login-1-install-twice.txt",
+        "runs/evidence/2026-12-07T08-15-38Z/hub-login-2-uninstall-and-program-on-port.txt",
+        "runs/evidence/2026-12-07T08-15-38Z/hub-login-3-serve-by-hand-on-port.txt",
+        "runs/evidence/2026-12-07T08-15-38Z/hub-login-4-plist-lint-and-loader-log.txt"
+      ],
+      "reasoning": "Judged against the proposed draft prototype-cli/drafts/hub-install.html, which is proposed and not yet accepted by a person, and against the rule's statement and steps; only part of this rule can be run here and I say which part. I ran the fixture hub-login in a home of my own with WALKDOWN_HOME and WALKDOWN_TEST_LOGIN_DIR both in the judging scratchpad on the same command line, the hub port at 4774, and the system's login items replaced by the seam's folder and a loader that only records what it is asked; after every install I checked that ~/Library/LaunchAgents has nothing of walkdown and that ~/.walkdown/hub.yml and ~/.walkdown/hub do not exist (both held each time). `hub install` said 'The hub is registered with launchd and running on port 4774.', 'It starts again at every login.', and named this clone's bin/walkdown.js with version 0.5.0 (cli.hub.install.registered); the second install said it was already installed and running and 'Nothing changed.'. The plist it wrote passes plutil -lint, runs `node <this clone>/bin/walkdown.js serve` with RunAtLoad, and the loader log shows bootstrap, print and bootout calls were what the commands asked for. `hub uninstall` said the hub is stopped and taken out of launchd and removed the plist; a second uninstall said it is not installed. With a program (fake listener, node pid 4821) on the hub's port, install registered the hub, said nothing was started, named the program, said to stop it and run install again, and exited 1. With a real `walkdown serve` started by hand holding the port (my port 4775, real pid), install said the port 'is held by a walkdown serve started by hand: node (pid ...)', 'The hub starts at your next login.', 'To start it now, stop that serve, then run `walkdown hub install` again.', registered and started nothing, and exited 1 (cli.hub.install.port-in-use); I stopped that serve afterwards. What I could not run, and so earned nothing on: logging out and back in, whether the hub really answers on 4700 afterwards, a real launchctl bootstrap and bootout (the brief forbids launchctl), a real start by install (the seam's loader starts nothing, so 'running on port' is what the output says, not something I saw answer), and the Linux user unit. The differences from the draft are the redlined ones: an extra 'Its login item:' line (already told to the owner) and the path of the walkdown it names. I weigh the unrun steps as a limit on what I saw, not as a failed step.",
+      "threads": []
+    }
+  ]
+}

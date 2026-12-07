@@ -1,0 +1,24 @@
+{
+  "run_id": "2026-12-07T08-15-40Z-local-01",
+  "created": "2026-12-07T08:15:40Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.running.stops-only-its-own",
+      "status": "pass",
+      "statement_hash": "sha256:f7a9fea937ad",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-40Z/hub-stop-1-shop-started-by-walkdown.txt",
+        "runs/evidence/2026-12-07T08-15-40Z/hub-stop-2-blog-by-hand-refused-then-stop-command.txt",
+        "runs/evidence/2026-12-07T08-15-40Z/hub-stop-3-blog-stop-command-runs-in-folder.txt"
+      ],
+      "reasoning": "Judged against the proposed draft prototype-cli/drafts/hub-stop-not-started.html, which is proposed and not yet accepted by a person, and against the rule's statement and steps. For shop I used hub-startable (confirmed start, no stop command), started it with `hub start`, restarted the hub meanwhile, then ran `hub stop --project shop`: 'Stopped what shop's start ran, with everything it started.' and 'shop's apps are not answering.' with exit 0, and all three ports went silent. For blog I used hub-blog-by-hand (web at 6200, confirmed bin/dev, no stop command) with a real program of mine started by hand on 6200 (a node listener, pid 91698). `hub stop --project blog` printed 'Nothing was stopped.', 'Without a stop command, walkdown stops only what its own start ran.', 'blog's app was not started by walkdown.', and offered `walkdown hub command set --project blog --stop \"<the command that stops blog>\"` then `walkdown hub confirm --project blog`, with exit 2; hub.yml did not change and my program was still running. Giving blog `--stop bin/stop` and running stop before confirming was refused ('no person has confirmed blog's stop command', exit 2); after a person's yes (test answer) the stop command ran in ~/code/blog (its output shows cwd=~/code/blog) though the app was not started by walkdown, and my program was untouched, since the command was only an echo. Past the steps: running `hub stop` a second time on shop, when nothing runs, says 'shop's apps web, api and db were not started by walkdown' and offers a stop command, which is true of nothing and reads oddly; I put it at about 25% that a person stops twice and cost low, so it is for the owner and not a finding. A stop that fails also showed output lines of an earlier run (the log is kept across runs). Differences from the draft are the redlined one: the draft's shop moment is covered by a test, and I ran it myself. I did not try a stop where the recorded process id had been reused by another program; the build's check on the leader's start time is described in the ADR and not something I exercised.",
+      "threads": []
+    }
+  ]
+}

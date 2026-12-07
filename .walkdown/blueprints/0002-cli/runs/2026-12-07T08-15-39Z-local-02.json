@@ -1,0 +1,24 @@
+{
+  "run_id": "2026-12-07T08-15-39Z-local-02",
+  "created": "2026-12-07T08:15:39Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.running.failed-start-shows-output",
+      "status": "pass",
+      "statement_hash": "sha256:f1d2fed1a232",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-39Z/hub-failed-1-shop-command-exits.txt",
+        "runs/evidence/2026-12-07T08-15-39Z/hub-failed-2-blog-stuck-default-wait.txt",
+        "runs/evidence/2026-12-07T08-15-39Z/hub-failed-3-blog-stuck-short-wait-exit1.txt"
+      ],
+      "reasoning": "Judged against the proposed draft prototype-cli/drafts/hub-start-failed.html, which is proposed and not yet accepted by a person, and against the rule's statement and steps. I raised hub-failing (shop's confirmed bin/dev prints a module error and exits with status 1 before web answers) and hub-stuck (blog's confirmed bin/dev prints three lines and sleeps 30s, never opening its port) in one home of my own, hub port 4774; the fixtures use free ports from 20000 to 39999 instead of 6100 and 6200. `hub start --project shop` printed 'web did not come up at <port>.', 'The start command exited with status 1 after 1s.', the last lines it printed with the error among them ('Error: Cannot find module', 'code: MODULE_NOT_FOUND', 'web.1 exited with code 1'), and 'Fix the error above, then run ...'; it exited 1 and did not say the command keeps running. `hub start --project blog` waited the real default of 20s, then said 'web did not come up at <port> after waiting 20s.', 'The start command is still running.', 'The last lines it printed:' with the three lines in the same block, and 'It may be slow, or stuck. To stop it: walkdown hub stop --project blog'; with a shortened wait (the test seam) it also exited 1. Past the steps, a second start of blog while the first was still running was refused with the time it was started and the process group, and `hub stop` ended it with everything it started and nothing was left running. The differences from the draft are the redlined ones: the build waits 20s per app where the draft says 30s (already told to the owner), and the exit took 1s where the draft says 2s. Edge named and not weighed as a failure: the output block comes from one log file kept across runs, and in a stop that I ran twice the last lines of an earlier run were shown with the new ones (that was a stop, not a start, and I did not reproduce it for a start; under 10%).",
+      "threads": []
+    }
+  ]
+}

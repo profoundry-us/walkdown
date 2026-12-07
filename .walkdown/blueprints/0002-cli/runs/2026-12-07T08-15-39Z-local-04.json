@@ -1,0 +1,24 @@
+{
+  "run_id": "2026-12-07T08-15-39Z-local-04",
+  "created": "2026-12-07T08:15:39Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.running.start-outlives-the-asker",
+      "status": "pass",
+      "statement_hash": "sha256:3f8a3ced548f",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-39Z/hub-start-1-start-and-hub.txt",
+        "runs/evidence/2026-12-07T08-15-39Z/hub-start-2-hub-restart-second-start.txt",
+        "runs/evidence/2026-12-07T08-15-39Z/hub-start-3-login-shell-probe.txt"
+      ],
+      "reasoning": "Judged against the proposed draft prototype-cli/drafts/hub-start.html, which is proposed and not yet accepted by a person, and against the rule's statement and steps. I raised hub-startable (shop with web, api and db apps at free ports from 20000 to 39999, and a confirmed bin/dev that opens all three after a second) in a home of my own. `hub start --project shop --as-agent` printed 'Running `bin/dev` in ~/code/shop, in your login shell and apart from this terminal.', 'It keeps running if this terminal closes or the hub restarts.', then web, api and db each 'up at <port>' and 'shop is up after 1s.', and exited 0 (cli.hub.start.running, cli.hub.start.up). The process list showed the project's program in a process group of its own with parent 1. I then ran a real hub on my port 4776 (a `walkdown serve` with no flags in that home), started shop through it, ended the hub with SIGINT, checked that all three ports still answered, started a new hub, and all three still answered; a second `hub start --project shop` then said 'shop is already up: web at ..., api at ... and db at ... answer. Nothing was run.' and exited 0. `hub stop` ended it with everything it started. The login shell: a command line run in a test home runs plain sh by design, so for that step I called the hub library (lib/hub/index.js createHub, default shell) in a folder of my own with a confirmed command that records what shell it sees: it ran under /bin/zsh as a login and interactive shell, in the project's folder, with the person's own PATH first entries. The ports in the screens read 6100, 6101 and 5432 in the draft; here the real numbers differ because the fixture takes free ports, which the scenario steadies back. The redlined difference is 1s for the draft's 4s. What I did not do: end a real agent session or a real terminal, and run the real login shell through the command line, because the test home forbids it.",
+      "threads": []
+    }
+  ]
+}

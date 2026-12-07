@@ -1,0 +1,25 @@
+{
+  "run_id": "2026-12-07T08-15-38Z-local-03",
+  "created": "2026-12-07T08:15:38Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.apps.target-names-an-app",
+      "status": "pass",
+      "statement_hash": "sha256:27d3da690337",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-38Z/hub-target-1-machine-C-lint.txt",
+        "runs/evidence/2026-12-07T08-15-38Z/hub-target-2-machine-D-lint.txt",
+        "runs/evidence/2026-12-07T08-15-38Z/hub-target-3-app-and-base-url-error.txt",
+        "runs/evidence/2026-12-07T08-15-38Z/hub-target-4-addresses-A-B-D.txt"
+      ],
+      "reasoning": "Judged against the proposed draft prototype-cli/drafts/lint-target-app-unknown.html, which is proposed and not yet accepted by a person, and against the rule's statement and steps. I built a blueprint of project shop whose local target says `app: web` and whose review target has a base_url, in homes of my own (hub port 4774), and used the real command line and a real `walkdown serve --blueprint checkout --port 4775` (stopped afterwards). The panel loads the app side from /api/blueprint's appTargets, which is what I read: machine A (web at place 0 of 6100 to 6199) gave local http://localhost:6100; after `hub range set --first 7200` (machine B) the same blueprint gave http://localhost:7200; on both, and on machine D, the review target was https://review.shop.example.com as written. On C (range 6100 to 6199, no app web) `walkdown lint` printed a warning, 'this machine has no app named web for shop — declare it with `walkdown hub app add --project shop --name web --place 0`' (cli.lint.warnings) and exited 0. On D (no range) the warning gave `walkdown hub range set --project shop --first 3200` first and `walkdown hub app add --project shop --name web --place 0` after it, and exited 0; there the local target had no address and only the review target was listed. A local target with both app and base_url gave an error ('names the app `web` and also gives `base_url`') and lint exited 1. Known differences from the draft, which break no step: the draft's second moment (machine D) is not a captured screen and is covered by a test; the summary counts read 0 because the fixture blueprint is empty. I did not run lint on a machine where the target names an app and the app is known to see that no warning appears beyond reading the address, and I did not drive the panel's own App pane in a browser, only the data it reads. No edge worth naming beyond that.",
+      "threads": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "run_id": "2026-12-07T08-15-39Z-local-03",
+  "created": "2026-12-07T08:15:39Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.running.one-command-per-project",
+      "status": "pass",
+      "statement_hash": "sha256:72d919f39a29",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-39Z/hub-command-1-set-sequence.txt",
+        "runs/evidence/2026-12-07T08-15-39Z/hub-command-2-confirmed-listing-and-edges.txt"
+      ],
+      "reasoning": "Judged against the proposed draft prototype-cli/drafts/hub-command-set.html, which is proposed and not yet accepted by a person, and against the rule's statement and steps. I raised the example machine (hub-example, no command for shop or blog) in a home of my own, hub port 4774, and ran the six commands in order. The first `command set --project shop --start bin/dev --stop 'bin/dev stop' --in ~/code/shop` listed start, stop and the folder, said 'Nothing was run', that each command runs in the folder given, that walkdown will not run these until a person confirms them, and gave both the terminal command and the hub's page (cli.hub.command, cli.hub.command.waits); exit 0. `--stop 'bin/dev down'` alone changed only the stop command (start stayed bin/dev) and said the commands wait to be confirmed again. `--start 'foreman start'` replaced the start, removed the stop command with 'The stop command bin/dev down was removed, because it went with the old start command.' and said the start command waits to be confirmed again. Blog's `--stop` alone was refused ('blog has no start command ... Give a start command first.', 'Nothing was recorded.', exit 2) and the checksum of hub.yml did not change. Blog's start with no --in recorded the folder as ~/code/blog, the project's checkout from the registry. `hub command` listed both projects' commands and folders and 'Waiting for a person to confirm them' for each; after a person's yes (test answer) it read 'A person has confirmed these.' for shop. Every command that recorded exited 0. Beyond the steps: an empty --start removes the project's commands ('Removed shop's commands from this machine'), a set with nothing to set is refused with exit 2, a missing --project is refused, and `--in` accepts a folder that does not exist (under 10%: a person types a wrong folder, and the start then fails with its own message). No difference from the draft that breaks a step; the redline is that the scenario also runs the middle --stop command.",
+      "threads": []
+    }
+  ]
+}

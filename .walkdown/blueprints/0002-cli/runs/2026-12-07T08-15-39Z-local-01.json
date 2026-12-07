@@ -1,0 +1,23 @@
+{
+  "run_id": "2026-12-07T08-15-39Z-local-01",
+  "created": "2026-12-07T08:15:39Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.running.confirmed-by-a-person",
+      "status": "pass",
+      "statement_hash": "sha256:a7a8672f86f2",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-39Z/hub-confirm-1-agent-start-agent-confirm-no-yes.txt",
+        "runs/evidence/2026-12-07T08-15-39Z/hub-confirm-2-changed-command-no-terminal-folder.txt"
+      ],
+      "reasoning": "Judged against the four proposed drafts prototype-cli/drafts/hub-start-unconfirmed.html, hub-confirm-agent-refused.html, hub-confirm.html and hub-confirm-no-terminal.html, which are proposed and not yet accepted by a person, and against the rule's statement and steps. I raised hub-example plus hub-shop-commands (shop with bin/dev and bin/dev stop, unconfirmed) in a home of my own, hub port 4774, and answered at the terminal only through WALKDOWN_TEST_TTY_ANSWER there. `hub start --project shop --as-agent` printed 'Nothing was started, because no person has confirmed shop's start command.' with the command, the folder and where to confirm it (terminal command and the hub's page), and exited 2; the same start without --as-agent did the same. `hub confirm --as-agent` was refused outright ('An agent cannot confirm a command. Only a person does...') with exit 2, even with a yes at hand, and the checksum of hub.yml did not change. At a terminal answered no, it showed the start command, the stop command and the folder, asked 'Let walkdown run these for shop, with your account, when asked? [y/N]', said 'Nothing was recorded. shop's commands are still not confirmed.' and exited 2; answered yes it said it was recorded against exactly those commands and that folder, that a change asks again, and 'Nothing was run.' After changing the start command to `bin/dev --all`, confirm with no terminal said 'Nothing was recorded, because no person was there to answer.', gave the terminal command and the hub's page, exited 2, and hub.yml did not change; a yes piped into standard input did not count as a terminal either. The last start then ran nothing and exited 2, and `hub command` showed the commands waiting. Changing only the folder (--in) made the start wait again in the same way. Redlined difference: the draft's 'answered no' moment is not captured because the first answer confirms, and a test covers it. Edges named and not weighed as failures: putting the folder back to exactly what had been confirmed counts as confirmed again without asking (the ADR says so), yet `command set` still printed 'waits to be confirmed again' for that change (under 10%); I did not try confirming on the hub's page, which the statement also names, and I did not drive a real pty, because the brief allows only the test answer.",
+      "threads": []
+    }
+  ]
+}

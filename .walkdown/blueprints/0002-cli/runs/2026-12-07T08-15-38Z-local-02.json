@@ -1,0 +1,23 @@
+{
+  "run_id": "2026-12-07T08-15-38Z-local-02",
+  "created": "2026-12-07T08:15:38Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.apps.declared-by-name",
+      "status": "pass",
+      "statement_hash": "sha256:2c80caa6a588",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-38Z/hub-app-1-add-refusals-list-remove.txt",
+        "runs/evidence/2026-12-07T08-15-38Z/hub-app-2-refusals-record-nothing.txt"
+      ],
+      "reasoning": "Judged against the proposed draft prototype-cli/drafts/hub-app-added.html, which is proposed and not yet accepted by a person, and against the rule's statement and steps. I raised the fixture hub-shop-ranged (shop with range 6100 to 6199 and no apps, blog with no range, Postgres on 5432 in the fake listeners file) in my own home with the hub port at 4774 and ran every WHEN line. `app add --project shop --name web --place 0` said 'web is at 6100, place 0 of shop's range 6100 to 6199.' (cli.hub.app.added). `--name db --port 5432` recorded db at 5432 and said it is 'its own, outside shop's range', then 'postgres is using 5432 now. The app may simply be running, so this is not a warning.' (cli.hub.app.in-use). `--place 120` was refused with 'A place is a number from 0 to 99 inside the range, and 120 is not one.'; blog's app was refused with 'blog has no port range yet' and `walkdown hub range set --project blog --first 3200`; both --place and --port, and neither, were refused with 'one of the two'. Every refusal printed 'Nothing was recorded.' and exited 2, and I checked the checksum of hub.yml before and after each of the four refusals: it did not change. `hub app` listed the apps with their ports, `app remove --project shop --name db` said 'Removed db from shop.', and `walkdown hub` no longer listed db. Beyond the steps: a port above 49151, a non-integer place and removing an app that does not exist are each refused and exit 2. Edges named and not weighed as failures: `--port 6100` for a project whose range holds 6100 prints 'outside shop's range' although it is inside (under 10%: a person gives an app a port of its own that lies inside the range), and two apps of one project at 6100 are accepted without a warning (the collision rule covers other projects; under 10%); `--place -1` is refused by the argument parser with its generic message rather than the place sentence (under 10%).",
+      "threads": []
+    }
+  ]
+}

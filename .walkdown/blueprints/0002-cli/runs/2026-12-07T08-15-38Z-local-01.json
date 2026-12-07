@@ -1,0 +1,26 @@
+{
+  "run_id": "2026-12-07T08-15-38Z-local-01",
+  "created": "2026-12-07T08:15:38Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.ports.claimed-for-a-worktree",
+      "status": "pass",
+      "statement_hash": "sha256:36a092e45676",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-38Z/hub-claim-1-claim-twice-release.txt",
+        "runs/evidence/2026-12-07T08-15-38Z/hub-claim-2-deleted-worktree-no-app-second-worktrees.txt",
+        "runs/evidence/2026-12-07T08-15-38Z/hub-claim-3-6102-freed-and-over-ask.txt",
+        "runs/evidence/2026-12-07T08-15-38Z/hub-claim-4-pool-too-few-exit2.txt",
+        "runs/evidence/2026-12-07T08-15-38Z/hub-claim-5-eight-parallel-claims.txt"
+      ],
+      "reasoning": "Judged against the proposed draft prototype-cli/drafts/hub-claim.html, which is proposed and not yet accepted by a person, and against the rule's statement and steps. I raised the example machine (fixture hub-example: shop with range 6100 to 6199, web at 6100, api at 6101, ~/code/shop-search holding 6102, a program on 6103) in a home of my own under the judging scratchpad, with the hub port set to 4774, and ran the commands myself. `hub claim --project shop --for ~/code/shop-login --app web --app api` gave web 6104 and api 6105 (the cli.hub.claim.port lines), printed 'Passed over: 6102, held by ~/code/shop-search.' and 'Passed over: 6103, because a program is using it: node. It was not started by walkdown.', and exit 0. Asked again it gave the same two ports. `hub release` said it gave back 6104 and 6105, and `hub ports` no longer listed them (free count back to 95 of 98). After deleting ~/code/shop-search, `hub ports` no longer listed it as holding 6102; 6102 only still showed as passed over because my fake listeners file still had a program on it, and once I took that listener out 6102 was not listed at all and a later claim was given 6102, so the claim was given back. With no --app, the claim gave 6104 and 6105 for web and api and not the db (a port of its own). Past the steps: eight claims run at the same moment for eight worktrees gave sixteen different ports and no duplicate, a claim for a second and third worktree skipped every port the others held, and a claim for 98 apps against 96 free ports was refused with 'has 96 free ports and ~/code/wt-a asked for 98 more', 'Nothing was recorded.' and exit 2. The only difference from the draft is the redlined one: the build says which program (node) is using 6103 and the draft does not. Edges I name and do not weigh as failures: `hub claim --app nosuch` is accepted and given a port (already told to the owner); a claim for a folder that does not exist is accepted and then hidden from `hub ports` as if pruned, though a release of it still works (under 10%: a person claims for a folder they have not made); the too-few-ports refusal says 'prune finds them' and the hub has no prune command (about 10% to meet, cost one confusing parenthesis).",
+      "threads": []
+    }
+  ]
+}
