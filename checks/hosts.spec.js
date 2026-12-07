@@ -8,7 +8,8 @@
  * over another project, and the panel framed that project's pages as this
  * blueprint's app.
  *
- * Not tagged with a rule id: this is the server's addressing, not a rule's.
+ * Each check is tagged with the rule of ADR 0019 §2 it exercises: a blueprint's
+ * own host name, and a `served_by: walkdown` target's address on that host.
  *
  * The suite's own server defaults to the copy of walkdown's blueprint, which
  * is the one case this must NOT depend on, so these checks start a second
@@ -47,9 +48,9 @@ async function offLimits(page) {
   return reached;
 }
 
-test("a served blueprint's app side is its own pages on whichever server answers", async ({
-  page,
-}) => {
+test("a served blueprint's app side is its own pages on whichever server answers", {
+  tag: '@rule:hub.hosts.served-by-walkdown',
+}, async ({ page }) => {
   const reached = await offLimits(page);
   // The server's own default is another blueprint entirely.
   const plain = await (await fetch(`http://127.0.0.1:${port}/api/blueprint`)).json();
@@ -75,7 +76,9 @@ test("a served blueprint's app side is its own pages on whichever server answers
   expect(reached, 'nothing was asked of the server on 4700').toEqual([]);
 });
 
-test('a pin placed on that page is filed in that blueprint', async ({ page }) => {
+test('a pin placed on that page is filed in that blueprint', {
+  tag: '@rule:hub.hosts.a-name-per-blueprint',
+}, async ({ page }) => {
   const reached = await offLimits(page);
   const listed = (await (await fetch(`http://127.0.0.1:${port}/api/blueprint`)).json()).blueprints;
   const own = listed.find((b) => b.id === OWN);

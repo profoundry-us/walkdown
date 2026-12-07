@@ -1,0 +1,16 @@
+# `walkdown hub range set` with no --project, run inside ~/code/shop.
+screen: hub-write-needs-project
+title: A hub write is refused until --project names the project
+rule: hub.machine.kept-on-the-machine
+fixture: hub-blog-bare
+cwd: code/shop
+command: [hub, range, set, --first, '6200']
+exit: 2
+expect:
+  - '^`walkdown hub range set` changes one project.s record on this machine\.$'
+  - '^It does not choose the project for you, even from inside that project.s folder\.$'
+  - '^The projects registered here are shop and blog\.$'
+  - '^  walkdown hub range set --project <name> --first 6200$'
+  - '^Nothing was written\.$'
+anchors:
+  - { id: cli.refusal, match: '^(`walkdown hub|It does not|The projects|Name one|  walkdown hub|Nothing was written)' }

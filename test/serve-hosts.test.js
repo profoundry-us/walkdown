@@ -108,7 +108,7 @@ after(() => {
   rmSync(root, { recursive: true, force: true });
 });
 
-test('a host label is the first label before .walkdown.localhost, and nothing else is one', () => {
+test('a host label is the first label before .walkdown.localhost, and nothing else is one @rule:hub.hosts.a-name-per-blueprint', () => {
   assert.equal(hostLabel('0001-fx-main.walkdown.localhost:4700'), '0001-fx-main');
   assert.equal(hostLabel('0001-FX-Main.Walkdown.Localhost.'), '0001-fx-main');
   assert.equal(hostLabel('localhost:4700'), null);
@@ -118,7 +118,7 @@ test('a host label is the first label before .walkdown.localhost, and nothing el
   assert.equal(hostLabel(undefined), null);
 });
 
-test('a server with a default still answers plain localhost from it', async () => {
+test('a server with a default still answers plain localhost from it @rule:hub.hosts.a-name-per-blueprint', async () => {
   const { status, data } = await json('/api/blueprint');
   assert.equal(status, 200);
   assert.equal(data.blueprint, 'other-fixture');
@@ -126,20 +126,20 @@ test('a server with a default still answers plain localhost from it', async () =
   assert.equal(page.body, '<h1>other-fixture</h1>');
 });
 
-test('the host names the blueprint for an API call', async () => {
+test('the host names the blueprint for an API call @rule:hub.hosts.a-name-per-blueprint', async () => {
   const { status, data } = await json('/api/blueprint', on(mainId));
   assert.equal(status, 200);
   assert.equal(data.blueprint, 'main-fixture');
   assert.equal(data.blueprints.find((b) => b.current)?.id, mainId);
 });
 
-test('the host names the blueprint for a framed surface', async () => {
+test('the host names the blueprint for a framed surface @rule:hub.hosts.a-name-per-blueprint', async () => {
   const page = await get('/prototype/home.html', on(mainId));
   assert.equal(page.status, 200);
   assert.equal(page.body, '<h1>main-fixture</h1>');
 });
 
-test("the host names the blueprint for walkdown's own page", async () => {
+test("the host names the blueprint for walkdown's own page @rule:hub.hosts.a-name-per-blueprint", async () => {
   const named = await get('/', on(mainId));
   assert.equal(named.status, 200);
   assert.match(named.body, new RegExp(`const named = "${mainId}"`));
@@ -148,14 +148,14 @@ test("the host names the blueprint for walkdown's own page", async () => {
   assert.match(plain.body, /const named = '__HOST_BP__'/);
 });
 
-test('a name works where an id does, in any case', async () => {
+test('a name works where an id does, in any case @rule:hub.hosts.a-name-per-blueprint', async () => {
   const { data } = await json('/api/blueprint', `main.walkdown.localhost:${port}`);
   assert.equal(data.blueprint, 'main-fixture');
   const upper = await json('/api/blueprint', on(mainId.toUpperCase()));
   assert.equal(upper.data.blueprint, 'main-fixture');
 });
 
-test('an unknown name is a 404 that lists the registered ids', async () => {
+test('an unknown name is a 404 that lists the registered ids @rule:hub.hosts.a-name-per-blueprint', async () => {
   for (const path of ['/api/blueprint', '/prototype/home.html', '/']) {
     const { status, data } = await json(path, `nobody.walkdown.localhost:${port}`);
     assert.equal(status, 404, path);
@@ -165,7 +165,7 @@ test('an unknown name is a 404 that lists the registered ids', async () => {
   }
 });
 
-test('?bp= still works, and wins over the host', async () => {
+test('?bp= still works, and wins over the host @rule:hub.hosts.a-name-per-blueprint', async () => {
   const plain = await json(`/api/blueprint?bp=${mainId}`);
   assert.equal(plain.data.blueprint, 'main-fixture');
   const both = await json(`/api/blueprint?bp=${otherId}`, on(mainId));
@@ -174,7 +174,7 @@ test('?bp= still works, and wins over the host', async () => {
   assert.equal(unknown.status, 404);
 });
 
-test('served_by: walkdown is this blueprint on the port that answered', async () => {
+test('served_by: walkdown is this blueprint on the port that answered @rule:hub.hosts.served-by-walkdown', async () => {
   const expected = `http://${mainId}.walkdown.localhost:${port}`;
   for (const [path, host] of [
     ['/api/blueprint', on(mainId)],
@@ -200,7 +200,7 @@ test('served_by: walkdown is this blueprint on the port that answered', async ()
   assert.equal(hostOrigin('0001-FX-Main', 4810), 'http://0001-fx-main.walkdown.localhost:4810');
 });
 
-test("an address on a blueprint's own host is that blueprint's page", async () => {
+test("an address on a blueprint's own host is that blueprint's page @rule:hub.hosts.a-name-per-blueprint", async () => {
   const asked = encodeURIComponent(`http://${mainId}.walkdown.localhost:${port}/home`);
   const { data } = await json(`/api/whose?url=${asked}`);
   assert.equal(data.matches.length, 1);
@@ -208,7 +208,7 @@ test("an address on a blueprint's own host is that blueprint's page", async () =
   assert.equal(data.matches[0].screen, 'home');
 });
 
-test('lint refuses a served_by it does not know, and one off the local target', () => {
+test('lint refuses a served_by it does not know, and one off the local target @rule:hub.hosts.served-by-walkdown', () => {
   const dir = join(root, 'linted');
   fixture(dir, 'linted', ['base_url: http://localhost:4797', 'served_by: nginx']);
   register({ id: 'linted', project: dir, homeDir: dir });
@@ -243,7 +243,7 @@ const hasV6 = () =>
     probe.listen(0, '::1', () => probe.close(() => r(true)));
   });
 
-test('walkdown serve answers on both loopback addresses, and closing it closes both', async (t) => {
+test('walkdown serve answers on both loopback addresses, and closing it closes both @rule:hub.hosts.a-name-per-blueprint', async (t) => {
   if (!(await hasV6())) return t.skip('no IPv6 loopback on this machine');
   const { server: served, port: at } = await startServe(OTHER, { port: 0, cwd: root });
   try {

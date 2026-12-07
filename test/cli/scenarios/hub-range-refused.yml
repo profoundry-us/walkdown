@@ -1,0 +1,17 @@
+# A range over walkdown's own ports 4700 to 4799, refused, with a free one offered.
+screen: hub-range-refused
+title: A range over walkdown's own ports is refused, and a free one offered
+rule: hub.ports.a-range-per-project
+fixture: hub-shop-bare
+cwd: code/shop
+command: [hub, range, set, --project, shop, --first, '4750']
+exit: 2
+expect:
+  - '^A range from 4750 to 4849 would overlap walkdown.s own range, 4700 to 4799\.'
+  - '^Those ports hold the hub, and the servers walkdown starts for itself\.$'
+  - '^Nothing was recorded\.$'
+  - '^Ports \d+ to \d+ are in no project.s range, none of them is a standard port, and nothing is using them now\. To use them:$'
+  - '^  walkdown hub range set --project shop --first \d+$'
+anchors:
+  - { id: cli.refusal, match: '^(A range from|Those ports|Nothing was recorded)' }
+  - { id: cli.hub.range.suggested, match: '^(Ports \d+ to|  walkdown hub range set --project shop)' }

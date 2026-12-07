@@ -1,0 +1,32 @@
+# `walkdown hub ports` on the example machine: ranges, pool ports and the standard ports in use.
+screen: hub-ports
+title: walkdown hub ports lists every range, pool port and standard port that matters
+rule: hub.ports.one-list
+fixture: hub-example-claimed
+cwd: code/shop
+command: [hub, ports]
+exit: 0
+expect:
+  - '^  walkdown +4700 to 4799 +walkdown.s own: the hub, its scratch copies and dev servers$'
+  - '^    hub +4700 +in use +node +this hub$'
+  - '^  shop +6100 to 6199$'
+  - '^    web +6100 +up +node$'
+  - '^    api +6101 +not answering +-$'
+  - '^    db +5432 +up +postgres +its own port, outside the range$'
+  - '^  blog +6200 to 6299$'
+  - '^    no apps yet$'
+  - '^    web +6102 +in use +node +shop, ~/code/shop-search$'
+  - '^    - +6103 +in use +node +shop.s range\. Not started by walkdown$'
+  - '^    web +6104 +free +- +shop, ~/code/shop-login$'
+  - '^    api +6105 +free +- +shop, ~/code/shop-login$'
+  - '^    - +6107 +in use +unknown program +shop.s range\. Not started by walkdown$'
+  - '^    Free to give out: shop 93 of 98 and blog 100 of 100\.$'
+  - '^    db +5432 +in use +postgres +PostgreSQL\. shop.s db$'
+  - '^    - +6379 +in use +redis +Redis\. No project declares it$'
+  - '^  \d+ other standard ports are free\. `walkdown hub standard` lists them all\.$'
+anchors:
+  - { id: cli.hub.ports.range, match: '^(  (RANGES|walkdown|shop|blog)\b|    (hub|web|api|db|no apps)\b)' }
+  - { id: cli.hub.ports.pool, match: '^(  POOL|    (web|api|-) +\d{4} |    Free to give out)' }
+  - { id: cli.hub.ports.standard, match: '^(  STANDARD|    (db|-) +(5432|6379) )' }
+  - { id: cli.hub.ports.standard-rest, match: '^  \d+ other standard ports? (is|are) free' }
+  - { id: cli.hub.ports.listening, match: '^    (hub|web|api|db|-) +\d+ +(up|in use|free|not answering)' }

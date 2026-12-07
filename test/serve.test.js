@@ -1309,10 +1309,12 @@ test('`walkdown serve` starts outside any project rather than refusing @rule:loc
         reject(new Error(`exited ${code}: ${out}`));
       });
     });
-    // Every blueprint by id under the count, whichever of this file's tests registered it.
-    const count = Number(said.match(/every blueprint registered on this machine \((\d+)\)/)?.[1]);
-    assert.ok(count >= 1, said);
-    assert.equal(said.match(/^  \d{4}-\w+-\S+  /gm)?.length, count, said);
+    // Given --port, it is not the hub, and it lists every blueprint by id with its address
+    // at its own host name, whichever of this file's tests registered it.
+    assert.match(said, /^walkdown serve on port \d+\. This is not the machine's hub\.$/m);
+    assert.doesNotMatch(said, /It is this machine's hub/);
+    const listed = said.match(/^  \d{4}-\w+-\S+  \S+\s+http:\/\/\S+\.walkdown\.localhost:\d+\/$/gm);
+    assert.ok(listed?.length >= 1, said);
     assert.match(said, /^  \d{4}-fx-main  /m);
     assert.match(said, /outside a registered project, so no blueprint is the default/);
     assert.doesNotMatch(said, /\(default\)/);

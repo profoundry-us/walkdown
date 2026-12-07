@@ -116,8 +116,8 @@
   "cli/serve-anywhere": {
     "title": "walkdown serve, started outside any blueprint, serves them all",
     "redlines": [
-      "The command as typed carries <code>--port 0</code>, so the capture never collides with a serve already on 4700; the port it printed is shown as 4700, serve's own default.",
-      "The design's second half, the same command inside ~/shop with <code>--blueprint checkout</code>, is one screen per command here and is not drawn. Its lines, the <code>(default)</code> mark and <em>A page that names no blueprint opens &lt;id&gt;.</em>, are checked by test/serve.test.js.",
+      "The port is the capture's own and is shown as 4700, the hub's, so the capture never touches a hub already on 4700.",
+      "The design's second half, <code>walkdown serve --blueprint checkout</code> taking 4700 as a serve that is not the hub, is one screen per command here and is not drawn. Its lines are checked by test/serve-hub-cli.test.js.",
       "The design draws no exit code; a server stopped with Ctrl-C ends 130."
     ]
   },
@@ -181,6 +181,21 @@
     "redlines": [
       "As designed for a step that answers with an error: the heading says Sign-in, a Whose row names the user, and the first sentence says it was not one of the screen's own steps.",
       "Only the failed status is drawn here. The design's other two cases, a wait that never lands and a fixture with no value, are built and not drawn."
+    ]
+  },
+  "cli/serve-hub": {
+    "title": "walkdown serve with no flags is the machine's hub, and gives each blueprint a host name",
+    "redlines": [
+      "The port is the capture's own and is shown as 4700, the hub's.",
+      "The design's second half, the same blueprints from <code>walkdown serve --blueprint checkout --port 6190</code>, is one screen per command here and is not drawn. Its first line, the <code>(default)</code> mark and <em>A page that names no blueprint opens &lt;id&gt;.</em> are checked by test/serve-hub-cli.test.js. Built, that serve also prints the review and embed lines, which the design leaves out.",
+      "The design draws no exit code; a server stopped with Ctrl-C ends 130."
+    ]
+  },
+  "cli/serve-hub-already-running": {
+    "title": "walkdown serve with no flags starts nothing while 4700 is taken by the hub, or by a serve that is not the hub",
+    "redlines": [
+      "Only the first moment is drawn: a hub already answers. The second, where a serve given <code>--blueprint</code> holds the port and the command ends 1, needs two servers and is checked by test/serve-hub-cli.test.js.",
+      "The design's first line for a serve given a blueprint ends <em>It prefers &lt;id&gt;.</em> Built, the list's <code>(default)</code> mark and the line under it say so instead."
     ]
   }
 }

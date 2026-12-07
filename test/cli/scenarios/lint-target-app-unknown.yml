@@ -1,0 +1,14 @@
+# `walkdown lint` where the blueprint's local target names the app web and this machine has no app of that name for shop.
+# The other moment of this screen, a machine where shop has no range, is a check in test/hub-targets.test.js.
+screen: lint-target-app-unknown
+title: Lint warns about a target naming an app this machine does not know
+rule: hub.apps.target-names-an-app
+fixture: lint-app-unknown
+command: [lint]
+exit: 0
+expect:
+  - '^WARNINGS$'
+  - 'runner\.targets\.local.*this machine has no app named web for shop\. Run `walkdown hub app add --project shop --name web --place 0`'
+anchors:
+  - { id: cli.lint.warnings, match: '^  ⚠ ' }
+  - { id: cli.lint.summary, match: ' errors?, \d+ warning' }

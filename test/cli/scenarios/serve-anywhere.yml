@@ -1,19 +1,28 @@
-# `walkdown serve` started in ~/Downloads, which no blueprint holds, on a machine with three registered.
+# `walkdown serve` with no flags, typed in ~, which holds no blueprint, on the same machine.
+# The hub listens on a port of its own here, so this never touches 4700 (tools/cli-fixtures/serve-hub.mjs).
 screen: serve-anywhere
-title: walkdown serve, started outside any blueprint, serves them all
+title: "walkdown serve, started outside any blueprint, is the hub and serves them all"
 rule: locations.answer.serve-starts-anywhere
-fixture: three-blueprints-two-projects
-cwd: Downloads
-command: [serve, --port, '0']
-until: 'Ctrl-C to stop'
+fixture: serve-example-machine-outside
+cwd: .
+command: [serve]
 exit: 130
 expect:
-  - '^walkdown serve — every blueprint registered on this machine \(3\)$'
-  - '^  0001-sp-checkout  shop       ~/\.walkdown/projects/shop/blueprints/checkout$'
-  - '^  0002-sp-search    shop       ~/\.walkdown/projects/shop/blueprints/search$'
-  - '^  0003-am-search    acme_main  ~/\.walkdown/projects/acme_main/blueprints/search$'
-  - '^  Started outside a registered project, so no blueprint is the default\. A page that names none asks you to choose one\.$'
+  - '^walkdown serve, answering on port 4700 for every blueprint registered on this machine \(3\)\.$'
+  - "^It is this machine's hub, and it prefers no blueprint\\.$"
+  - '^Each blueprint, at an address of its own:$'
+  - '^  0001-sp-checkout  shop  http://0001-sp-checkout\.walkdown\.localhost:4700/$'
+  - '^      ~/\.walkdown/projects/shop/blueprints/checkout$'
+  - '^  0002-sp-search    shop  http://0002-sp-search\.walkdown\.localhost:4700/$'
+  - '^  0003-bl-posts     blog  http://0003-bl-posts\.walkdown\.localhost:4700/$'
+  - '^      ~/\.walkdown/projects/blog/blueprints/posts$'
+  - '^  No blueprint is the default\. A page that names none shows this list, and you choose one\.$'
   - '^  review:  http://localhost:4700/$'
+  - '^  ports, apps and commands:  http://hub\.walkdown\.localhost:4700/hub/$'
   - '^  in your app:  <script src="http://localhost:4700/embed\.js" data-walkdown data-bp="<id>"></script>$'
+  - '^  Ctrl-C to stop$'
+  - '^\^C$'
 anchors:
-  - { id: cli.serve.serving, match: '^walkdown serve — |^  \d{4}-|^  Started ' }
+  - { id: cli.serve.serving, match: '^walkdown serve, answering on port ' }
+  - { id: cli.serve.hub, match: "^It is this machine's hub" }
+  - { id: cli.serve.blueprint, match: '^  \d{4}-|^      ~/' }

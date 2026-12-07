@@ -1,0 +1,15 @@
+# blog's range set to 6150, which runs into shop's 6100 to 6199.
+screen: hub-range-overlap-warned
+title: A range that overlaps another project's is recorded, with a warning
+rule: hub.ports.collisions-are-warned
+fixture: hub-blog-bare
+cwd: code/blog
+command: [hub, range, set, --project, blog, --first, '6150']
+exit: 0
+expect:
+  - '^blog.s range is now 6150 to 6249\.$'
+  - '^Warning: shop.s range 6100 to 6199 overlaps blog.s range 6150 to 6249 at 6150 to 6199\. Moving one project.s range settles it\.$'
+  - '^  walkdown hub range set --project blog --first \d+$'
+anchors:
+  - { id: cli.hub.range.set, match: '^blog''s range is now' }
+  - { id: cli.hub.warning, match: '^(Warning:|For example|  walkdown hub range set)' }

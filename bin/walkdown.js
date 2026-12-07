@@ -55,6 +55,21 @@ The panel
   walkdown serve [--blueprint <id>] [--port <n>]
   walkdown claims [--blueprint <id>] [--url <address>] [--json]
 
+The hub
+  walkdown hub [list] [--json]
+  walkdown hub ports [--json]
+  walkdown hub standard [list] | add <port> --use <text> | remove <port>
+  walkdown hub range [list] | set --project <label> --first <port>
+  walkdown hub app [list] | add --project <label> --name <app> --place <n>|--port <n> | remove --project <label> --name <app>
+  walkdown hub claim --project <label> --for <folder> [--app <app>...]
+  walkdown hub release --for <folder>
+  walkdown hub command [list] | set --project <label> [--start <cmd>] [--stop <cmd>] [--in <folder>]
+  walkdown hub confirm --project <label>
+  walkdown hub start --project <label>
+  walkdown hub stop --project <label>
+  walkdown hub install
+  walkdown hub uninstall
+
 --blueprint <id> names a blueprint. Reads cover every blueprint in the project
 without it; anything that writes into one needs it, wherever it is run from.
 \`walkdown blueprints\` lists the IDs.
@@ -84,7 +99,7 @@ const ABOUT = {
 };
 
 /* The nouns, each a table of verbs (bin/commands/noun.js). */
-const NOUNS = ['blueprints', 'records', 'fixtures', 'threads', 'rules'];
+const NOUNS = ['blueprints', 'records', 'fixtures', 'threads', 'rules', 'hub'];
 
 /* Forms ADR 0012 retired: refused with the form that replaced them. */
 const OLD = new Set(['thread', 'import', 'move', 'blueprint']);

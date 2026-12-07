@@ -1,0 +1,24 @@
+# `walkdown hub` on the example machine: each project, its range, its apps and whether each answers.
+screen: hub-list
+title: walkdown hub lists each project, its range, its apps and whether each is up
+rule: hub.machine.listed
+fixture: [hub-example, hub-shop-confirmed]
+cwd: code/shop
+command: [hub]
+exit: 0
+expect:
+  - '^walkdown hub: 2 projects on this machine$'
+  - '^shop +~/code/shop$'
+  - '^  range +6100 to 6199$'
+  - '^  web +6100 +up +node +not started by walkdown$'
+  - '^  api +6101 +not answering +-$'
+  - '^  db +5432 +up +postgres +its own port, outside the range; not started by walkdown$'
+  - '^  start +bin/dev, in ~/code/shop\. Confirmed\.$'
+  - '^blog +~/code/blog$'
+  - '^  range +6200 to 6299$'
+  - '^  apps +none yet\. Add one with: walkdown hub app add --project blog --name <app> --place 0$'
+  - '^  start +none\. Set one with: walkdown hub command set --project blog --start "<command>"$'
+anchors:
+  - { id: cli.hub.project, match: '^(shop|blog) +~/code/' }
+  - { id: cli.hub.range, match: '^  range +\d+ to \d+$' }
+  - { id: cli.hub.app, match: '^  (web|api|db) +\d+ +(up|not answering)' }

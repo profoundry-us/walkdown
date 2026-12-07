@@ -1,0 +1,17 @@
+# blog has no stop command, and its app was started by hand.
+screen: hub-stop-not-started
+title: walkdown hub stop refuses an app walkdown did not start, when there is no stop command
+rule: hub.running.stops-only-its-own
+fixture: hub-blog-by-hand
+cwd: code/blog
+command: [hub, stop, --project, blog]
+exit: 2
+expect:
+  - '^Nothing was stopped\.$'
+  - '^Without a stop command, walkdown stops only what its own start ran\.$'
+  - '^blog''s app web was not started by walkdown\.$'
+  - '^To give blog a stop command, then confirm it:$'
+  - '^  walkdown hub command set --project blog --stop "…"$'
+  - '^  walkdown hub confirm --project blog$'
+anchors:
+  - { id: cli.refusal, match: '^(Nothing was stopped|Without a stop|blog.s app|To give blog|  walkdown hub)' }

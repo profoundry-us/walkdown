@@ -1,0 +1,16 @@
+# `walkdown hub confirm` with nobody at a terminal to ask, as an agent runs it without --as-agent.
+screen: hub-confirm-no-terminal
+title: A confirm with no terminal to ask records nothing
+rule: hub.running.confirmed-by-a-person
+fixture: hub-shop-commands
+cwd: code/shop
+command: [hub, confirm, --project, shop]
+exit: 2
+expect:
+  - '^Nothing was recorded, because no person was there to answer\.$'
+  - '^Confirm shop''s commands in a person''s terminal:$'
+  - '^  walkdown hub confirm --project shop$'
+  - '^Or on the hub''s page:$'
+  - '^  http://hub.walkdown.localhost:4700/hub/$'
+anchors:
+  - { id: cli.hub.confirm.no-terminal, match: '^(Nothing was recorded|Confirm shop''s|  walkdown hub confirm|Or on the hub''s|  http)' }

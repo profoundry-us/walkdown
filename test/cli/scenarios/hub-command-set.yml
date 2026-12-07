@@ -1,0 +1,26 @@
+# shop's start and stop commands, then a stop alone, then a start alone that replaces both.
+screen: hub-command-set
+title: walkdown hub command set records the start and stop commands, which wait to be confirmed
+rule: hub.running.one-command-per-project
+fixture: hub-example
+cwd: code/shop
+command: [hub, command, set, --project, shop, --start, bin/dev, --stop, bin/dev stop, --in, .]
+then:
+  - command: [hub, command, set, --project, shop, --stop, bin/dev down]
+  - command: [hub, command, set, --project, shop, --start, foreman start]
+exit: 0
+expect:
+  - '^Recorded for shop on this machine\. Nothing was run\.$'
+  - '^    start +bin/dev$'
+  - '^    stop +bin/dev stop$'
+  - '^    stop +bin/dev down$'
+  - '^    in +~/code/shop$'
+  - '^    start +foreman start$'
+  - '^The start command is replaced, and so is the stop command `bin/dev down`, which was written for the old one\.'
+  - '^  walkdown will not run these until a person confirms them\. They run with that person.s whole account\.$'
+  - '^  Any change to a command or the folder waits to be confirmed again\.$'
+  - '^  At a terminal:  walkdown hub confirm --project shop$'
+  - '^  On the hub''s page:  http://hub.walkdown.localhost:4700/hub/$'
+anchors:
+  - { id: cli.hub.command, match: '^    (start|stop|in) +\S' }
+  - { id: cli.hub.command.waits, match: '^  (walkdown will not run|Any change|At a terminal|On the hub''s page)' }

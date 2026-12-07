@@ -112,6 +112,23 @@
       <div class="ln">  walkdown claims [--blueprint &lt;id&gt;] [--url &lt;address&gt;] [--json]</div>
       </div>
       <div class="ln"></div>
+      <div data-testid="cli.help.hub">
+      <div class="ln">The hub</div>
+      <div class="ln">  walkdown hub [list] [--json]</div>
+      <div class="ln">  walkdown hub ports [--json]</div>
+      <div class="ln">  walkdown hub standard [list] | add &lt;port&gt; --use &lt;text&gt; | remove &lt;port&gt;</div>
+      <div class="ln">  walkdown hub range [list] | set --project &lt;label&gt; --first &lt;port&gt;</div>
+      <div class="ln">  walkdown hub app [list] | add --project &lt;label&gt; --name &lt;app&gt; --place &lt;n&gt;|--port &lt;n&gt; | remove --project &lt;label&gt; --name &lt;app&gt;</div>
+      <div class="ln">  walkdown hub claim --project &lt;label&gt; --for &lt;folder&gt; [--app &lt;app&gt;...]</div>
+      <div class="ln">  walkdown hub release --for &lt;folder&gt;</div>
+      <div class="ln">  walkdown hub command [list] | set --project &lt;label&gt; [--start &lt;cmd&gt;] [--stop &lt;cmd&gt;] [--in &lt;folder&gt;]</div>
+      <div class="ln">  walkdown hub confirm --project &lt;label&gt;</div>
+      <div class="ln">  walkdown hub start --project &lt;label&gt;</div>
+      <div class="ln">  walkdown hub stop --project &lt;label&gt;</div>
+      <div class="ln">  walkdown hub install</div>
+      <div class="ln">  walkdown hub uninstall</div>
+      </div>
+      <div class="ln"></div>
       <div class="ln">--blueprint &lt;id&gt; names a blueprint. Reads cover every blueprint in the project</div>
       <div class="ln">without it; anything that writes into one needs it, wherever it is run from.</div>
       <div class="ln">`walkdown blueprints` lists the IDs.</div>

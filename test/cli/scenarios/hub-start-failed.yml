@@ -1,0 +1,18 @@
+# shop's bin/dev prints an error and exits before web answers at 6100.
+screen: hub-start-failed
+title: A start that does not bring the app up shows the end of the command's output
+rule: hub.running.failed-start-shows-output
+fixture: hub-failing
+cwd: code/shop
+command: [hub, start, --project, shop]
+exit: 1
+expect:
+  - '^web did not come up at 6100\.$'
+  - '^The start command exited with status 1 after \d+s\.$'
+  - '^The last lines it printed:$'
+  - '^  web\.1  \| Error: Cannot find module ''express''$'
+  - '^  system \| web\.1 exited with code 1$'
+  - '^Fix the error above, then run `walkdown hub start --project shop` again\.$'
+anchors:
+  - { id: cli.hub.start.failed, match: '^(web did not come up|The start command exited)' }
+  - { id: cli.hub.start.output, match: '^  (web\.1|system) ' }

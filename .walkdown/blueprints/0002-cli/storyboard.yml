@@ -1392,6 +1392,7 @@ screens:
   - id: serve-hub
     title: "walkdown serve with no flags is the machine's hub, and gives each blueprint a host name"
     prototype: null
+    app: { path: /as-built/cli/serve-hub.html }
     anchors:
       - cli.prompt
       - cli.serve.serving
@@ -1401,6 +1402,7 @@ screens:
   - id: serve-hub-already-running
     title: "walkdown serve with no flags starts nothing while 4700 is taken by the hub, or by a serve that is not the hub"
     prototype: null
+    app: { path: /as-built/cli/serve-hub-already-running.html }
     anchors:
       - cli.prompt
       - cli.serve.already-running
@@ -1410,6 +1412,7 @@ screens:
   - id: hub-list
     title: "walkdown hub lists each project, its range, its apps and whether each is up; walkdown hub range lists the ranges; an empty machine says so"
     prototype: null
+    app: { path: /as-built/cli/hub-list.html }
     anchors:
       - cli.prompt
       - cli.hub.project
@@ -1420,6 +1423,7 @@ screens:
   - id: hub-write-needs-project
     title: "A hub write is refused until --project names the project"
     prototype: null
+    app: { path: /as-built/cli/hub-write-needs-project.html }
     anchors:
       - cli.prompt
       - cli.refusal
@@ -1428,6 +1432,7 @@ screens:
   - id: hub-ports
     title: "walkdown hub ports lists every range, pool port and standard port that matters, and what is using each"
     prototype: null
+    app: { path: /as-built/cli/hub-ports.html }
     anchors:
       - cli.prompt
       - cli.hub.ports.range
@@ -1440,6 +1445,7 @@ screens:
   - id: hub-standard
     title: "walkdown hub standard lists every standard port, what it is for, and whether it is in use"
     prototype: null
+    app: { path: /as-built/cli/hub-standard.html }
     anchors:
       - cli.prompt
       - cli.hub.standard.port
@@ -1448,6 +1454,7 @@ screens:
   - id: hub-range-refused
     title: "A range over walkdown's own ports is refused, and a free one offered"
     prototype: null
+    app: { path: /as-built/cli/hub-range-refused.html }
     anchors:
       - cli.prompt
       - cli.refusal
@@ -1457,6 +1464,7 @@ screens:
   - id: hub-range-overlap-warned
     title: "A range that overlaps another project's is recorded, with a warning"
     prototype: null
+    app: { path: /as-built/cli/hub-range-overlap-warned.html }
     anchors:
       - cli.prompt
       - cli.hub.range.set
@@ -1466,6 +1474,7 @@ screens:
   - id: hub-app-added
     title: "walkdown hub app add records an app at a place in the range"
     prototype: null
+    app: { path: /as-built/cli/hub-app-added.html }
     anchors:
       - cli.prompt
       - cli.hub.app.added
@@ -1475,6 +1484,7 @@ screens:
   - id: hub-claim
     title: "walkdown hub claim gives a worktree a port per app"
     prototype: null
+    app: { path: /as-built/cli/hub-claim.html }
     anchors:
       - cli.prompt
       - cli.hub.claim.port
@@ -1483,6 +1493,7 @@ screens:
   - id: hub-command-set
     title: "walkdown hub command set records the start and stop commands, which wait to be confirmed"
     prototype: null
+    app: { path: /as-built/cli/hub-command-set.html }
     anchors:
       - cli.prompt
       - cli.hub.command
@@ -1492,6 +1503,7 @@ screens:
   - id: hub-confirm
     title: "A person confirms a project's commands at a terminal, after a yes"
     prototype: null
+    app: { path: /as-built/cli/hub-confirm.html }
     anchors:
       - cli.prompt
       - cli.hub.confirm.command
@@ -1502,6 +1514,7 @@ screens:
   - id: hub-confirm-no-terminal
     title: "A confirm with no terminal to ask records nothing"
     prototype: null
+    app: { path: /as-built/cli/hub-confirm-no-terminal.html }
     anchors:
       - cli.prompt
       - cli.hub.confirm.no-terminal
@@ -1510,6 +1523,7 @@ screens:
   - id: hub-confirm-agent-refused
     title: "An agent's confirm is refused"
     prototype: null
+    app: { path: /as-built/cli/hub-confirm-agent-refused.html }
     anchors:
       - cli.prompt
       - cli.refusal
@@ -1518,6 +1532,7 @@ screens:
   - id: hub-start-unconfirmed
     title: "A start of an unconfirmed command runs nothing"
     prototype: null
+    app: { path: /as-built/cli/hub-start-unconfirmed.html }
     anchors:
       - cli.prompt
       - cli.hub.start.unconfirmed
@@ -1526,6 +1541,7 @@ screens:
   - id: hub-start
     title: "walkdown hub start runs the confirmed command and says when each app is up"
     prototype: null
+    app: { path: /as-built/cli/hub-start.html }
     anchors:
       - cli.prompt
       - cli.hub.start.running
@@ -1535,6 +1551,7 @@ screens:
   - id: hub-start-failed
     title: "A start that does not bring the app up shows the end of the command's output"
     prototype: null
+    app: { path: /as-built/cli/hub-start-failed.html }
     anchors:
       - cli.prompt
       - cli.hub.start.failed
@@ -1544,6 +1561,7 @@ screens:
   - id: hub-stop-not-started
     title: "walkdown hub stop refuses an app walkdown did not start, when there is no stop command"
     prototype: null
+    app: { path: /as-built/cli/hub-stop-not-started.html }
     anchors:
       - cli.prompt
       - cli.refusal
@@ -1552,6 +1570,7 @@ screens:
   - id: hub-install
     title: "walkdown hub install starts the hub now and at every login"
     prototype: null
+    app: { path: /as-built/cli/hub-install.html }
     anchors:
       - cli.prompt
       - cli.hub.install.registered
@@ -1569,6 +1588,7 @@ screens:
   - id: lint-target-app-unknown
     title: "Lint warns about a target naming an app this machine does not know"
     prototype: null
+    app: { path: /as-built/cli/lint-target-app-unknown.html }
     anchors:
       - cli.prompt
       - cli.lint.warnings

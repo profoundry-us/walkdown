@@ -1,0 +1,22 @@
+# `walkdown hub standard add`, then `walkdown hub standard`: the list, with the one this machine added.
+screen: hub-standard
+title: walkdown hub standard lists every standard port, what it is for, and whether it is in use
+rule: hub.ports.standard-ports-left-alone
+fixture: hub-example
+cwd: code/shop
+command: [hub, standard, add, '5450', --use, "the team's mail catcher"]
+then:
+  - command: [hub, standard]
+exit: 0
+expect:
+  - '^Added 5450 to this machine.s standard ports: the team.s mail catcher\.$'
+  - '^Never given out from a pool, and never inside a suggested range\.$'
+  - '^  5432 +in use +postgres +PostgreSQL\. shop.s db\. Came with walkdown$'
+  - '^  6379 +in use +redis +Redis\. Came with walkdown$'
+  - '^  5450 +free +- +the team.s mail catcher\. Added on this machine$'
+  - '^  3306 +free +- +MySQL and MariaDB\. Came with walkdown$'
+  - '^  5000 +free +- +Flask dev server, and AirPlay Receiver on macOS\. Came with walkdown$'
+  - '^  7000 +free +- +AirPlay Receiver on macOS\. Came with walkdown$'
+  - '^2 are in use\. To add a port: walkdown hub standard add <port> --use <text>$'
+anchors:
+  - { id: cli.hub.standard.port, match: '^  \d+ +(in use|free) ' }

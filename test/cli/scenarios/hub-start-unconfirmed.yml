@@ -1,0 +1,17 @@
+# An agent starts shop, whose commands no person has confirmed.
+screen: hub-start-unconfirmed
+title: A start of an unconfirmed command runs nothing
+rule: hub.running.confirmed-by-a-person
+fixture: hub-shop-commands
+cwd: code/shop
+command: [hub, start, --project, shop, --as-agent]
+exit: 2
+expect:
+  - '^Nothing was started, because no person has confirmed shop''s start command\.$'
+  - '^  start +bin/dev$'
+  - '^  in +~/code/shop$'
+  - '^A person confirms it at a terminal with `walkdown hub confirm --project shop`, or on the hub.s page:$'
+  - '^  http://hub.walkdown.localhost:4700/hub/$'
+  - '^When it is confirmed, run the start again\.$'
+anchors:
+  - { id: cli.hub.start.unconfirmed, match: '^(Nothing was started|  (start|in) |A person confirms|  http|When it is confirmed)' }

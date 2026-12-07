@@ -1,0 +1,27 @@
+# `walkdown serve` with no flags, typed inside ~/shop on a machine with shop (checkout, search) and blog (posts) registered.
+# The hub listens on a port of its own here, so this never touches 4700 (tools/cli-fixtures/serve-hub.mjs).
+screen: serve-hub
+title: walkdown serve with no flags is the machine's hub, and gives each blueprint a host name
+rule: hub.hosts.prefers-no-blueprint
+fixture: serve-example-machine
+command: [serve]
+exit: 130
+expect:
+  - '^walkdown serve, answering on port 4700 for every blueprint registered on this machine \(3\)\.$'
+  - "^It is this machine's hub, and it prefers no blueprint\\.$"
+  - '^Each blueprint, at an address of its own:$'
+  - '^  0001-sp-checkout  shop  http://0001-sp-checkout\.walkdown\.localhost:4700/$'
+  - '^      ~/\.walkdown/projects/shop/blueprints/checkout$'
+  - '^  0002-sp-search    shop  http://0002-sp-search\.walkdown\.localhost:4700/$'
+  - '^  0003-bl-posts     blog  http://0003-bl-posts\.walkdown\.localhost:4700/$'
+  - '^      ~/\.walkdown/projects/blog/blueprints/posts$'
+  - '^  No blueprint is the default\. A page that names none shows this list, and you choose one\.$'
+  - '^  review:  http://localhost:4700/$'
+  - '^  ports, apps and commands:  http://hub\.walkdown\.localhost:4700/hub/$'
+  - '^  in your app:  <script src="http://localhost:4700/embed\.js" data-walkdown data-bp="<id>"></script>$'
+  - '^  Ctrl-C to stop$'
+  - '^\^C$'
+anchors:
+  - { id: cli.serve.serving, match: '^walkdown serve, answering on port ' }
+  - { id: cli.serve.hub, match: "^It is this machine's hub" }
+  - { id: cli.serve.blueprint, match: '^  \d{4}-|^      ~/' }

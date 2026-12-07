@@ -1,0 +1,18 @@
+# A worktree asks for ports from shop's pool, past one held by another worktree and one a program is using.
+screen: hub-claim
+title: walkdown hub claim gives a worktree a port per app
+rule: hub.ports.claimed-for-a-worktree
+fixture: hub-example
+cwd: code/shop
+command: [hub, claim, --project, shop, --for, ../shop-login, --app, web, --app, api]
+exit: 0
+expect:
+  - '^Ports for ~/code/shop-login, from shop.s pool:$'
+  - '^  web +6104$'
+  - '^  api +6105$'
+  - '^Passed over: 6102, held by ~/code/shop-search\.$'
+  - '^Passed over: 6103, because a program is using it: node\. It was not started by walkdown\.$'
+  - '^Asking again for ~/code/shop-login gives these same two ports\.$'
+  - '^To give them back: walkdown hub release --for ~/code/shop-login$'
+anchors:
+  - { id: cli.hub.claim.port, match: '^  (web|api) +\d+$' }

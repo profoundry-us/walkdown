@@ -1,0 +1,16 @@
+# `walkdown serve` with no flags, typed while the hub already answers on its port.
+# The hub is a real serve left running for the scenario and gone with the machine (tools/cli-fixtures/serve-hub.mjs).
+# The other moment of this screen, port-held, is a check in test/serve-hub-cli.test.js: a scenario holds one server.
+screen: serve-hub-already-running
+title: walkdown serve with no flags starts nothing while the hub answers on its port
+rule: hub.hosts.prefers-no-blueprint
+fixture: serve-hub-answering
+command: [serve]
+exit: 0
+expect:
+  - '^The hub already answers on port 4700, so nothing was started\.$'
+  - '^It is at http://localhost:4700/$'
+  - '^Each blueprint has its own address on it, for example:$'
+  - '^  http://0001-sp-checkout\.walkdown\.localhost:4700/$'
+anchors:
+  - { id: cli.serve.already-running, match: '^The hub already answers|^It is at |^Each blueprint has|^  http://' }

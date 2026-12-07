@@ -1,0 +1,18 @@
+# shop's confirmed bin/dev brings web, api and db up. Uses ports 6100, 6101 and 5432 for a moment.
+screen: hub-start
+title: walkdown hub start runs the confirmed command and says when each app is up
+rule: hub.running.start-outlives-the-asker
+fixture: hub-startable
+cwd: code/shop
+command: [hub, start, --project, shop]
+exit: 0
+expect:
+  - '^Running `bin/dev` in ~/code/shop, in your login shell and apart from this terminal\.$'
+  - '^It keeps running if this terminal closes or the hub restarts\.$'
+  - '^  web +up at 6100$'
+  - '^  api +up at 6101$'
+  - '^  db +up at 5432$'
+  - '^shop is up after \d+s\.$'
+anchors:
+  - { id: cli.hub.start.running, match: '^(Running `|It keeps running)' }
+  - { id: cli.hub.start.up, match: '^(  (web|api|db) +up at|shop is up)' }

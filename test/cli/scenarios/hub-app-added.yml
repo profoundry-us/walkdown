@@ -1,0 +1,18 @@
+# shop has a range and no apps yet: web at a place in it, then db at a port of its own.
+screen: hub-app-added
+title: walkdown hub app add records an app at a place in the range
+rule: hub.apps.declared-by-name
+fixture: hub-shop-ranged
+cwd: code/shop
+command: [hub, app, add, --project, shop, --name, web, --place, '0']
+then:
+  - command: [hub, app, add, --project, shop, --name, db, --port, '5432']
+exit: 0
+expect:
+  - '^web is at 6100, place 0 of shop.s range 6100 to 6199\.$'
+  - '^A blueprint of shop can now name it: `app: web` in its local target\.$'
+  - '^db is at 5432\. That port is its own, outside shop.s range 6100 to 6199\.$'
+  - '^postgres is using 5432 now\. That is not a warning: the app may simply be running\.$'
+anchors:
+  - { id: cli.hub.app.added, match: '^\w+ is at \d+' }
+  - { id: cli.hub.app.in-use, match: '^postgres is using 5432 now' }

@@ -1,0 +1,19 @@
+# `walkdown hub install`, then again. The system is a fake one: a login item in the machine's own folder.
+screen: hub-install
+title: walkdown hub install starts the hub now and at every login
+rule: hub.login.installed-at-login
+fixture: hub-login
+command: [hub, install]
+then:
+  - command: [hub, install]
+exit: 0
+expect:
+  - '^The hub is registered with launchd and running on port 4700\.$'
+  - '^It starts again at every login\.$'
+  - '^It runs this walkdown:$'
+  - '^  ~/src/walkdown/bin/walkdown\.js  \(version \d+\.\d+\.\d+\)$'
+  - '^Its login item: ~/Library/LaunchAgents/dev\.walkdown\.hub\.plist$'
+  - '^To stop it and take it out: walkdown hub uninstall$'
+  - '^The hub is already installed and running on port 4700\. Nothing changed\.$'
+anchors:
+  - { id: cli.hub.install.registered, match: '^(The hub is registered|It starts again|It runs this|  .*walkdown\.js|Its login item)' }

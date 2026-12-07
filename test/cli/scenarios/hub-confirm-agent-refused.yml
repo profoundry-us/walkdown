@@ -1,0 +1,15 @@
+# An agent asks to confirm shop's commands.
+screen: hub-confirm-agent-refused
+title: An agent's confirm is refused
+rule: hub.running.confirmed-by-a-person
+fixture: hub-shop-commands
+cwd: code/shop
+command: [hub, confirm, --project, shop, --as-agent]
+exit: 2
+expect:
+  - '^An agent cannot confirm a command\.$'
+  - '^Only a person does, because the command runs with that person.s whole account\.$'
+  - '^Nothing was confirmed\.$'
+  - '^A person confirms shop''s commands at a terminal, or on the hub''s page:$'
+anchors:
+  - { id: cli.refusal, match: '^(An agent cannot|Only a person|Nothing was confirmed)' }

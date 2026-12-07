@@ -2,7 +2,7 @@
 <!--
   AS-BUILT: serve-anywhere
 
-  What `walkdown serve --port 0` printed, run by tools/cli-captures.mjs
+  What `walkdown serve` printed, run by tools/cli-captures.mjs
   from test/cli/scenarios/serve-anywhere.yml - the same run test/cli.test.js
   checks against locations.answer.serve-starts-anywhere. Paths, times and hashes are made steady so
   the fade shows what changed and nothing else. Regenerated, never edited: the
@@ -15,7 +15,7 @@
 <html lang="en" data-theme="redline">
 <head>
   <meta charset="utf-8">
-  <title>As-built &mdash; walkdown serve, started outside any blueprint, serves them all</title>
+  <title>As-built &mdash; walkdown serve, started outside any blueprint, is the hub and serves them all</title>
   <style>
   :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #14161a; }
@@ -49,16 +49,26 @@
 </head>
 <body>
   <div class="term">
-    <div class="term-bar"><i></i><i></i><i></i><span>~/Downloads</span></div>
-    <div class="ln prompt" data-testid="cli.prompt"><b>~/Downloads $</b> walkdown serve --port 0</div>
+    <div class="term-bar"><i></i><i></i><i></i><span>~</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~ $</b> walkdown serve</div>
       <div data-testid="cli.serve.serving">
-      <div class="ln">walkdown serve — every blueprint registered on this machine (3)</div>
-      <div class="ln">  0001-sp-checkout  shop       ~/.walkdown/projects/shop/blueprints/checkout</div>
-      <div class="ln">  0002-sp-search    shop       ~/.walkdown/projects/shop/blueprints/search</div>
-      <div class="ln">  0003-am-search    acme_main  ~/.walkdown/projects/acme_main/blueprints/search</div>
-      <div class="ln">  Started outside a registered project, so no blueprint is the default. A page that names none asks you to choose one.</div>
+      <div class="ln">walkdown serve, answering on port 4700 for every blueprint registered on this machine (3).</div>
       </div>
+      <div data-testid="cli.serve.hub">
+      <div class="ln">It is this machine's hub, and it prefers no blueprint.</div>
+      </div>
+      <div class="ln">Each blueprint, at an address of its own:</div>
+      <div data-testid="cli.serve.blueprint">
+      <div class="ln">  0001-sp-checkout  shop  http://0001-sp-checkout.walkdown.localhost:4700/</div>
+      <div class="ln">      ~/.walkdown/projects/shop/blueprints/checkout</div>
+      <div class="ln">  0002-sp-search    shop  http://0002-sp-search.walkdown.localhost:4700/</div>
+      <div class="ln">      ~/.walkdown/projects/shop/blueprints/search</div>
+      <div class="ln">  0003-bl-posts     blog  http://0003-bl-posts.walkdown.localhost:4700/</div>
+      <div class="ln">      ~/.walkdown/projects/blog/blueprints/posts</div>
+      </div>
+      <div class="ln">  No blueprint is the default. A page that names none shows this list, and you choose one.</div>
       <div class="ln">  review:  http://localhost:4700/</div>
+      <div class="ln">  ports, apps and commands:  http://hub.walkdown.localhost:4700/hub/</div>
       <div class="ln">  in your app:  &lt;script src="http://localhost:4700/embed.js" data-walkdown data-bp="&lt;id&gt;"&gt;&lt;/script&gt;</div>
       <div class="ln">  Ctrl-C to stop</div>
       <div class="ln">^C</div>
@@ -67,8 +77,8 @@
   <div class="as-built-ring"></div>
   <div class="as-built-label">As-built</div>
   <details class="as-built-notes" open><summary>Redlines</summary><ul>
-    <li>The command as typed carries <code>--port 0</code>, so the capture never collides with a serve already on 4700; the port it printed is shown as 4700, serve's own default.</li>
-    <li>The design's second half, the same command inside ~/shop with <code>--blueprint checkout</code>, is one screen per command here and is not drawn. Its lines, the <code>(default)</code> mark and <em>A page that names no blueprint opens &lt;id&gt;.</em>, are checked by test/serve.test.js.</li>
+    <li>The port is the capture's own and is shown as 4700, the hub's, so the capture never touches a hub already on 4700.</li>
+    <li>The design's second half, <code>walkdown serve --blueprint checkout</code> taking 4700 as a serve that is not the hub, is one screen per command here and is not drawn. Its lines are checked by test/serve-hub-cli.test.js.</li>
     <li>The design draws no exit code; a server stopped with Ctrl-C ends 130.</li>
   </ul></details>
 </body>

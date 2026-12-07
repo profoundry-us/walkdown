@@ -11,6 +11,10 @@ expect:
   - '^Threads$'
   - '^Rules and verdicts$'
   - '^The panel$'
+  - '^The hub$'
+  - '^  walkdown hub \[list\] \[--json\]$'
+  - '^  walkdown hub standard \[list\] \| add <port> --use <text> \| remove <port>$'
+  - '^  walkdown hub install$'
   - '^  walkdown blueprints rename <id> <new-name> \[--folder <folder>\]$'
   - '^  walkdown upgrade \[--dry-run\] \[--layout-only\] \[--code <pc>\]$'
 anchors:
@@ -21,3 +25,4 @@ anchors:
   - { id: cli.help.threads, match: '^(Threads|  walkdown threads)' }
   - { id: cli.help.verdicts, match: '^(Rules and verdicts|  walkdown (status|lint|hash|run|judge|sweep|rules))' }
   - { id: cli.help.panel, match: '^(The panel|  walkdown (serve|claims))' }
+  - { id: cli.help.hub, match: '^(The hub|  walkdown hub)' }
