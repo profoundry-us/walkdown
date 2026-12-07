@@ -1,0 +1,32 @@
+{
+  "run_id": "2026-12-07T08-29-33Z-local-01",
+  "created": "2026-12-07T08:29:33Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "5e9be771-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.hosts.a-name-per-blueprint",
+      "status": "pass",
+      "statement_hash": "sha256:81216e7276d6",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-29-33Z/rejudge-steps-hosts-ipv4-ipv6-other-port.txt",
+        "runs/evidence/2026-12-07T08-29-33Z/rejudge-unknown-host-html-answer.txt",
+        "runs/evidence/2026-12-07T08-29-33Z/rejudge-unknown-host-in-browser.txt",
+        "runs/evidence/2026-12-07T08-29-33Z/rejudge-unknown-host-page.png",
+        "runs/evidence/2026-12-07T08-29-33Z/rejudge-break-attempts.txt",
+        "runs/evidence/2026-12-07T08-29-33Z/rejudge-escaping-and-odd-hosts.txt",
+        "runs/evidence/2026-12-07T08-29-33Z/rejudge-no-blueprint-registered.txt",
+        "runs/evidence/2026-12-07T08-29-33Z/rejudge-host-root-and-frames.txt",
+        "runs/evidence/2026-12-07T08-29-33Z/rejudge-host-root-review-page.png"
+      ],
+      "reasoning": "Re-judged on tree 5e9be771 (the fix for finding n-0685), every step again, on scratch machines of my own: a hub on 4771 (pid started and stopped by me), a serve --blueprint on 4772, and an empty machine's hub on 4773; 4700 never touched. The proposed draft design (serve-hub, awaiting a person's acceptance and not accepted) is unchanged and does not draw the unknown-host page, so the step's own wording was the guide. Steps 1 to 3: a draft path at 0001-sp-checkout.walkdown.localhost returned checkout's draft with no ?bp= and the other two hosts returned their own; the root of posts.walkdown.localhost, a name standing for the id, opened the review page in a real headless browser and its design frame was at the same host. The unknown name now holds: a browser (GET, Accept text/html, any path outside /api/) gets a 404 HTML page titled 'No blueprint by that name' saying `nosuch.walkdown.localhost:4771 names no blueprint registered on this machine.` and listing each registered blueprint as a link to its own host on that port; clicking 0003-bl-posts in the browser landed on that blueprint's review page, and the page on the 4772 serve links to hosts on 4772 (the port is the socket's own, not the Host header's). The same page came back over 127.0.0.1 and [::1]. Other steps: the same host answers identically on both loopback addresses, localhost with ?bp= is served as before (and plain localhost with no ?bp= on a path that differs per blueprint is refused with 409 and says to name one), the serve on 4772 answers to the same host names on its own port, and the start banner gives each blueprint's address (cli.serve.blueprint). Break attempts, all in the evidence: Accept */*, application/json or none, any /api/ path, POST and HEAD keep the JSON (or no body) with 404; OPTIONS still 204; a Host holding <script>, a quote and ampersand shows escaped in the page (&lt;script&gt;, &quot;, &amp;) with no markup; upper case, trailing dot, two labels, a 300-character label, a wrong or missing port, a unicode label and a path holding markup and a query all give the same safe 404 page; an ambiguous prefix gives the page too; a machine with no blueprint registered gets `No blueprint is registered on this machine yet.` with no list and no broken link. Edges I weigh: `Accept: text/html;q=0, application/json` still gets the HTML page because the test is a plain match (a person never sends that, under 10 percent); HEAD of the unknown host answers 404 with a JSON content type and no body, harmless (under 10 percent); the links go to each blueprint's host, which are the lists's entries, rather than to one address that lists them all, and the rule's wording permits that. Outside the rule I noticed that a request whose Host is a non-loopback name such as evil.example.com is answered 200 for / and /api/blueprint (only /hub/ paths are refused with 403); the diff does not touch that and I report it to the sender instead of judging it here.",
+      "threads": [
+        "5efaf588-42a8-4756-8e2d-d959ace42828"
+      ]
+    }
+  ]
+}

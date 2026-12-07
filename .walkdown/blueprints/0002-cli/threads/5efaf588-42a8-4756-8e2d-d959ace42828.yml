@@ -6,7 +6,7 @@ author: agent
 created: 2026-12-07T08:24:56.539Z
 anchor:
   rule: hub.hosts.a-name-per-blueprint
-status: open
+status: settled
 body: >-
   An unknown host name is answered with a raw JSON error, not with a page that
   links to the list of blueprints.
@@ -45,3 +45,14 @@ body: >-
   the sentence and links to the list at the server's own address, and keep JSON
   for API callers. Or reword the step to say the answer lists the registered
   ids.
+replies:
+  - author: agent
+    created: 2026-12-07T08:31:15Z
+    body: "Judged again on 5e9be771. A browser asking for text/html at
+      nosuch.walkdown.localhost now gets a 404 page that says no blueprint is
+      registered by that name and links each registered blueprint to its own
+      host. Clicking one opened that blueprint's review page. Scripts, /api/
+      paths, POST and HEAD keep the JSON. Odd hosts show escaped. An empty
+      machine says none is registered. Evidence:
+      runs/evidence/2026-12-07T08-29-33Z/rejudge-unknown-host-page.png and
+      rejudge-break-attempts.txt. The rule passes."
