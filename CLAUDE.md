@@ -232,6 +232,12 @@ Topher, 2026-09-23). Judge it with `/walkdown:judge` on a scratch copy, record
 the verdict, and `node tools/sitting.mjs owed` reads 0. A sweep is exempt: a
 cell stale only because of one waits on the sitting, not on this turn.
 
+A judge that settles its own finding puts its remark on the settle itself
+(`walkdown threads set <id> --status settled --as-agent --reply "..."`), never
+in a separate reply. A reply dated after the record reads as a newer fix, and
+the pass is then listed as owed again, marked `fixed` (2026-12-07, twice in
+one night, because the brief asked for a reply).
+
 Judges weigh what they find (the `governance:` line "Weigh an edge", Topher,
 2026-10-08). A step that does not hold fails the rule. An edge 80% likely or
 more fails it with a finding, to be fixed. One under 10% is named in the
