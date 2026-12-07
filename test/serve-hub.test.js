@@ -336,6 +336,31 @@ test(`the command line starts and stops a project through a running hub, with it
   assert.equal(bare.status, 403);
 });
 
+test('a server says which blueprint it prefers: a hub none, a serve given one its id @rule:hub.hosts.prefers-no-blueprint', async () => {
+  const hub = await ask('GET', '/hub/api/hub');
+  assert.equal(hub.status, 200);
+  assert.deepEqual(hub.body, { port, prefers: null });
+
+  const given = await startServe(join(root, 'bp-shop'), { port: 0, cwd: root });
+  others.push(given.server);
+  const viaAskHub = await askHub('/hub/api/hub', { port: given.port });
+  assert.deepEqual(viaAskHub.body, { port: given.port, prefers: shopId });
+});
+
+test('a refused stop carries what it offers, and a project view says each app in words @rule:hub.running.stops-only-its-own', async () => {
+  // blog has a start command, no stop command, and nothing walkdown started.
+  machineHub().confirm('blog');
+  const refused = await askHub('/hub/api/projects/blog/stop', { method: 'POST', body: {}, port });
+  assert.equal(refused.status, 409);
+  assert.equal(refused.body.notStarted, true);
+  assert.match(refused.body.offer.set, /walkdown hub command set --project blog --stop/);
+  assert.match(refused.body.offer.confirm, /walkdown hub confirm --project blog/);
+
+  const shop = await askHub('/hub/api/projects/shop', { port });
+  for (const app of shop.body.project.apps)
+    assert.equal(app.state, app.up ? 'up' : 'not answering');
+});
+
 test('askHub answers null where no hub listens, so the command line can do the work itself', async () => {
   assert.equal(await askHub('/hub/api/ports', { port: await freePort() }), null);
   const notAHub = createServer((req, res) => {
