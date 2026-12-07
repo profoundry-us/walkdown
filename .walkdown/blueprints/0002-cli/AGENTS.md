@@ -241,6 +241,29 @@ rather than adding to it.
   verifies the findings and feedback addressed on it; that is their look,
   not yours.
 
+## Ports, apps and the machine's hub
+
+One walkdown per machine is its hub. It keeps the record of each project's
+port range, its apps and the commands that start and stop it, on the machine
+and in no repository. `walkdown hub` lists it, and `walkdown hub ports` lists
+every port it knows about and what is using it now.
+
+- **Ask for ports. Never pick one.** A worktree or a server you start takes its
+  ports from the project's pool: `walkdown hub claim --project <label> --for
+  <folder>` gives one per app, and `walkdown hub release --for <folder>` gives
+  them back. Never start a server on a standard port or in another project's
+  range.
+- **Set the record through the command line.** A range, an app or a command is
+  set with `walkdown hub range set`, `walkdown hub app add` and `walkdown hub
+  command set`. Never write `hub.yml`, and never read the hub's token.
+- **You may ask for a start. You never confirm a command.** `walkdown hub start
+  --project <label>` starts a project whose command a person has confirmed, and
+  it keeps running after your session ends. `walkdown hub confirm` is a
+  person's, at a terminal or on the hub's page. When a start is refused as
+  unconfirmed, tell the person where to confirm and stop there.
+- A blueprint's `local` target names its app (`app: web`) and the machine says
+  where that is. Do not write a port into a blueprint to make a page load.
+
 ## Quick reference
 
     walkdown status [--json]        derived verification + queues + drift

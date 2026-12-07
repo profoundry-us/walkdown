@@ -11,6 +11,34 @@ registry formats; [UPGRADING.md](UPGRADING.md) says what to do when one does.
 
 ### Added
 
+- **The machine's hub** ([ADR 0019](docs/adr/foundational/202612_machine_hub.md)).
+  One walkdown per machine is its hub, on port 4700. `walkdown serve` with no
+  flags is the hub wherever it is started, serves every blueprint in the
+  registry and prefers none; where a hub already answers it says so and starts
+  nothing. The hub keeps, in `~/.walkdown/hub.yml` and in no repository, each
+  project's range of 100 ports, its apps, and the commands that start and
+  stop it. `walkdown hub` lists the projects, `walkdown hub ports` lists every
+  port it knows about and what is using it now, and `walkdown hub standard`
+  lists the well-known ports it never hands out. `hub range set`, `hub app
+  add|remove`, `hub command set` and `hub standard add|remove` write the
+  record; `hub claim` and `hub release` lend a worktree ports from its
+  project's range; `hub start` and `hub stop` run a project's commands, and
+  only after a person has confirmed their exact text with `hub confirm` or on
+  the hub's page. An agent can ask for a start and can never confirm one.
+  `hub install` starts the hub at login.
+- **A host name per blueprint** (ADR 0019). Every blueprint is served at
+  `<id>.walkdown.localhost:<port>`, so two blueprints open in two tabs keep
+  their own storage, and the hub's own page is at
+  `hub.walkdown.localhost:<port>/hub/`. The page lists each project with its
+  range, apps and commands, shows what is up, and is where a person confirms a
+  command while reading it.
+- **A target can name its app** (ADR 0019). A blueprint's `local` target says
+  `app: web` in place of a `base_url`, and the hub says where that app is on
+  this machine. When the app is not answering, the panel names the command
+  that starts it and offers to run it; a command nobody has confirmed sends
+  the reviewer to the hub's page, and a start that fails shows the end of its
+  output. Lint refuses `app:` beside `base_url` or `served_by`, and warns
+  about an app the hub has never heard of.
 - **Personas, users and systems** ([ADR 0018](docs/adr/foundational/202611_journey_boards.md) §§2, 3, 8).
   A storyboard declares `personas:` (each with optional `users:`), `systems:`
   and `groups:`, or takes them from a sibling with `personas_from:`. A story

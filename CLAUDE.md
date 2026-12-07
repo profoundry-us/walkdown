@@ -103,6 +103,35 @@ The second form exists because it is what everything else here uses (highball
 below), and reaching for it and getting "no such file or directory" is a paper
 cut we have both hit more than once.
 
+## The machine's hub
+
+One walkdown per machine is its hub (ADR 0019): `node bin/walkdown.js serve`
+with no flags, on 4700, serving every registered blueprint and preferring
+none. Each blueprint is at `<id>.walkdown.localhost:4700`, and the hub's own
+page is at `hub.walkdown.localhost:4700/hub/`. Ports 4700 to 4799 are
+walkdown's own: 4700 is Topher's hub, and a server you start for a judge, a
+scratch copy or a look at a draft takes another port in that range with
+`--port`. Never start, stop or signal whatever is on 4700.
+
+The hub's records are the machine's, in `~/.walkdown/hub.yml`, and are
+written only by `walkdown hub ...`. In this repo an agent never runs
+`walkdown hub install`, `launchctl` or `systemctl` for real, never confirms a
+command, and never writes the real `hub.yml`, `~/.walkdown/hub/` or
+`~/Library/LaunchAgents`. A test or a scenario gets a home of its own
+(`WALKDOWN_HOME` under the system temp folder or `tmp/`), and only there are
+the test seams honoured:
+
+    WALKDOWN_HUB_PORT           the hub's port, in place of 4700
+    WALKDOWN_TEST_LISTENERS     a JSON file of [{port, program, pid}], in place of asking the system
+    WALKDOWN_TEST_LOGIN_DIR     where a login item is written, and nothing is loaded
+    WALKDOWN_TEST_TTY_ANSWER    y or n: what the person at the terminal types
+    WALKDOWN_TEST_START_WAIT_MS how long a start waits for its apps to answer
+
+`lib/hub/` imports nothing from the rest of `lib/` but the vendored YAML
+parser, so it can leave as a package of its own. Everything else reaches it
+through `lib/machine-hub.js`, and `test/hub-separable.test.js` refuses any
+other import, a fixture's included.
+
 ## Highball
 
 This repo's rules are enforced locally by Highball: `.highball/checks.yml`,
