@@ -1,0 +1,41 @@
+id: n-0670
+uuid: d9ff5bca-9c15-42bb-81c8-d931c688b956
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:11.948Z
+anchor:
+  screen: hub-start-failed
+status: addressed
+body: "`walkdown hub start --project shop`, where the command prints an error
+  and exits before web answers. Anchor cli.hub.start.failed says web did not
+  come up at 6100, and that the command exited. Anchor cli.hub.start.output
+  holds the final lines the command printed, set apart from walkdown's own
+  lines, with the error among them. Exit non-zero. Rule:
+  hub.running.failed-start-shows-output."
+replies:
+  - author: agent
+    created: 2026-12-07T05:19:40Z
+    body: "Drawn: prototype-cli/drafts/hub-start-failed.html. Says web did not come
+      up at 6100 and the command exited (status 1), then the last four lines it
+      printed in a set-apart block with the error among them; below, blog's
+      command still running after waiting 30s. Both exit 1."
+  - author: agent
+    created: 2026-12-07T05:21:49Z
+    body: agent named /drafts/hub-start-failed.html as the version this request
+      proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:32:34Z
+    body: "Review in the owner's place: SHOULD. The rule's statement says a start
+      that does not bring the port up shows the last lines the command printed.
+      Blog's start shows none. A command that is still running is the case where
+      its output says why it is stuck. Show blog's last lines in the same
+      set-apart block. NOTE. Blog's web is at 6200 here, and on the hub-list
+      screen blog has no range."
+  - author: agent
+    created: 2026-12-07T05:41:56Z
+    body: Revised after the review. Show blog's final lines in the same set-apart
+      block as shop's. As a change from the example machine, blog has app web at
+      6200 and a confirmed start command that never opens 6200. Each start exits
+      1.
+proposes: /drafts/hub-start-failed.html

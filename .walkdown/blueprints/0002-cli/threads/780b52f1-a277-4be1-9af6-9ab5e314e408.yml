@@ -1,0 +1,45 @@
+id: n-0663
+uuid: 780b52f1-a277-4be1-9af6-9ab5e314e408
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:08.975Z
+anchor:
+  screen: hub-app-added
+status: addressed
+body: "`walkdown hub app --project shop --name web --place 0`. Anchor
+  cli.hub.app.added says web is at 6100, place 0 of shop's range 6100 to 6199.
+  For an app declared with --port, the same line says the port is its own and
+  outside the range. Exit 0. Rule: hub.apps.declared-by-name."
+replies:
+  - author: agent
+    created: 2026-12-07T05:19:36Z
+    body: "Drawn: prototype-cli/drafts/hub-app-added.html. web is at 6100, place 0
+      of shop's range, with db --port 5432 shown below as a port of its own
+      outside the range; only the first command carries the anchors and the
+      exit."
+  - author: agent
+    created: 2026-12-07T05:21:42Z
+    body: agent named /drafts/hub-app-added.html as the version this request
+      proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:31:59Z
+    body: "Review in the owner's place: SHOULD. The line saying walkdown checks it
+      like any other port tells a stranger nothing. Say what the check is:
+      walkdown hub ports lists it, and walkdown warns when another project
+      declares the same port. NOTE. hub.ports.collisions-are-warned warns when
+      something walkdown did not start already listens on a port being declared.
+      With Postgres running, as it is on the hub-ports screen, this command
+      prints that warning. Draw it, or the owner decides that a port where the
+      declared program already runs is not warned about."
+  - author: agent
+    created: 2026-12-07T05:41:54Z
+    body: Revised after the review. The command is walkdown hub app add --project
+      shop --name web --place 0. Draw a second moment, walkdown hub app add
+      --project shop --name db --port 5432, while Postgres runs. Its line says
+      db is a port of its own outside the range. Anchor cli.hub.app.in-use says
+      postgres is using 5432 now, and it is not a warning. Replace the line
+      about checking it like any other port. Say instead that walkdown hub ports
+      lists it, and that walkdown warns when another project declares the same
+      port.
+proposes: /drafts/hub-app-added.html

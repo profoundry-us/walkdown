@@ -1,0 +1,32 @@
+id: n-0662
+uuid: 6a08f663-b05c-4ed1-8326-7010b87bce64
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:08.502Z
+anchor:
+  screen: hub-range-overlap-warned
+status: addressed
+body: "`walkdown hub range --project shop --first 6150` while blog holds 6100 to
+  6199. Anchor cli.hub.range.set says shop's range is now 6150 to 6249. Anchor
+  cli.hub.warning says it overlaps blog's range at 6150 to 6199, and that moving
+  one project's range settles it. This is a warning and not a refusal, so the
+  range is recorded. Exit 0. Rule: hub.ports.collisions-are-warned."
+replies:
+  - author: agent
+    created: 2026-12-07T05:19:36Z
+    body: "Drawn: prototype-cli/drafts/hub-range-overlap-warned.html. Records shop's
+      range as 6150 to 6249, then a yellow warning that 6150 to 6199 is also
+      blog's, and a command that moves shop to 6200 to settle it; exit 0."
+  - author: agent
+    created: 2026-12-07T05:21:41Z
+    body: agent named /drafts/hub-range-overlap-warned.html as the version this
+      request proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:41:54Z
+    body: Revised after the review. As a change from the example machine, blog has
+      no range yet. The command is walkdown hub range set --project blog --first
+      6150. Anchor cli.hub.range.set says blog's range is 6150 to 6249. Anchor
+      cli.hub.warning says it overlaps shop's range at 6150 to 6199, and that
+      moving one project's range settles it. It exits 0.
+proposes: /drafts/hub-range-overlap-warned.html

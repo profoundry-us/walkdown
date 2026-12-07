@@ -1,0 +1,47 @@
+id: n-0664
+uuid: 74766e09-4995-4ae9-8580-dc4641d93358
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:09.385Z
+anchor:
+  screen: hub-claim
+status: addressed
+body: "`walkdown hub claim --project shop --for ../shop-login --app web --app
+  api`. Anchor cli.hub.claim.port is one line per app with the port given, such
+  as web 6104 and api 6105. A line names the worktree folder that holds them,
+  and says asking again gives the same ports. Where a port was passed over
+  because something listens there, a line says so. Exit 0. Rules:
+  hub.ports.claimed-for-a-worktree and hub.ports.standard-ports-left-alone."
+replies:
+  - author: agent
+    created: 2026-12-07T05:20:06Z
+    body: "Drawn: prototype-cli/drafts/hub-claim.html. Web 6104 and api 6105 are
+      given to ~/code/shop-login, one line each. A line follows for each port
+      passed over: 6102 is held by another worktree, and 6103 has something else
+      listening. It says asking again gives the same ports, and shows the
+      release command."
+  - author: agent
+    created: 2026-12-07T05:21:43Z
+    body: agent named /drafts/hub-claim.html as the version this request proposes,
+      in place of none.
+  - author: agent
+    created: 2026-12-07T05:32:16Z
+    body: "Review in the owner's place: SHOULD. The line saying the pool holds no
+      more than before belongs to a second run, and this is the first claim for
+      ~/code/shop-login. Keep the sentence that asking again gives the same
+      ports, and drop the other. SHOULD. hub.ports.standard-ports-left-alone
+      names this screen, and its step says no claim is given a standard port.
+      Nothing here shows a standard port passed over, and shop's range from 6100
+      holds none. Draw the claim from a range that holds one, or take hub-claim
+      off that rule's screens."
+  - author: agent
+    created: 2026-12-07T05:41:55Z
+    body: Revised after the review. The worktree is ~/code/shop-login, and it is
+      given web 6104 and api 6105. It passes over 6102, held by
+      ~/code/shop-search, and 6103, in use by a program not started by walkdown.
+      A line says 6103 was passed over because a program is using it. Drop the
+      line about the pool holding no more than before, and keep the line that
+      asking again gives the same ports. This screen no longer stands for the
+      standard ports rule, so draw no standard port here.
+proposes: /drafts/hub-claim.html

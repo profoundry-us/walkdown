@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- DESIGN DRAFT: hub-command-set -->
+<!-- Drawn by the design agent for request n-0665. Not yet accepted. -->
+<!-- Intent: walkdown hub command records shop's start and stop commands and their folder, shows each in full, and says plainly that nothing runs until a person confirms them, at a terminal or on the hub's page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>walkdown hub command records the start and stop commands, which wait to be confirmed</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #14161a; }
+  .term { box-sizing: border-box; min-height: 100%; padding: 18px 22px 28px;
+    font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #d7dae0; tab-size: 12; }
+  .term-bar { display: flex; align-items: center; gap: 7px; margin: 0 0 14px; color: #7d8590; font-size: 11.5px; }
+  .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3f47; display: inline-block; }
+  .term-bar span { margin-left: 8px; }
+  .ln { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.55em; }
+  .prompt { color: #8fbcff; }
+  .prompt b { color: #7d8590; font-weight: 400; }
+  .dim { color: #7d8590; }
+  .head { color: #e8eaee; }
+  .warn { color: #e6c07b; }
+  .out { color: #aab0ba; border-left: 2px solid #3a3f47; padding-left: 10px; margin: 2px 0 2px 2px; }
+  .exit { margin-top: 10px; color: #7d8590; }
+  .exit.bad { color: #f0a36b; }
+  [data-testid] { border-radius: 3px; }
+</style>
+</head>
+<body>
+  <div class="term">
+    <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub command --project shop --start "bin/dev" --stop "bin/dev stop" --in ~/code/shop</div>
+    <div class="ln">Recorded for shop on this machine. Nothing was run.</div>
+    <div data-testid="cli.hub.command">
+      <div class="ln">  start       bin/dev</div>
+      <div class="ln">  stop        bin/dev stop</div>
+      <div class="ln">  in          ~/code/shop</div>
+    </div>
+    <div data-testid="cli.hub.command.waits">
+      <div class="ln">walkdown will not run these until a person confirms them. They run with that person's whole account.</div>
+      <div class="ln">  At a terminal:  walkdown hub confirm --project shop</div>
+      <div class="ln">  On the hub's page:  http://localhost:4700/hub/</div>
+      <div class="ln">A change to either command or to the folder asks again.</div>
+    </div>
+    <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
+  </div>
+</body>
+</html>

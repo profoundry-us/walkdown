@@ -1,0 +1,36 @@
+id: n-0665
+uuid: 6dbc06fb-47ba-4226-8aa1-d9ffeb9e19cc
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:09.804Z
+anchor:
+  screen: hub-command-set
+status: addressed
+body: "`walkdown hub command --project shop --start \"bin/dev\" --stop \"bin/dev
+  stop\" --in ~/code/shop`. Anchor cli.hub.command shows the start command, the
+  stop command and the folder, each in full. Anchor cli.hub.command.waits says a
+  person must confirm these commands before walkdown runs them. It says how: at
+  a terminal with walkdown hub confirm --project shop, or on the hub's page.
+  Exit 0. Rule: hub.running.one-command-per-project."
+replies:
+  - author: agent
+    created: 2026-12-07T05:19:37Z
+    body: "Drawn: prototype-cli/drafts/hub-command-set.html. Start, stop and folder
+      in full, then a block saying a person must confirm before anything runs,
+      at a terminal with the exact command or on the hub's page at
+      http://localhost:4700/hub/, and that a change asks again."
+  - author: agent
+    created: 2026-12-07T05:21:44Z
+    body: agent named /drafts/hub-command-set.html as the version this request
+      proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:41:55Z
+    body: Revised after the review. The command is walkdown hub command set
+      --project shop --start "bin/dev" --stop "bin/dev stop" --in ~/code/shop.
+      Each command runs in the folder it is given. Anchor cli.hub.command.waits
+      says any change waits to be confirmed again by a person. The bare walkdown
+      hub command lists each project's commands. The other moments are in the
+      rule's steps. A --stop given alone keeps the start command, and a --start
+      given alone removes the stop command and says so.
+proposes: /drafts/hub-command-set.html

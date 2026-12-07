@@ -1,0 +1,14 @@
+id: n-0680
+uuid: c43d87db-79ed-4281-887a-1aa20dd96b43
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:41:52.052Z
+anchor:
+  screen: serve-hub-already-running
+status: open
+body: "`walkdown serve` started with no flags in a third terminal, while the hub
+  already answers on 4700. It starts nothing. Anchor cli.serve.already-running
+  says the hub already answers on 4700 and gives its address,
+  http://localhost:4700/. It exits 0, because the hub the person asked for is
+  running. Rule: hub.hosts.prefers-no-blueprint."

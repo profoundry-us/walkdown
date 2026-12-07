@@ -1,0 +1,42 @@
+id: n-0676
+uuid: 2bfa66db-cbc3-4769-bda8-0f9022b9b4f2
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:13.809Z
+anchor:
+  screen: hub-page-confirm
+status: addressed
+body: "The hub's page with project shop, whose start command is not confirmed
+  and has an agent's start waiting on it, and project blog, confirmed and down.
+  Anchor hub.command shows shop's start and stop commands in full, and
+  hub.command-folder the folder. Anchor hub.waiting says an agent asked for a
+  start that waits on this confirmation. Anchor hub.confirm is the button that
+  confirms. Blog shows hub.start, which names the command it will run, and
+  hub.stop once it is up. A failed start shows the final lines of output in
+  hub.start-output. Rule: hubpage.commands.confirm-start-stop."
+replies:
+  - author: agent
+    created: 2026-12-07T05:33:33Z
+    body: agent named /drafts/hub-page-confirm.html as the version this request
+      proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:34:05Z
+    body: "Drawn: prototype/drafts/hub-page-confirm.html. Shop shows its start
+      command, stop command and folder in full, a line that an agent's start
+      waits on them, and Confirm, which runs nothing. Blog offers Start naming
+      bin/dev, then Stop once web answers, or the last lines of output and Start
+      again when the start fails. Below the page are the moments after each
+      press, including Confirm refusing because the command changed."
+  - author: agent
+    created: 2026-12-07T05:41:58Z
+    body: Revised after the review. Confirming runs nothing and starts nothing, so
+      drop the line that an agent's start waits on the confirmation. Anchor
+      hub.waiting is gone. Confirm confirms exactly the text shown, and a
+      changed command is refused and shown again, as drawn. Blog has app web at
+      6200, a confirmed start command bin/dev and no stop command. After a start
+      by walkdown, blog reads up and offers Stop. A project that is up, has no
+      stop command and was not started by walkdown offers no Stop. Apps read up
+      or not answering, never down. The page is at
+      http://hub.walkdown.localhost:4700/hub/.
+proposes: /drafts/hub-page-confirm.html

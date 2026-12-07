@@ -1,0 +1,15 @@
+id: n-0682
+uuid: 8aee4bc9-aad9-4145-ad70-492ff6e02c3a
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:41:52.515Z
+anchor:
+  screen: hub-confirm-no-terminal
+status: open
+body: "`walkdown hub confirm --project shop` run with no terminal to ask, which
+  is how an agent runs it without --as-agent. Anchor cli.hub.confirm.no-terminal
+  says nothing was recorded, because no person was there to answer. It says to
+  confirm in a person's terminal or on the hub's page at
+  http://hub.walkdown.localhost:4700/hub/. It exits 2. Rule:
+  hub.running.confirmed-by-a-person."

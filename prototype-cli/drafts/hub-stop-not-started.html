@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- DESIGN DRAFT: hub-stop-not-started -->
+<!-- Drawn by the design agent for request n-0671. Not yet accepted. -->
+<!-- Intent: walkdown hub stop for blog stops nothing, because walkdown did not start blog's app and blog has no stop command; it says how to give blog one. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>walkdown hub stop refuses an app walkdown did not start</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #14161a; }
+  .term { box-sizing: border-box; min-height: 100%; padding: 18px 22px 28px;
+    font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #d7dae0; tab-size: 12; }
+  .term-bar { display: flex; align-items: center; gap: 7px; margin: 0 0 14px; color: #7d8590; font-size: 11.5px; }
+  .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3f47; display: inline-block; }
+  .term-bar span { margin-left: 8px; }
+  .ln { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.55em; }
+  .prompt { color: #8fbcff; }
+  .prompt b { color: #7d8590; font-weight: 400; }
+  .dim { color: #7d8590; }
+  .head { color: #e8eaee; }
+  .warn { color: #e6c07b; }
+  .out { color: #aab0ba; border-left: 2px solid #3a3f47; padding-left: 10px; margin: 2px 0 2px 2px; }
+  .exit { margin-top: 10px; color: #7d8590; }
+  .exit.bad { color: #f0a36b; }
+  [data-testid] { border-radius: 3px; }
+</style>
+</head>
+<body>
+  <div class="term">
+    <div class="term-bar"><i></i><i></i><i></i><span>~/code/blog</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/blog $</b> walkdown hub stop --project blog</div>
+    <div data-testid="cli.refusal">
+      <div class="ln">Nothing was stopped. walkdown did not start blog's app, and blog has no stop command.</div>
+      <div class="ln">So there is nothing walkdown may stop.</div>
+      <div class="ln">A program started by hand is yours to stop. walkdown never stops one it did not start.</div>
+    </div>
+    <div class="ln"></div>
+    <div class="ln">To let walkdown stop blog, give it a stop command, then confirm it:</div>
+    <div class="ln">  walkdown hub command --project blog --stop "&lt;the command that stops blog&gt;"</div>
+    <div class="ln">  walkdown hub confirm --project blog</div>
+    <div class="ln exit bad" data-testid="cli.exit">[exit 2]</div>
+  </div>
+</body>
+</html>

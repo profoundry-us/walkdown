@@ -1,0 +1,48 @@
+id: n-0657
+uuid: 97812f3c-dcf3-47ba-8ff8-bf396f62e844
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:05.856Z
+anchor:
+  screen: serve-hub
+status: addressed
+body: "One moment at a terminal. `walkdown serve` is started with no flags
+  inside a registered project, on a machine with three blueprints across two
+  projects. Anchor cli.serve.hub is the line that says this is the machine's
+  hub, listening on 4700. Anchor cli.serve.blueprint is one line per registered
+  blueprint, with its id, its project and its address at its own host name, such
+  as http://0001-wd-walkdown.walkdown.localhost:4700/. No blueprint is marked as
+  the default. The server keeps running, so there is no exit line. Rules:
+  hub.hosts.prefers-no-blueprint and hub.hosts.a-name-per-blueprint."
+replies:
+  - author: agent
+    created: 2026-12-07T05:18:49Z
+    body: agent named /drafts/serve-hub.html as the version this request proposes,
+      in place of none.
+  - author: agent
+    created: 2026-12-07T05:19:34Z
+    body: "Drawn: prototype-cli/drafts/serve-hub.html. Today's serve screen with the
+      hub line first, every blueprint at its own host name with no default, and
+      the same command given --blueprint and --port shown below as an ordinary
+      server marked (default)."
+  - author: agent
+    created: 2026-12-07T05:31:59Z
+    body: "Review in the owner's place: SHOULD. The second server runs on 4790,
+      which is inside the hub's own range 4700 to 4799. ADR 0019 §1 says a serve
+      given --blueprint or --port takes its port from the project's own range.
+      Draw it on a port from shop's range, such as 6190. NOTE. The accepted
+      serve-anywhere screen gives each blueprint's home folder, and this list
+      drops it for the address. The owner should see that trade named in the
+      draft's notes."
+  - author: agent
+    created: 2026-12-07T05:41:52Z
+    body: Revised after the review. Use the example machine. Shop is in ~/code/shop
+      with range 6100 to 6199, web at 6100, api at 6101, and db at its own port
+      5432. Blog is in ~/code/blog with range 6200 to 6299. Start the hub from
+      ~/code/shop. The second server is walkdown serve --blueprint <shop's id>
+      --port 6190, never 4790, because 4700 to 4799 are walkdown's own ports.
+      The rule now says the hub opens no blueprint for a page that names none,
+      wherever it is started. The hub already answering on 4700 is its own
+      screen, serve-hub-already-running, request n-0680.
+proposes: /drafts/serve-hub.html

@@ -333,3 +333,55 @@ screens:
       - panel.setup-failed
       - detail.signed-in
       - detail.setup-again
+
+  # ADR 0019, the machine hub (2026-12-06). Rules first; no design yet, so no app.
+  - id: hub-page
+    title: "The hub's own page: projects, ranges, apps, pool ports, standard ports, and what listens"
+    prototype: null
+    anchors:
+      - hub.project
+      - hub.range
+      - hub.app
+      - hub.pool
+      - hub.standard
+      - hub.listening
+      - hub.warning
+
+  - id: hub-page-confirm
+    title: "The hub's page confirms a project's command, and starts and stops it"
+    prototype: null
+    anchors:
+      - hub.project
+      - hub.command
+      - hub.command-folder
+      - hub.confirm
+      - hub.start
+      - hub.stop
+      - hub.start-output
+
+  # A new screen beside app-not-answering, whose accepted design is unchanged.
+  - id: app-not-answering-start
+    title: "The app is not answering, and the panel offers to start it"
+    prototype: null
+    anchors:
+      - panel.surface-build
+      - panel.app-down
+      - panel.app-command
+      - panel.app-start
+
+  - id: app-not-answering-unconfirmed
+    title: "The app is not answering, and its command waits to be confirmed on the hub's page"
+    prototype: null
+    anchors:
+      - panel.app-down
+      - panel.app-command
+      - panel.app-confirm-on-hub
+
+  - id: app-start-failed
+    title: "A start from the panel failed, and the end of its output is shown"
+    prototype: null
+    anchors:
+      - panel.app-down
+      - panel.app-start-failed
+      - panel.app-start-output
+      - panel.app-start

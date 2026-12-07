@@ -163,12 +163,26 @@ a file only the person's account can read, and the hub's own pages are known by
 their origin. A page of an app under review may ask for a start or a stop of a
 confirmed command. Only the hub's own page, or a person at a terminal, confirms one.
 
+At a terminal, `walkdown hub confirm` shows the commands and the folder and asks for
+a yes. Where there is no terminal to ask, which is how an agent runs it, it records
+nothing and says where a person can confirm. The hub's page confirms exactly the
+text it showed: a command changed since the page was drawn is shown again instead.
+Confirming runs nothing.
+
+This keeps a web page out, and a cloned repository. It does not keep out a program
+running as the person, which can read the token and write `hub.yml` itself. An
+agent is such a program. That agents go through `walkdown hub` and never write those
+files is a rule for agents, in each blueprint's instructions, and nothing here
+enforces it.
+
 Nothing is restarted automatically, at login or after a crash.
 
 ### 6. The hub starts at login
 
 `walkdown hub install` registers the hub with the system (launchd on macOS, a user
-unit on Linux), and `walkdown hub uninstall` takes it out. The hub is the machine's
+unit on Linux), and `walkdown hub uninstall` takes it out. Installing starts the hub
+at once as well, unless something is already listening on 4700. A hub that cannot
+take its port stops and is not started again until the next login. The hub is the machine's
 installed walkdown, never one inside a project.
 
 One walkdown therefore reads every project's blueprint. It refuses a blueprint

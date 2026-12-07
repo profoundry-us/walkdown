@@ -1,0 +1,41 @@
+id: n-0674
+uuid: f3fa6351-896b-422a-9f35-e113441a22a3
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:13.266Z
+anchor:
+  screen: lint-target-app-unknown
+status: addressed
+body: "`walkdown lint` on a blueprint of shop whose local target says app: web,
+  on a machine where shop has no app named web. Anchor cli.lint.warnings says
+  this machine has no app web for shop, and gives the walkdown hub app command
+  that declares one. Anchor cli.lint.summary counts it as a warning. Exit 0.
+  Rule: hub.apps.target-names-an-app."
+replies:
+  - author: agent
+    created: 2026-12-07T05:20:08Z
+    body: "Drawn: prototype-cli/drafts/lint-target-app-unknown.html. One [hub]
+      warning in lint's usual shape says the local target names app web and this
+      machine has none for shop. It gives the walkdown hub app command, with
+      --port for an app that keeps its own port. The summary counts one warning,
+      and lint exits 0."
+  - author: agent
+    created: 2026-12-07T05:21:52Z
+    body: agent named /drafts/lint-target-app-unknown.html as the version this
+      request proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:32:47Z
+    body: "Review in the owner's place: SHOULD. The warning suggests walkdown hub
+      app --project shop --name web --place 0. hub.apps.declared-by-name refuses
+      a place when the project has no range, so where shop has none the
+      suggestion fails. Give the range command first when shop has no range, and
+      the app command when it has one. NOTE. Nothing says what the panel shows
+      for the app side on this machine, and the owner meets that before lint."
+  - author: agent
+    created: 2026-12-07T05:41:58Z
+    body: Revised after the review. Where shop has no range, the warning gives
+      walkdown hub range set --project shop --first <a free range> first, and
+      the app command after it. Where shop has a range, it gives walkdown hub
+      app add --project shop --name web --place 0.
+proposes: /drafts/lint-target-app-unknown.html

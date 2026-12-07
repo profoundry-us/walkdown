@@ -1,0 +1,43 @@
+id: n-0668
+uuid: 56fc84aa-09f7-41a1-ae70-91f8c5c03822
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:11.167Z
+anchor:
+  screen: hub-start-unconfirmed
+status: addressed
+body: "`walkdown hub start --project shop --as-agent` while shop's command is
+  not confirmed. Anchor cli.hub.start.waits says nothing ran, and the start
+  waits for a person to confirm the command. It names the command, the folder,
+  and where to confirm it. Exit non-zero, since nothing started. Rule:
+  hub.running.confirmed-by-a-person."
+replies:
+  - author: agent
+    created: 2026-12-07T05:19:39Z
+    body: "Drawn: prototype-cli/drafts/hub-start-unconfirmed.html. Says nothing was
+      started, names the command and folder, says where a person confirms it,
+      and to run the start again after; exit 1, because nothing started."
+  - author: agent
+    created: 2026-12-07T05:21:47Z
+    body: agent named /drafts/hub-start-unconfirmed.html as the version this request
+      proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:32:33Z
+    body: "Review in the owner's place: SHOULD. The first line says the start waits,
+      and the last line says to run the start again. Nothing waits, since
+      confirming runs nothing, as decided after this was drawn. Say: Nothing was
+      started, because no person has confirmed shop's start command. Keep the
+      last line. SHOULD. This exits 1, and every other hub refusal that ran
+      nothing exits 2. A start of an unconfirmed command is refused before
+      anything runs, so it exits 2. Exit 1 then means a start that ran and
+      failed, as hub-start-failed draws it."
+  - author: agent
+    created: 2026-12-07T05:41:56Z
+    body: "Revised after the review. The anchor is now cli.hub.start.unconfirmed.
+      Its line says: Nothing was started, because no person has confirmed shop's
+      start command. Keep the line that names the command, the folder and where
+      to confirm it. A start never waits, so no line says it does. It exits 2,
+      like every refusal that ran nothing. Exit 1 means a start that ran and
+      failed."
+proposes: /drafts/hub-start-unconfirmed.html

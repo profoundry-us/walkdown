@@ -1,0 +1,16 @@
+id: n-0683
+uuid: e2f6135a-c209-4aa3-b4ec-3d37a1213117
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:41:52.748Z
+anchor:
+  screen: serve-anywhere
+status: open
+body: The accepted design of this screen is out of date. The rule
+  locations.answer.serve-starts-anywhere changed under ADR 0019. A walkdown
+  serve with no flags is now the machine's hub, and it prefers no blueprint
+  wherever it is started. Only --blueprint asks for a default. Redraw the
+  comparison so that the same command run inside a project with no flags marks
+  no default. Keep the --blueprint moment, which still marks its blueprint as
+  the default. The rest of the screen stands.

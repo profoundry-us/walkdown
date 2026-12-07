@@ -1,0 +1,632 @@
+feature: hub
+title: One walkdown per machine, and the ports, apps and commands it keeps
+stories:
+  - id: hub.hosts
+    title: One walkdown answers for every blueprint, each at an address of its own
+    statement: As someone with several projects on one machine, I can open any blueprint's pages at an address of its own, and no server picks a blueprint for me.
+    rules:
+
+      - id: hub.hosts.prefers-no-blueprint
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: "`walkdown serve` started with neither `--blueprint` nor `--port` is this machine's hub on port 4700, wherever it is started, and opens no blueprint for a page that names none. A serve given `--blueprint` answers such a page from that blueprint."
+        because: A server that quietly prefers one blueprint shows the wrong project to whoever did not start it.
+        history: "ADR 0019 §1 (proposed 2026-12-06). On 2026-12-05 the server on 4700 had been started for another project, and the panel showed that project's app as this blueprint's build."
+        screens: [serve-hub, serve-hub-already-running]
+        steps:
+          given:
+            - The blueprints of projects shop and blog registered, nothing listening on 4700, and a terminal inside ~/code/shop
+          when:
+            - "`walkdown serve` is started there with no flags"
+            - "`walkdown serve --blueprint <shop's id> --port 6190` is started in another terminal"
+            - "`walkdown serve` is started with no flags in a third terminal, while the hub answers on 4700"
+          then:
+            - The first listens on 4700, and anchor `cli.serve.hub` says it is this machine's hub
+            - Anchor `cli.serve.blueprint` lists every registered blueprint, and none is marked as the default
+            - A page on the hub that names no blueprint gets the list of blueprints, never one of them
+            - The second answers a page that names no blueprint from shop's blueprint, and its list marks that one as the default
+            - Started with --port and no --blueprint, a serve does not call itself the hub
+            - The third starts nothing. Anchor `cli.serve.already-running` says the hub already answers on 4700 and gives its address, and it exits zero
+          statement_hash: sha256:14a9ad9df510
+
+      - id: hub.hosts.a-name-per-blueprint
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: "Every `walkdown serve` gives each registered blueprint a host name of its own, `<blueprint id>.walkdown.localhost` on that server's port. The host serves the blueprint's review page, designs and as-built pages from its root."
+        because: The address alone then says which blueprint a page belongs to, so a design's links that start at `/` keep working.
+        history: "ADR 0019 §2 (proposed 2026-12-06)."
+        screens: [serve-hub]
+        steps:
+          given:
+            - Blueprints 0001-wd-walkdown and 0003-wd-cli registered, the second named cli, and the hub on 4700
+          when:
+            - Open the path of a draft at host 0001-wd-walkdown.walkdown.localhost on port 4700
+            - Open the root of host cli.walkdown.localhost on port 4700
+            - Open any path at host nosuch.walkdown.localhost on port 4700
+          then:
+            - The draft is served from the first blueprint, with no ?bp= in the address
+            - The root of the cli host is the review page for the blueprint named cli, and the pages it frames are on that same host
+            - The unknown name is not found, and the page says no blueprint is registered by that name and links to the list
+            - A host name answers the same whether it is reached on the IPv4 or the IPv6 loopback address
+            - An address on localhost port 4700 with ?bp= is served as before
+            - A serve on another port, such as one on 6190, answers to the same host names on its own port
+            - Anchor `cli.serve.blueprint` gives each blueprint's address at its host name
+          statement_hash: sha256:81216e7276d6
+
+      - id: hub.hosts.served-by-walkdown
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: "A blueprint's `local` target may say `served_by: walkdown` in place of a `base_url`. Its address is then that blueprint's host name on whichever walkdown serve is answering."
+        because: A blueprint's ID is written in no repository, so an address worked out on the spot is the only one that is right on every machine and every scratch copy.
+        history: "ADR 0019 §2. Part 1 of its consequences moves this repository's `local` target to `served_by: walkdown`."
+        unverifiable:
+          agent: The claim is which address a target resolves to. The page found there looks the same whichever server answered, and the checks compare the address itself.
+        steps:
+          given:
+            - "Blueprint 0001-wd-walkdown, whose local target says served_by walkdown and has no base_url"
+            - The hub on 4700, and a scratch copy of the blueprint served from its own home on 4730
+          when:
+            - The panel on each server loads the blueprint's app side
+            - Run `walkdown lint`
+          then:
+            - "On the hub, the target's address is http://0001-wd-walkdown.walkdown.localhost:4700"
+            - On the scratch copy's server it is the copy's own host name on 4730, and nothing was retargeted by hand
+            - Lint passes the target
+            - Lint refuses a target that has both served_by and base_url, and a served_by other than walkdown
+          statement_hash: sha256:175cfe8dfd40
+          excused: [agent]
+
+  - id: hub.machine
+    title: The machine keeps what it knows about its projects
+    statement: As someone running several projects on one machine, I can see in one place each project's ports and apps and whether they are up, and set them without touching any repository.
+    rules:
+
+      - id: hub.machine.kept-on-the-machine
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: "A project's range, apps and commands are kept in `hub.yml` beside this machine's registry, under the project's name there. Every `walkdown hub` command that changes them names the project with `--project`."
+        because: Two machines may give one project different ports, and a write guessed from the folder it ran in lands on the wrong project.
+        history: "ADR 0019 §3. The same principle as `--blueprint`: no write chooses for you."
+        screens: [hub-write-needs-project]
+        steps:
+          given:
+            - A machine whose registry names the projects walkdown and journeymetrics, and a terminal inside the walkdown repository
+          when:
+            - Run `walkdown hub range set --first 6100` with no --project
+            - Run it again with --project nosuch
+            - Run it with --project journeymetrics
+          then:
+            - The first is refused in anchor `cli.refusal`, which lists the registered projects and says to name one with --project
+            - The second is refused the same way, and says no project is registered as nosuch
+            - Each refusal writes nothing and exits 2
+            - The third is recorded in the hub's file beside the registry under journeymetrics, though it was run inside walkdown's repository
+            - Nothing in either repository is read or written for it
+          statement_hash: sha256:56d6a723e115
+
+      - id: hub.machine.listed
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: "`walkdown hub` lists each project this machine knows, with its range, its apps at their ports, and whether each app is up or not answering. An app is up when its port answers, whoever started it."
+        because: Whether a project is running is the first thing a person asks, and the answer must not depend on who started it.
+        history: "ADR 0019 §§3, 4 and 5."
+        screens: [hub-list]
+        steps:
+          given:
+            - Project shop in ~/code/shop, with range 6100 to 6199, web at place 0 (6100), api at place 1 (6101), and db at its own port 5432
+            - Project blog in ~/code/blog, with range 6200 to 6299 and no apps
+            - Shop's start command bin/dev, confirmed, and no command for blog
+            - Web started by hand in a terminal, Postgres running on 5432, and api not running
+          when:
+            - Run `walkdown hub`
+          then:
+            - Anchor `cli.hub.project` heads each project by its name in the registry
+            - Anchor `cli.hub.range` gives shop's range as 6100 to 6199 and blog's as 6200 to 6299
+            - Each `cli.hub.app` names an app, its port, and up or not answering
+            - Web reads up though it was not started by walkdown, db reads up, and api reads not answering
+            - Blog says it has no apps
+            - Shop says its start command is confirmed, and blog says it has none
+            - It exits zero and writes nothing
+          statement_hash: sha256:d0761be338f6
+
+  - id: hub.ports
+    title: Every port on the machine has an owner
+    statement: As someone running several projects and their worktrees, I can give each project its own ports and hand them out to worktrees, so two apps never want the same one.
+    rules:
+
+      - id: hub.ports.a-range-per-project
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: "`walkdown hub range set` gives a project the hundred ports that start at the port it names. A range outside 1024 to 49151, or one holding any of walkdown's own ports 4700 to 4799, is refused."
+        because: One range per project is all two projects must agree on to never want the same port, and a hundred leaves room for every worktree.
+        history: "ADR 0019 §3 (Topher, 2026-12-06: no project needs more, because worktrees take ports and give them back). 4700 to 4799 hold the hub, its scratch copies and walkdown's own dev servers."
+        screens: [hub-range-refused, hub-list]
+        steps:
+          given:
+            - As a change from the example machine, project shop in ~/code/shop has no range and no apps yet
+            - Project blog in ~/code/blog, with range 6200 to 6299
+          when:
+            - Run `walkdown hub range set --project shop --first 4750`
+            - Run it with --first 49100
+            - Run it with --first 6100
+            - Add web at place 0 and api at place 1, and claim 6102 for the worktree ~/code/shop-search
+            - Run `walkdown hub range set --project shop --first 6300`
+            - Run `walkdown hub range`
+          then:
+            - The first is refused in anchor `cli.refusal`, which says it would overlap walkdown's own range
+            - Anchor `cli.hub.range.suggested` offers a free range that holds no standard port, as a command ready to run
+            - The second is refused, and says a range lies within 1024 to 49151, so its first port is from 1024 to 49052
+            - Each refusal records nothing and exits 2
+            - The third records 6100 to 6199 for shop and exits zero
+            - The move records 6300 to 6399, and says web and api moved with it to 6300 and 6301
+            - The move warns that ~/code/shop-search still holds 6102 from the old range, and names the worktree and the port
+            - "`walkdown hub range` lists each project's range, and says which projects have none"
+          statement_hash: sha256:53c43361e87c
+
+      - id: hub.ports.collisions-are-warned
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: walkdown warns, and still records, when two projects' ranges overlap, when an app's port lies in another project's range, and when two projects declare the same port.
+        because: A collision found when a page shows the wrong app costs an afternoon, and one found as the port is set costs a minute.
+        history: "ADR 0019 §§3, 4. A person settles a collision by moving one project's range on that machine."
+        screens: [hub-range-overlap-warned]
+        steps:
+          given:
+            - Project shop in ~/code/shop, with range 6100 to 6199, web at 6100, api at 6101, and db at its own port 5432
+            - As a change from the example machine, project blog in ~/code/blog has no range yet
+            - "A blueprint of blog whose local target has the base_url http://localhost:6120"
+          when:
+            - Run `walkdown hub range set --project blog --first 6150`
+            - Run `walkdown hub app add --project blog --name db --port 5432`
+            - Run `walkdown hub app add --project blog --name cache --port 6110`
+            - Run `walkdown lint`
+          then:
+            - Anchor `cli.hub.range.set` says blog's range is 6150 to 6249
+            - Anchor `cli.hub.warning` says it overlaps shop's range at 6150 to 6199, and that moving one project's range settles it
+            - The db app is recorded, and the warning says shop declares 5432 too
+            - The cache app is recorded, and the warning says 6110 lies in shop's range
+            - Lint warns that the target's port 6120 lies in shop's range
+            - Each command exits zero
+          statement_hash: sha256:402922ad5c12
+
+      - id: hub.ports.standard-ports-left-alone
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: walkdown keeps a list of the ports common tools use by default, and never hands one out of a pool or suggests a range that holds one. `walkdown hub standard` lists every one, with what it is for and whether it is in use.
+        because: A worktree given 5432 or 3000 collides with a database or dev server that was there first, and the person rarely knows which.
+        history: "ADR 0019 §3."
+        screens: [hub-standard]
+        steps:
+          given:
+            - Project shop in ~/code/shop, with db declared at its own port 5432, and Postgres running there
+            - Redis running on 6379, which no project declares
+          when:
+            - Run `walkdown hub standard`
+            - "Run `walkdown hub standard add 5450 --use \"the team's mail catcher\"`"
+            - As a change from the example machine, give shop the range 5400 to 5499, then claim ports for worktrees until the pool has passed 5432 and 5450
+            - Run `walkdown hub standard remove 5450`, then `walkdown hub standard remove 5432`
+          then:
+            - Each `cli.hub.standard.port` line is one standard port with what it is usually for
+            - Among them are 5432, 3306 and 6379 for databases and caches, 3000, 5173, 8000 and 8080 for dev servers, and 5000 and 7000 for macOS
+            - Each line says whether the port came with walkdown or was added on this machine
+            - Each line says in use and by which program, or free
+            - 5432 reads in use by postgres and names shop's db, and 6379 reads in use by redis
+            - 5450 is added, and its line says it was added on this machine
+            - No claim is given 5432 or 5450
+            - A project may still declare a listed port as an app, as shop does with db at 5432
+            - 5450 is taken out of the list, and removing 5432 is refused because it came with walkdown, and exits 2
+          statement_hash: sha256:265d1c6cfc24
+
+      - id: hub.ports.one-list
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: "`walkdown hub ports` lists every range and whose it is, every port taken from a pool and by which worktree, and each standard port that is in use, declared or added. Each port says whether it is in use now."
+        because: Which ports were whose was written down nowhere, so a collision was found only when a page showed the wrong app.
+        history: "ADR 0019 §3. Listing all twenty-odd standard ports buried the few that matter, so the full list is `walkdown hub standard`."
+        screens: [hub-ports]
+        steps:
+          given:
+            - Project shop in ~/code/shop, with range 6100 to 6199, web at 6100, api at 6101, and db at its own port 5432
+            - Project blog in ~/code/blog, with range 6200 to 6299
+            - Worktree ~/code/shop-search holding 6102, and worktree ~/code/shop-login holding 6104 and 6105
+            - A program not started by walkdown on 6103, Postgres on 5432, Redis on 6379, and a program the system will not name on 6107
+            - Web up and api not answering
+          when:
+            - Run `walkdown hub ports`
+            - Run `walkdown hub ports --json`
+          then:
+            - Anchor `cli.hub.ports.range` gives each range, its project, and each app at its port, reading up or not answering
+            - Anchor `cli.hub.ports.pool` gives each pool port taken, with the app it was taken for and the folder of the worktree holding it
+            - 6103 reads in use and not started by walkdown, with its program
+            - Anchor `cli.hub.ports.standard` gives 5432 as shop's db and 6379 as in use by redis, and no other standard port
+            - Anchor `cli.hub.ports.standard-rest` is one line that says how many other standard ports are free, and that `walkdown hub standard` lists them all
+            - Anchor `cli.hub.ports.listening` says on every row in use or free, and names the program where the system says
+            - 6107 reads in use by unknown program
+            - The JSON holds the same entries, with a field for each of those columns
+            - It exits zero and writes nothing
+          statement_hash: sha256:f1f772070089
+
+      - id: hub.ports.claimed-for-a-worktree
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: "`walkdown hub claim` gives a worktree one port per app from its project's pool, never a port anyone else holds. Asking again for the same folder gives the same ports, and `walkdown hub release` gives them back."
+        because: An agent opening a worktree needs ports nobody else will take, and an agent that asks twice must not end up holding twice as many.
+        history: "ADR 0019 §3."
+        screens: [hub-claim]
+        steps:
+          given:
+            - Project shop in ~/code/shop, with range 6100 to 6199, web at place 0 (6100) and api at place 1 (6101)
+            - Worktree ~/code/shop-search holding 6102, and a program not started by walkdown on 6103
+            - Worktree ~/code/shop-login with no claim
+          when:
+            - Run `walkdown hub claim --project shop --for ~/code/shop-login --app web --app api`
+            - Run it again
+            - Run `walkdown hub release --for ~/code/shop-login`
+            - Delete ~/code/shop-search, then run `walkdown hub ports`
+          then:
+            - Anchor `cli.hub.claim.port` gives web 6104 and api 6105
+            - A line says 6103 was passed over because a program is using it
+            - The second run gives the same two ports
+            - The release gives both back, and `walkdown hub ports` no longer lists them
+            - The claim of the deleted worktree is given back, and 6102 is not listed
+            - With no --app, it gives one port for each app at a place in the range
+            - A pool with too few free ports is refused, says how many are free, and exits 2
+          statement_hash: sha256:36a092e45676
+
+  - id: hub.apps
+    title: A blueprint names its app, and the machine says where it is
+    statement: As someone reviewing a project on my machine, I can point a blueprint at an app by name, so its address follows this machine's ports.
+    rules:
+
+      - id: hub.apps.declared-by-name
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: "`walkdown hub app add` records a project's app by name, at a place in the project's range, or at a port of its own for an app that cannot be told one."
+        because: An app's name is what a blueprint and an agent ask for, and its port is this machine's business.
+        history: "ADR 0019 §§3, 4."
+        screens: [hub-app-added]
+        steps:
+          given:
+            - As a change from the example machine, project shop in ~/code/shop has range 6100 to 6199 and no apps yet, and blog has no range yet
+            - Postgres running on 5432
+          when:
+            - Run `walkdown hub app add --project shop --name web --place 0`
+            - Run `walkdown hub app add --project shop --name db --port 5432`
+            - Run `walkdown hub app add --project shop --name api --place 120`
+            - Run `walkdown hub app add --project blog --name web --place 0`
+            - Run `walkdown hub app`
+            - Run `walkdown hub app remove --project shop --name db`
+          then:
+            - Anchor `cli.hub.app.added` says web is at 6100, place 0 of shop's range
+            - Db is recorded at 5432, and the line says it is a port of its own outside the range
+            - Anchor `cli.hub.app.in-use` says postgres is using 5432 now, and it is not a warning
+            - Place 120 is refused, and says a place is from 0 to 99
+            - Blog's app is refused, and gives the `walkdown hub range set` command to run first
+            - Giving both --place and --port, or neither, is refused
+            - Each refusal records nothing and exits 2
+            - "`walkdown hub app` lists each project's apps with their ports"
+            - The removal takes db out, and `walkdown hub` no longer lists it
+          statement_hash: sha256:2258df2e934f
+
+      - id: hub.apps.target-names-an-app
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: "A blueprint's `local` target may name an app with `app: <name>` in place of an address, and walkdown works the address out from this machine's record of the project."
+        because: Two machines may give one project different ports, and an address written into the repository would be wrong on one of them.
+        history: "ADR 0019 §4."
+        screens: [lint-target-app-unknown]
+        steps:
+          given:
+            - A blueprint of project shop whose local target names the app web, and whose review target has a base_url
+            - Machine A, the example machine, where web is at 6100, and machine B, where web is at 7200
+            - Machine C, where shop has range 6100 to 6199 and no app named web, and machine D, where shop has no range
+          when:
+            - The panel loads the blueprint's app side on each machine
+            - Run `walkdown lint` on machines C and D
+          then:
+            - "On A the target's address is http://localhost:6100, and on B it is http://localhost:7200"
+            - The review target is used as written on every machine
+            - On C, anchor `cli.lint.warnings` says this machine has no app named web for shop, and gives `walkdown hub app add --project shop --name web --place 0`
+            - On D, the warning gives the `walkdown hub range set` command first, and the app command after it
+            - Lint exits zero on both
+            - A target with both an app and a base_url is an error
+          statement_hash: sha256:27d3da690337
+
+  - id: hub.running
+    title: walkdown starts and stops a project, and a person says what it may run
+    statement: As someone whose agent was restarted, I can start my project again from walkdown, and it keeps running whatever happens to the agent.
+    rules:
+
+      - id: hub.running.one-command-per-project
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: "A project has one command that starts everything it needs and, if given, one that stops it, each run in the folder it is given. walkdown leaves the project's logs, restarts and services to those commands."
+        because: Projects already start themselves through Docker, a Procfile or a script, and walkdown doing that work again would be one more way for it to break.
+        history: "ADR 0019 §5."
+        screens: [hub-command-set]
+        steps:
+          given:
+            - The example machine, with no command recorded for shop or blog
+          when:
+            - "Run `walkdown hub command set --project shop --start \"bin/dev\" --stop \"bin/dev stop\" --in ~/code/shop`"
+            - "Run `walkdown hub command set --project shop --stop \"bin/dev down\"`"
+            - "Run `walkdown hub command set --project shop --start \"foreman start\"`"
+            - "Run `walkdown hub command set --project blog --stop \"bin/stop\"`"
+            - "Run `walkdown hub command set --project blog --start \"bin/dev\"` with no --in"
+            - Run `walkdown hub command`
+          then:
+            - Anchor `cli.hub.command` shows the start command, the stop command and the folder they run in
+            - Anchor `cli.hub.command.waits` says a person must confirm the commands before they run, and how
+            - The --stop given alone changes only the stop command, and shop's start command stays bin/dev
+            - The --start given without --stop replaces the start command, removes the earlier stop command, and says so
+            - Every change waits to be confirmed again
+            - Blog's --stop alone is refused, says to give a start command first, records nothing, and exits 2
+            - With no --in, the folder is the project's checkout as the registry records it
+            - "`walkdown hub command` lists each project's commands and folder, and whether a person has confirmed them"
+            - Each command that records exits zero
+          statement_hash: sha256:528dae502257
+
+      - id: hub.running.confirmed-by-a-person
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: A project's commands run only after a person has confirmed them on this machine, at a terminal or on the hub's page. An agent cannot confirm one, and an agent's start of an unconfirmed command runs nothing.
+        because: A command an agent wrote runs with the person's whole account, so a person reads it once before it ever runs.
+        history: "ADR 0019 §5."
+        screens: [hub-start-unconfirmed, hub-confirm-agent-refused, hub-confirm, hub-confirm-no-terminal]
+        steps:
+          given:
+            - Project shop in ~/code/shop, with start command bin/dev and stop command bin/dev stop, not yet confirmed
+          when:
+            - Run `walkdown hub start --project shop --as-agent`
+            - Run `walkdown hub confirm --project shop --as-agent`
+            - Run `walkdown hub confirm --project shop` at a terminal and answer no, then again and answer yes
+            - Change the start command to bin/dev --all, then run `walkdown hub confirm --project shop` with no terminal to ask
+            - Run `walkdown hub start --project shop`
+          then:
+            - The agent's start runs nothing. Anchor `cli.hub.start.unconfirmed` says nothing was started because no person has confirmed shop's start command, and names the command, the folder and where to confirm it
+            - That start exits 2
+            - The agent's confirm is refused outright in anchor `cli.refusal`, which says only a person confirms a command, and it exits 2
+            - At a terminal, anchor `cli.hub.confirm.command` shows the start command, the stop command and the folder
+            - Anchor `cli.hub.confirm.ask` then asks for a yes before anything is recorded
+            - The answer no records nothing and exits 2
+            - The answer yes records the confirmation against those commands and that folder. Anchor `cli.hub.confirm.done` says so, and says a change to either asks again
+            - Confirming runs nothing
+            - With no terminal to ask, anchor `cli.hub.confirm.no-terminal` says nothing was recorded and to confirm it in a person's terminal or on the hub's page, and it exits 2
+            - The changed command is unconfirmed again, so the last start runs nothing and exits 2
+            - A changed folder asks again in the same way
+          statement_hash: sha256:4b814cb5faf8
+
+      - id: hub.running.start-outlives-the-asker
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: "`walkdown hub start` runs the confirmed command through the person's login shell in its folder, apart from the hub and from whoever asked. It says the project is up once each of its apps answers at its port."
+        because: An app started inside an agent's session dies with that session, and the panel then says not answering for an app nobody chose to stop.
+        history: "ADR 0019, its context and §5."
+        screens: [hub-start]
+        steps:
+          given:
+            - Project shop in ~/code/shop, with web at 6100, api at 6101 and db at 5432, and a confirmed start command bin/dev that brings up all three after a few seconds
+          when:
+            - Run `walkdown hub start --project shop` from an agent's session
+            - End the agent's session, then restart the hub
+            - Run `walkdown hub start --project shop` again
+          then:
+            - Anchor `cli.hub.start.running` shows the command it ran and its folder, and says it runs apart from this terminal
+            - Anchor `cli.hub.start.up` names web at 6100, api at 6101 and db at 5432, each as up once it answers
+            - The command exits zero once all three are up
+            - The command runs in the person's login shell, with the person's own path and tools
+            - After the session ends and the hub restarts, all three are still up
+            - The second start runs nothing, and says shop is already up
+          statement_hash: sha256:3f8a3ced548f
+
+      - id: hub.running.failed-start-shows-output
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: A start that does not bring the app's port up says so, and shows the last lines of what the command printed.
+        because: A failed start without its output sends the person to run the command by hand just to read the error.
+        history: "ADR 0019 §5."
+        screens: [hub-start-failed]
+        steps:
+          given:
+            - Project shop in ~/code/shop with a confirmed start command that prints an error and exits before web answers at 6100
+            - As a change from the example machine, project blog has app web at 6200 and a confirmed start command that keeps running and never opens 6200
+          when:
+            - Run `walkdown hub start` for each
+          then:
+            - Anchor `cli.hub.start.failed` says shop's web did not come up at 6100, and that the command exited
+            - Anchor `cli.hub.start.output` holds the final lines the command printed, its error among them
+            - Blog's start says how long it waited for 6200 and that the command is still running, and shows its final lines in the same block
+            - Each exits 1
+          statement_hash: sha256:f1d2fed1a232
+
+      - id: hub.running.stops-only-its-own
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: "`walkdown hub stop` runs the project's stop command when it has one. Without one, it stops only what walkdown's own start ran, and refuses rather than stop a program walkdown did not start."
+        because: An app a person started by hand in a terminal is theirs, and walkdown stopping it could lose their work.
+        history: "ADR 0019 §5."
+        screens: [hub-stop-not-started]
+        steps:
+          given:
+            - As a change from the example machine, project shop has a confirmed start command and no stop command, and was started by `walkdown hub start`
+            - Project blog in ~/code/blog, with app web at 6200, a confirmed start command bin/dev and no stop command, and its app started by hand
+          when:
+            - Run `walkdown hub stop --project shop`
+            - Run `walkdown hub stop --project blog`
+            - "Give blog a stop command with `walkdown hub command set --project blog --stop \"bin/stop\"`, confirm it, and stop blog again"
+          then:
+            - What shop's start ran is stopped, with everything it started, and the line says shop's apps are not answering
+            - Blog is refused in anchor `cli.refusal`, which says that without a stop command walkdown stops only what its own start ran, and that blog's app was not started by walkdown
+            - "The refusal offers `walkdown hub command set --project blog --stop \"…\"` and then `walkdown hub confirm --project blog`, and exits 2"
+            - With its stop command confirmed, blog's stop command runs in ~/code/blog, though its app was not started by walkdown
+          statement_hash: sha256:d6d75451862b
+
+      - id: hub.running.nothing-restarts
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: walkdown never starts a project on its own. A project stays down after a crash or a login until someone asks for a start.
+        because: A project that restarts itself hides the crash a person needed to see, and starts work nobody asked for.
+        history: "ADR 0019 §5."
+        unverifiable:
+          agent: The claim is that something never happens across logins and crashes, which no moment on a screen can show. The checks restart the hub and stop an app, and read that nothing was started.
+        steps:
+          given:
+            - Project shop with a confirmed command, started by walkdown
+          when:
+            - Its web app crashes
+            - The hub restarts, as it does at login
+          then:
+            - Shop is not started again, and `walkdown hub` says web is not answering
+            - The hub runs no project's start command as it starts
+            - "`walkdown hub start`, or Start on the hub's page or in the panel, brings it back"
+          statement_hash: sha256:15f5b024f62e
+          excused: [agent]
+
+      - id: hub.running.only-trusted-askers
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: "Only the hub's own page at `/hub/` and the person's terminal can confirm a command on the hub. A page under review can start or stop a confirmed one, and a request from any other page is refused."
+        because: Any page open in the browser can send a request to the hub, so the hub must tell its own page and the person's terminal from a page that merely found its port.
+        history: "ADR 0019 §5."
+        unverifiable:
+          agent: The claim is which requests are refused, and a refused request from a page nobody would open is a status code, not a moment on a screen. The checks send each request and read the answer.
+        steps:
+          given:
+            - The hub on 4700, project shop with a confirmed command, and project blog with an unconfirmed one
+          when:
+            - "`walkdown hub confirm` and `walkdown hub start` are run at a terminal"
+            - Open /hub/ at localhost on port 4700, and at a blueprint's host name on the same port
+            - The hub's page asks to confirm blog's command
+            - A page of shop's app, with the panel over it, asks to start shop, then to confirm blog's command
+            - A page on an origin the hub does not serve asks to start shop
+          then:
+            - The terminal's requests carry a token read from a file only the person's account can read, and they are answered
+            - A request from a terminal without the token is refused
+            - The hub's page lives at its own host, hub.walkdown.localhost on port 4700, where no blueprint's pages are served
+            - Opened on any other host of the server, /hub/ sends the browser to that host
+            - The hub's page confirms blog's command, because the hub knows its own page by its origin
+            - The page under review starts shop, and its confirm is refused
+            - The other origin's start is refused, and nothing runs
+          statement_hash: sha256:90ee1953913e
+          excused: [agent]
+
+  - id: hub.login
+    title: The hub starts when the person logs in
+    statement: As someone who uses walkdown every day, I can have the hub running whenever I am logged in, without starting it from a project.
+    rules:
+
+      - id: hub.login.installed-at-login
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: "`walkdown hub install` starts the hub now and has the system start it at every login, and `walkdown hub uninstall` stops it and takes it out. The hub runs the walkdown the command was run from, and says which."
+        because: A hub that has to be started by hand is not running when the panel needs it, and a person should know which walkdown answers for every project.
+        history: "ADR 0019 §6. walkdown is installed from a clone, by default at ~/.walkdown/walkdown (GUIDE.md)."
+        screens: [hub-install]
+        steps:
+          given:
+            - A macOS machine with walkdown's clone at ~/.walkdown/walkdown, and nothing listening on 4700
+          when:
+            - Run `walkdown hub install`, twice
+            - Log out and back in
+            - Run `walkdown hub uninstall`
+            - Start a program not started by walkdown on 4700, then run `walkdown hub install`
+          then:
+            - Anchor `cli.hub.install.registered` says the hub is registered with launchd and running on 4700
+            - It names the walkdown it runs, ~/.walkdown/walkdown/bin/walkdown.js, and its version
+            - The second install changes nothing, and says the hub is already installed and running
+            - After logging in, the hub answers on 4700
+            - Uninstall stops the hub, takes it out of launchd, and says so
+            - With 4700 in use, the hub is still registered and nothing is started
+            - Anchor `cli.hub.install.port-in-use` says which program is using 4700 where the system says, and to stop it and run `walkdown hub install` again, and it exits 1
+            - On Linux the same commands add and remove a user unit
+          statement_hash: sha256:a3137bbeeb7b
+
+      - id: hub.login.newer-blueprint-refused
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: The hub refuses a blueprint written by a newer walkdown than its own. It names both versions and says how to update the hub's clone and restart it.
+        because: One walkdown reads every project, and one that misreads a newer blueprint would show a person verdicts that are not there.
+        history: "ADR 0019 §6. Its open question 2 asks whether to refuse at once or only at something the hub cannot read. This rule refuses at once. It waits on a stamp in each blueprint that says which walkdown wrote it, which is not decided yet."
+        screens: [serve-newer-blueprint]
+        steps:
+          given:
+            - The hub at one version, running from the clone at ~/.walkdown/walkdown, a blueprint written by a newer walkdown, and another written by the hub's own version
+          when:
+            - The hub starts
+            - A page of the newer blueprint is opened on the hub
+          then:
+            - Anchor `cli.serve.refused` lists the newer blueprint as refused, and names both versions
+            - It says to run `git -C ~/.walkdown/walkdown fetch --tags` and `git -C ~/.walkdown/walkdown checkout <tag>`, to follow UPGRADING.md, and then to restart the hub
+            - The other blueprint is listed in anchor `cli.serve.blueprint` and served as usual
+            - The page says the same as the line, and shows none of the blueprint's rules
+          statement_hash: sha256:6e589065adab
+
+  - id: hub.separable
+    title: Review works without the hub
+    statement: As someone who only reviews designs, I can use walkdown without ever setting up ports, apps or commands.
+    rules:
+
+      - id: hub.separable.review-without-the-hub
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: On a machine where no project has a range, an app or a command, walkdown's review features work as they did before the hub, except that no serve picks a blueprint for a page that names none. Nothing but a `walkdown hub` command writes `hub.yml`.
+        because: A person who only reviews designs should never have to learn ports and commands, and the hub must stay something walkdown can do without.
+        history: "ADR 0019 §7. Its other promises there, one folder of code and one command group, are kept by the code and are not rules."
+        unverifiable:
+          agent: The claim is that nothing changes when the hub is not set up, which is the existing board passing on a machine with no hub file. The checks run there.
+        steps:
+          given:
+            - A machine with no hub file and no hub installed, and a blueprint whose local target has a written base_url
+          when:
+            - Serve it, open the panel on it, and run `walkdown status`, `walkdown lint` and `walkdown run`
+          then:
+            - Each works as it did before the hub, and none asks for a range, an app or a command
+            - A serve with no flags, started inside the project, offers the list of blueprints to a page that names none
+            - None of them creates the hub file
+            - The panel's not-answering line names the address as before, and offers no Start
+            - "`walkdown hub` says no project has a range yet and how to set one, and exits zero"
+          statement_hash: sha256:fc10d858a791
+          excused: [agent]

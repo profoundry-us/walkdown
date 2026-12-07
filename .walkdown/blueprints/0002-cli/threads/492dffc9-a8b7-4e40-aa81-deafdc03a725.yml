@@ -1,0 +1,33 @@
+id: n-0659
+uuid: 492dffc9-a8b7-4e40-aa81-deafdc03a725
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:06.924Z
+anchor:
+  screen: hub-write-needs-project
+status: addressed
+body: "`walkdown hub range --first 6100`, run inside the walkdown repository
+  with no --project. Anchor cli.refusal says the command changes a project's
+  record on this machine and must name the project. It lists the registered
+  projects, walkdown and journeymetrics, and shows the command again with
+  --project. It says nothing was written. Exit non-zero, in cli.exit. Rule:
+  hub.machine.kept-on-the-machine."
+replies:
+  - author: agent
+    created: 2026-12-07T05:19:35Z
+    body: "Drawn: prototype-cli/drafts/hub-write-needs-project.html. The refusal
+      says a hub write is never guessed from the folder, lists the projects as
+      the rule's steps do (walkdown, journeymetrics), shows the command again
+      with --project, and says nothing was written; exit 2."
+  - author: agent
+    created: 2026-12-07T05:21:13Z
+    body: agent named /drafts/hub-write-needs-project.html as the version this
+      request proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:41:53Z
+    body: Revised after the review. The command is now walkdown hub range set
+      --first 6100, because ADR 0012 makes it a noun and then a verb. The
+      refusal's example command is walkdown hub range set --project <name>
+      --first 6100. It exits 2.
+proposes: /drafts/hub-write-needs-project.html

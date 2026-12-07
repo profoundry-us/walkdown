@@ -1,0 +1,51 @@
+id: n-0672
+uuid: 7d0253f7-a2cd-43a5-a0c7-52642f938022
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:12.660Z
+anchor:
+  screen: hub-install
+status: addressed
+body: "`walkdown hub install` on macOS. Anchor cli.hub.install.registered says
+  the hub is registered with launchd and starts at login. It names the walkdown
+  it will run, by path and version, and says that is this machine's walkdown. It
+  says how to take it out with walkdown hub uninstall. Exit 0. Rule:
+  hub.login.installed-at-login."
+replies:
+  - author: agent
+    created: 2026-12-07T05:20:07Z
+    body: "Drawn: prototype-cli/drafts/hub-install.html. It says the hub is
+      registered with launchd and starts at login. It names this machine's
+      walkdown by path and version 0.5.0, and the plist. It says how to start
+      the hub now and how to take it out. Run again, it says the hub is already
+      installed and changes nothing."
+  - author: agent
+    created: 2026-12-07T05:21:51Z
+    body: agent named /drafts/hub-install.html as the version this request proposes,
+      in place of none.
+  - author: agent
+    created: 2026-12-07T05:32:47Z
+    body: "Review in the owner's place: MUST. It was decided after this was drawn
+      that walkdown hub install starts the hub at once, as well as at every
+      login. Drop the line that says to run walkdown serve to start it now, and
+      say the hub is running on 4700. Draw a second moment where something
+      already listens on 4700. Install says so, names what is listening where
+      the system says, and says what to do. MUST. The path
+      /opt/homebrew/lib/node_modules/walkdown is a package install. GUIDE.md
+      says walkdown is not on a package registry, and the clone is the install,
+      by default at ~/.walkdown/walkdown. Show the clone's path,
+      ~/.walkdown/walkdown/bin/walkdown.js."
+  - author: agent
+    created: 2026-12-07T05:41:57Z
+    body: Revised after the review. walkdown hub install starts the hub now and has
+      launchd start it at every login. Anchor cli.hub.install.registered says it
+      is registered and running on 4700, so drop the line about running walkdown
+      serve. It names the walkdown it runs as
+      ~/.walkdown/walkdown/bin/walkdown.js, with its version. Installing twice
+      changes nothing and says so. Draw a second moment where a program not
+      started by walkdown uses 4700. The hub stays registered and nothing is
+      started. Anchor cli.hub.install.port-in-use names the program where the
+      system says, and says to stop it and run walkdown hub install again. That
+      moment exits 1.
+proposes: /drafts/hub-install.html

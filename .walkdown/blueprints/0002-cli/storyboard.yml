@@ -1381,3 +1381,191 @@ screens:
       - cli.lint.warnings
       - cli.lint.summary
       - cli.exit
+
+
+  # ADR 0019, the machine hub (2026-12-06). Each screen is one moment at a
+  # terminal. Rules first; no design yet, so no prototype and no app path.
+
+  - id: serve-hub
+    title: "walkdown serve with no flags is the machine's hub, and gives each blueprint a host name"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.serve.hub
+      - cli.serve.blueprint
+
+  - id: serve-hub-already-running
+    title: "walkdown serve with no flags, while the hub already answers on 4700, starts nothing"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.serve.already-running
+      - cli.exit
+
+  - id: hub-list
+    title: "walkdown hub lists each project, its range, its apps and whether each is up"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.hub.project
+      - cli.hub.range
+      - cli.hub.app
+      - cli.exit
+
+  - id: hub-write-needs-project
+    title: "A hub write is refused until --project names the project"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.refusal
+      - cli.exit
+
+  - id: hub-ports
+    title: "walkdown hub ports lists every range, pool port and standard port that matters, and what is using each"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.hub.ports.range
+      - cli.hub.ports.pool
+      - cli.hub.ports.standard
+      - cli.hub.ports.standard-rest
+      - cli.hub.ports.listening
+      - cli.exit
+
+  - id: hub-standard
+    title: "walkdown hub standard lists every standard port, what it is for, and whether it is in use"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.hub.standard.port
+      - cli.exit
+
+  - id: hub-range-refused
+    title: "A range over walkdown's own ports is refused, and a free one offered"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.refusal
+      - cli.hub.range.suggested
+      - cli.exit
+
+  - id: hub-range-overlap-warned
+    title: "A range that overlaps another project's is recorded, with a warning"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.hub.range.set
+      - cli.hub.warning
+      - cli.exit
+
+  - id: hub-app-added
+    title: "walkdown hub app add records an app at a place in the range"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.hub.app.added
+      - cli.hub.app.in-use
+      - cli.exit
+
+  - id: hub-claim
+    title: "walkdown hub claim gives a worktree a port per app"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.hub.claim.port
+      - cli.exit
+
+  - id: hub-command-set
+    title: "walkdown hub command set records the start and stop commands, which wait to be confirmed"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.hub.command
+      - cli.hub.command.waits
+      - cli.exit
+
+  - id: hub-confirm
+    title: "A person confirms a project's commands at a terminal, after a yes"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.hub.confirm.command
+      - cli.hub.confirm.ask
+      - cli.hub.confirm.done
+      - cli.exit
+
+  - id: hub-confirm-no-terminal
+    title: "A confirm with no terminal to ask records nothing"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.hub.confirm.no-terminal
+      - cli.exit
+
+  - id: hub-confirm-agent-refused
+    title: "An agent's confirm is refused"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.refusal
+      - cli.exit
+
+  - id: hub-start-unconfirmed
+    title: "A start of an unconfirmed command runs nothing"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.hub.start.unconfirmed
+      - cli.exit
+
+  - id: hub-start
+    title: "walkdown hub start runs the confirmed command and says when each app is up"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.hub.start.running
+      - cli.hub.start.up
+      - cli.exit
+
+  - id: hub-start-failed
+    title: "A start that does not bring the app up shows the end of the command's output"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.hub.start.failed
+      - cli.hub.start.output
+      - cli.exit
+
+  - id: hub-stop-not-started
+    title: "walkdown hub stop refuses an app walkdown did not start, when there is no stop command"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.refusal
+      - cli.exit
+
+  - id: hub-install
+    title: "walkdown hub install starts the hub now and at every login"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.hub.install.registered
+      - cli.hub.install.port-in-use
+      - cli.exit
+
+  - id: serve-newer-blueprint
+    title: "The hub refuses a blueprint written by a newer walkdown"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.serve.blueprint
+      - cli.serve.refused
+
+  - id: lint-target-app-unknown
+    title: "Lint warns about a target naming an app this machine does not know"
+    prototype: null
+    anchors:
+      - cli.prompt
+      - cli.lint.warnings
+      - cli.lint.summary
+      - cli.exit

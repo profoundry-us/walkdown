@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- DESIGN DRAFT: lint-target-app-unknown -->
+<!-- Drawn by the design agent for request n-0674. Not yet accepted. -->
+<!-- Intent: lint warns that the local target of checkout names the app web and this machine has no app named web for shop, gives the walkdown hub app command that declares one, counts it as a warning, and still exits 0. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lint warns about a target naming an app this machine does not know</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #14161a; }
+  .term { box-sizing: border-box; min-height: 100%; padding: 18px 22px 28px;
+    font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #d7dae0; tab-size: 12; }
+  .term-bar { display: flex; align-items: center; gap: 7px; margin: 0 0 14px; color: #7d8590; font-size: 11.5px; }
+  .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3f47; display: inline-block; }
+  .term-bar span { margin-left: 8px; }
+  .ln { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.55em; }
+  .prompt { color: #8fbcff; }
+  .prompt b { color: #7d8590; font-weight: 400; }
+  .dim { color: #7d8590; }
+  .head { color: #e8eaee; }
+  .warn { color: #e6c07b; }
+  .out { color: #aab0ba; border-left: 2px solid #3a3f47; padding-left: 10px; margin: 2px 0 2px 2px; }
+  .exit { margin-top: 10px; color: #7d8590; }
+  .exit.bad { color: #f0a36b; }
+  [data-testid] { border-radius: 3px; }
+</style>
+</head>
+<body>
+  <div class="term">
+    <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown lint</div>
+    <div class="ln">walkdown lint — ~/.walkdown/projects/shop/blueprints/checkout</div>
+    <div class="ln"></div>
+    <div class="ln">WARNINGS</div>
+    <div data-testid="cli.lint.warnings">
+      <div class="ln">  ⚠ [hub] checkout/spec.yml › runner.targets.local: the target names the app `web`, and this machine has no app named web for shop — declare it with `walkdown hub app --project shop --name web --place 0` (or `--port &lt;port&gt;` for an app that keeps a port of its own)</div>
+    </div>
+    <div class="ln"></div>
+    <div class="ln" data-testid="cli.lint.summary">✓ 9 rules, 6 screens, 21 anchors, 2 threads, 3 runs — 0 errors, 1 warning(s)</div>
+    <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
+  </div>
+</body>
+</html>

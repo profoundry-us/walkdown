@@ -1,0 +1,28 @@
+id: n-0677
+uuid: 7a594c6d-830e-41f6-80a0-269a1c3aadbc
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:14.091Z
+anchor:
+  screen: app-not-answering-start
+status: addressed
+body: "A new screen beside the accepted app-not-answering, whose design stays as
+  it is. The project's start command is confirmed. Anchor panel.app-down still
+  says web is not answering. Beside it, anchor panel.app-command shows the
+  command and its folder, and anchor panel.app-start offers Start. Pressed, it
+  says it is starting. The design side stays in front until the app answers.
+  Rule: panel.apps.offer-to-start."
+replies:
+  - author: agent
+    created: 2026-12-07T05:33:33Z
+    body: agent named /drafts/app-not-answering-start.html as the version this
+      request proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:34:06Z
+    body: "Drawn: prototype/drafts/app-not-answering-start.html. The accepted screen
+      is unchanged except for its line, which names web, shows bin/dev in
+      ~/code/shop, and offers Start. Pressed, Start reads Starting and the line
+      says the design stays shown until web answers. The App tooltip opens on
+      hover here, because held open it covered Start."
+proposes: /drafts/app-not-answering-start.html

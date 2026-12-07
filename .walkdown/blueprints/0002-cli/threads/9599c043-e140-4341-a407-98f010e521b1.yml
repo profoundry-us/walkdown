@@ -1,0 +1,39 @@
+id: n-0661
+uuid: 9599c043-e140-4341-a407-98f010e521b1
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:07.877Z
+anchor:
+  screen: hub-range-refused
+status: addressed
+body: "`walkdown hub range --project shop --first 4750`. Anchor cli.refusal says
+  the range 4750 to 4849 would overlap the hub's own ports, 4700 to 4799, and
+  that nothing was recorded. Anchor cli.hub.range.suggested offers a free range
+  that holds no standard port, as a command ready to run. Exit non-zero. Rule:
+  hub.ports.a-range-per-project."
+replies:
+  - author: agent
+    created: 2026-12-07T05:19:36Z
+    body: "Drawn: prototype-cli/drafts/hub-range-refused.html. The refusal names
+      4750 to 4849 against the hub's 4700 to 4799 and the allowed span, says
+      nothing was recorded, then offers 6100 to 6199 as a command ready to run;
+      exit 2."
+  - author: agent
+    created: 2026-12-07T05:21:40Z
+    body: agent named /drafts/hub-range-refused.html as the version this request
+      proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:31:45Z
+    body: "Review in the owner's place: SHOULD. The second line says a range may
+      start anywhere from 1024 to 49151. A range that starts at 49151 runs to
+      49250, past the highest port a range may use. Say that a range must lie
+      within 1024 to 49151, so its first port is from 1024 to 49052."
+  - author: agent
+    created: 2026-12-07T05:41:54Z
+    body: Revised after the review. The command is walkdown hub range set --project
+      shop --first 4750. Call 4700 to 4799 walkdown's own ports, not the hub's.
+      They hold the hub, its scratch copies and walkdown's dev servers. Say a
+      range must lie within 1024 to 49151, so its first port is from 1024 to
+      49052. It exits 2.
+proposes: /drafts/hub-range-refused.html

@@ -1,0 +1,43 @@
+id: n-0675
+uuid: 832983e3-854e-47f0-a611-ed295d294775
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:13.537Z
+anchor:
+  screen: hub-page
+status: addressed
+body: "The hub's own page, at /hub/ on the hub, for a machine with projects shop
+  and blog. It is one list of the whole machine. Anchor hub.project heads each
+  project by its name in the registry. Anchor hub.range gives its range, or says
+  it has none. Anchor hub.app is a row per app with its port and whether it is
+  up. Anchor hub.pool lists each pool port in use with its worktree folder.
+  Anchor hub.standard lists the standard ports with what each is usually for,
+  and marks the machine's own. Anchor hub.listening says on each port whether
+  something listens there, and which program. Anchor hub.warning shows each
+  overlap or clash in the command line's words. Rule: hubpage.list.one-page."
+replies:
+  - author: agent
+    created: 2026-12-07T05:33:32Z
+    body: agent named /drafts/hub-page.html as the version this request proposes, in
+      place of none.
+  - author: agent
+    created: 2026-12-07T05:33:49Z
+    body: "Drawn: prototype/drafts/hub-page.html. The hub's page puts warnings
+      first, then the hub's own range, each project with its range and apps, the
+      pool ports with their worktree folders, and the standard ports. Each port
+      reads up, listening or not answering with its program. The 20 quiet
+      standard ports are counted on one line that opens on request, as --all
+      does at a terminal."
+  - author: agent
+    created: 2026-12-07T05:41:58Z
+    body: "Revised after the review. The hub's page lives at its own host,
+      http://hub.walkdown.localhost:4700/hub/, and /hub/ on any other host of
+      the server goes there. Apps read up or not answering. Every other port
+      reads in use or free, never listening. One phrase marks who started a
+      program: not started by walkdown. A port in use whose program the system
+      will not name reads unknown program. The standard ports shown are those in
+      use, declared as an app, or added on this machine. A line counts the free
+      rest and opens the full list, as drawn. Shop has web 6100, api 6101 and db
+      5432, blog has 6200 to 6299, and worktrees hold 6102, 6104 and 6105."
+proposes: /drafts/hub-page.html

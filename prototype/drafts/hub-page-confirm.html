@@ -1,0 +1,331 @@
+<!doctype html>
+<!-- DESIGN DRAFT: hub-page-confirm -->
+<!-- Drawn for design request n-0676 (rule hubpage.commands.confirm-start-stop), from the hub-page draft. Not yet accepted. -->
+<!-- Intent: the hub's page when shop's commands wait for the person: start, stop and folder shown in full, a line that an agent's start waits on them, and Confirm, which runs nothing; blog, confirmed and down, offers Start naming bin/dev, then Stop once web answers, or the end of the output and Start again when the start fails. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>walkdown hub — confirm, start and stop a project</title>
+<style>
+  /* Self-contained: walkdown's wireframe values, copied, since this page is
+     the hub's own and not the panel. */
+  :root {
+    color-scheme: light;
+    --b1: oklch(100% 0 0); --b2: oklch(97% 0 0); --b3: oklch(94% 0 0); --ink: oklch(20% 0 0);
+    --line: color-mix(in oklab, var(--ink) 25%, transparent);
+    --neutral: oklch(87% 0 0); --neutral-ink: oklch(26% 0 0);
+    --up: oklch(43% .095 166.913); --warn: oklch(47% .137 46.201);
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body { background: var(--b2); color: var(--ink); font: 14px/1.45 var(--sans); }
+  code, .mono { font-family: var(--mono); font-size: 12px; }
+
+  header { display: flex; align-items: center; gap: .5rem; padding: .375rem .75rem;
+    background: var(--b1); border-bottom: 1px dashed var(--line); position: sticky; top: 0; z-index: 5; }
+  header .name { font-weight: 800; letter-spacing: -.025em; }
+  header .where { font-size: 12px; opacity: .5; }
+  .live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; opacity: .7; }
+  .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--up); }
+
+  main { max-width: 58rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: flex; flex-direction: column; gap: 1rem; }
+  .lede { font-size: 13px; margin: 0; opacity: .75; }
+
+  .card { background: var(--b1); border: 1.5px dashed var(--line); border-radius: .25rem; padding: .75rem .9rem; }
+  .kicker { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; opacity: .45; margin: 0 0 .4rem; }
+  .sub { font-size: 11.5px; opacity: .6; }
+
+  /* Warnings: the one coloured thing on the page besides "up". */
+  .warnings { border-color: color-mix(in oklab, var(--warn) 60%, transparent);
+    background: color-mix(in oklab, var(--warn) 7%, var(--b1)); }
+  .warning { display: flex; gap: .5rem; font-size: 13px; }
+  .warning + .warning { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--line); }
+  .warning .mark { color: var(--warn); font-weight: 700; flex: none; }
+  .warning p { margin: 0; }
+  .warning p + p { margin-top: .2rem; }
+
+  /* A project. Its head names it as the registry does, then its folder and range. */
+  .project-head { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; margin-bottom: .35rem; }
+  .project-head .pname { font-size: 15px; font-weight: 700; }
+  .project-head .range { margin-left: auto; font-size: 12.5px; }
+  .project-head .none { margin-left: auto; font-size: 12.5px; opacity: .7; }
+
+  /* One table shape for every port, so the columns line up down the page as
+     they do in `walkdown hub ports`. */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-size: 10.5px; font-weight: 600; opacity: .5; padding: .2rem .5rem .2rem 0; }
+  td { padding: .3rem .5rem .3rem 0; border-top: 1px dashed var(--b3); vertical-align: baseline; }
+  td.port, th.port { width: 4.5rem; font-family: var(--mono); font-size: 12px; }
+  td.who, th.who { width: 9rem; }
+  td.now, th.now { width: 8.5rem; }
+  td.prog, th.prog { width: 8rem; font-family: var(--mono); font-size: 12px; }
+  td.detail { opacity: .7; font-size: 12.5px; }
+
+  .now span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .now i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .is-up i { background: var(--up); }
+  .is-up { color: var(--up); font-weight: 600; }
+  .is-quiet i { background: transparent; border: 1.5px solid color-mix(in oklab, var(--ink) 35%, transparent); }
+  .is-quiet { opacity: .7; }
+
+  .badge { display: inline-block; font-size: 10.5px; padding: 0 .4rem; border: 1px dashed var(--line); border-radius: .25rem; margin-left: .35rem; opacity: .8; white-space: nowrap; }
+
+  .foot { margin-top: .5rem; font-size: 12px; opacity: .65; }
+  .foot p { margin: .15rem 0; }
+
+  details summary { cursor: pointer; list-style: none; margin-top: .5rem; font-size: 12.5px; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary .open { text-decoration: underline dashed; text-underline-offset: 2px; font-weight: 600; margin-left: .35rem; }
+  details[open] summary .open::after { content: ' — hide them'; font-weight: 400; }
+  details table { margin-top: .4rem; }
+
+  .no-command { margin-top: .5rem; padding-top: .5rem; border-top: 1px dashed var(--line); font-size: 12.5px; }
+  .no-command code { background: var(--b2); padding: 1px 4px; border-radius: .2rem; }
+
+  .legend { font-size: 12px; opacity: .6; }
+  .legend p { margin: .15rem 0; }
+
+  /* New on this screen: a project's commands, and the buttons that run them. */
+  .commands { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--line); font-size: 13px; }
+  .commands.needs-you .cmd-state b { color: var(--warn); }
+  .cmd-state { margin: 0 0 .4rem; }
+  .cmd-state.done b { color: var(--up); }
+  .cmd-state.changed b { color: var(--warn); }
+  .cmd-grid { display: grid; grid-template-columns: 3.5rem 1fr; gap: .25rem .5rem; align-items: baseline; }
+  .cmd-grid + .cmd-grid { margin-top: .25rem; }
+  .cmd-label { font-size: 11.5px; opacity: .6; }
+  code.cmd { display: block; background: var(--b2); padding: .25rem .5rem; border-radius: .25rem;
+    white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+  code.cmd mark { background: color-mix(in oklab, var(--warn) 20%, transparent); color: inherit; padding: 0 2px; }
+  code.cmd .was { opacity: .55; margin-left: .75rem; font-family: var(--sans); font-size: 11.5px; }
+  .waiting { margin: .5rem 0 0; padding: .35rem .6rem; border-left: 3px solid var(--warn);
+    background: color-mix(in oklab, var(--warn) 7%, var(--b1)); font-size: 12.5px; }
+  .actions { display: flex; align-items: center; gap: .75rem; margin-top: .6rem; flex-wrap: wrap; }
+  .btn { font: 600 12px/1 var(--sans); height: 1.75rem; padding: 0 .75rem; border-radius: .25rem; cursor: pointer;
+    border: 1px solid var(--line); background: var(--b1); color: var(--ink); display: inline-flex; align-items: center; gap: .4rem; }
+  .btn-neutral { background: var(--neutral); color: var(--neutral-ink); border-color: transparent; }
+  .btn code { font-size: 11.5px; font-weight: 600; }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .commands.failed .cmd-state { color: var(--warn); }
+  .commands.failed .cmd-state code { color: var(--ink); }
+  .output { margin: .4rem 0 0; padding: .4rem .6rem; max-height: 9rem; overflow: auto; border-radius: .25rem;
+    background: var(--b2); font: 11.5px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+  .elided { opacity: .6; border-style: dotted; }
+
+  /* Mockup framing, not part of the design. */
+  .moments-head { margin-top: 1.5rem; padding-top: 1rem; border-top: 2px dashed var(--line);
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; opacity: .5; }
+  .moment-label { margin: .5rem 0 -.5rem; font-size: 12px; font-style: italic; opacity: .65; }
+</style>
+</head>
+<body>
+  <header>
+    <span class="name">walkdown</span>
+    <span class="where">hub · this machine · localhost:4700</span>
+    <span class="live" title="The page checks every port again every few seconds">
+      <i></i>Kept current. Checked 2s ago.</span>
+  </header>
+
+  <main>
+    <p class="lede">Every port walkdown knows of on this machine, whose it is, and whether something
+      is listening on it now. The same list as <code>walkdown hub ports</code>.</p>
+
+    <!-- The hub's own hundred ports, as on hub-page. -->
+    <section class="card" aria-label="This hub">
+      <div class="project-head">
+        <span class="pname">hub</span>
+        <span class="sub">walkdown's own. No project's range may hold these ports.</span>
+        <span class="range mono">4700 to 4799</span>
+      </div>
+      <table>
+        <tr><td class="who">this hub</td><td class="port">4700</td>
+          <td class="now"><span class="is-up"><i></i>listening</span></td>
+          <td class="prog">node</td><td class="detail">this page</td></tr>
+      </table>
+    </section>
+
+    <p class="kicker" style="margin:.25rem 0 -.5rem">Projects</p>
+
+    <!-- shop: a command not yet confirmed, and an agent's start waiting on it.
+         The link from the panel (app-not-answering-unconfirmed) lands here, at #shop. -->
+    <section class="card" id="shop" aria-label="shop">
+      <div class="project-head" data-testid="hub.project">
+        <span class="pname">shop</span>
+        <span class="mono sub">~/code/shop</span>
+        <span class="range mono">6100 to 6199</span>
+      </div>
+      <table>
+        <tr><th class="who">App</th><th class="port">Port</th><th class="now">Now</th><th class="prog">Program</th><th>Detail</th></tr>
+        <tr><td class="who">web</td><td class="port">6100</td>
+          <td class="now"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail"></td></tr>
+        <tr><td class="who">api</td><td class="port">6101</td>
+          <td class="now"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail"></td></tr>
+      </table>
+
+      <div class="commands needs-you">
+        <p class="cmd-state"><b>Not confirmed.</b> walkdown runs these with your whole account. Read them in full before you confirm.</p>
+        <div class="cmd-grid" data-testid="hub.command">
+          <span class="cmd-label">Start</span><code class="cmd">bin/dev</code>
+          <span class="cmd-label">Stop</span><code class="cmd">bin/dev stop</code>
+        </div>
+        <div class="cmd-grid" data-testid="hub.command-folder">
+          <span class="cmd-label">In</span><code class="cmd">~/code/shop</code>
+        </div>
+        <p class="waiting" data-testid="hub.waiting">An agent asked to start shop at 11:02 PM. Nothing runs until you confirm these commands and press Start.</p>
+        <div class="actions">
+          <button class="btn btn-neutral" data-testid="hub.confirm"
+                  title="Confirms exactly the commands and folder shown above">Confirm these commands</button>
+          <span class="sub">Confirming runs nothing. A change to either command or the folder asks again.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- blog: confirmed, and down. Start names the command it will run. -->
+    <section class="card" id="blog" aria-label="blog">
+      <div class="project-head" data-testid="hub.project">
+        <span class="pname">blog</span>
+        <span class="mono sub">~/code/blog</span>
+        <span class="range mono">6200 to 6299</span>
+      </div>
+      <table>
+        <tr><th class="who">App</th><th class="port">Port</th><th class="now">Now</th><th class="prog">Program</th><th>Detail</th></tr>
+        <tr><td class="who">web</td><td class="port">6200</td>
+          <td class="now"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail"></td></tr>
+      </table>
+
+      <div class="commands">
+        <p class="cmd-state"><b>Confirmed</b> on this machine, Dec 5.</p>
+        <div class="cmd-grid">
+          <span class="cmd-label">Start</span><code class="cmd">bin/dev</code>
+          <span class="cmd-label">Stop</span><span class="cmd sub">No stop command. Stop ends what walkdown's start ran.</span>
+          <span class="cmd-label">In</span><code class="cmd">~/code/blog</code>
+        </div>
+        <div class="actions">
+          <button class="btn btn-neutral" data-testid="hub.start" title="Run bin/dev in ~/code/blog">Start <code>bin/dev</code></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pool ports and standard ports: as on hub-page, left out of this draft
+         so it stays on the commands. -->
+    <section class="card elided">
+      <p class="kicker">Pool ports in use · Standard ports</p>
+      <p class="sub" style="margin:0">As on hub-page: the pool ports with their worktrees, then the standard ports, the quiet ones counted on one line.</p>
+    </section>
+
+    <!-- ===================================================================
+         The same page a moment later. Each is one project's entry after the
+         press named above it; the rest of the page does not change.
+         =================================================================== -->
+    <div class="moments-head">The same page, a moment later</div>
+
+    <p class="moment-label">1 · After Confirm on shop. Nothing has run; the waiting start now needs Start.</p>
+    <section class="card" aria-label="shop, confirmed">
+      <div class="project-head" data-testid="hub.project">
+        <span class="pname">shop</span><span class="mono sub">~/code/shop</span><span class="range mono">6100 to 6199</span>
+      </div>
+      <div class="commands" style="border-top:0;margin-top:0;padding-top:0">
+        <p class="cmd-state done"><b>Confirmed</b>, against exactly these commands and this folder. Nothing was run.</p>
+        <div class="cmd-grid" data-testid="hub.command">
+          <span class="cmd-label">Start</span><code class="cmd">bin/dev</code>
+          <span class="cmd-label">Stop</span><code class="cmd">bin/dev stop</code>
+        </div>
+        <div class="cmd-grid" data-testid="hub.command-folder">
+          <span class="cmd-label">In</span><code class="cmd">~/code/shop</code>
+        </div>
+        <p class="waiting" data-testid="hub.waiting">An agent asked to start shop at 11:02 PM. Press Start to run it.</p>
+        <div class="actions">
+          <button class="btn btn-neutral" data-testid="hub.start" title="Run bin/dev in ~/code/shop">Start <code>bin/dev</code></button>
+        </div>
+      </div>
+    </section>
+
+    <p class="moment-label">2 · Confirm pressed, but shop's start command had changed since the page was drawn. Nothing was confirmed.</p>
+    <section class="card" aria-label="shop, command changed">
+      <div class="project-head" data-testid="hub.project">
+        <span class="pname">shop</span><span class="mono sub">~/code/shop</span><span class="range mono">6100 to 6199</span>
+      </div>
+      <div class="commands needs-you" style="border-top:0;margin-top:0;padding-top:0">
+        <p class="cmd-state changed"><b>Nothing was confirmed.</b> shop's commands changed after this page showed them. Here is the new text. Read it, then confirm again.</p>
+        <div class="cmd-grid" data-testid="hub.command">
+          <span class="cmd-label">Start</span><code class="cmd"><mark>bin/dev --all</mark> <span class="was">was bin/dev</span></code>
+          <span class="cmd-label">Stop</span><code class="cmd">bin/dev stop</code>
+        </div>
+        <div class="cmd-grid" data-testid="hub.command-folder">
+          <span class="cmd-label">In</span><code class="cmd">~/code/shop</code>
+        </div>
+        <div class="actions">
+          <button class="btn btn-neutral" data-testid="hub.confirm"
+                  title="Confirms exactly the commands and folder shown above">Confirm these commands</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="moment-label">3 · After Start on blog, while web has not answered yet.</p>
+    <section class="card" aria-label="blog, starting">
+      <div class="project-head" data-testid="hub.project">
+        <span class="pname">blog</span><span class="mono sub">~/code/blog</span><span class="range mono">6200 to 6299</span>
+      </div>
+      <table>
+        <tr><td class="who">web</td><td class="port">6200</td>
+          <td class="now"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail"></td></tr>
+      </table>
+      <div class="commands">
+        <p class="cmd-state">Starting blog: <code>bin/dev</code>, in <code>~/code/blog</code>. Waiting for web to answer at 6200.</p>
+        <div class="actions"><button class="btn btn-neutral" disabled>Starting…</button></div>
+      </div>
+    </section>
+
+    <p class="moment-label">4 · web answered, so Start turns to Stop.</p>
+    <section class="card" aria-label="blog, up">
+      <div class="project-head" data-testid="hub.project">
+        <span class="pname">blog</span><span class="mono sub">~/code/blog</span><span class="range mono">6200 to 6299</span>
+      </div>
+      <table>
+        <tr><td class="who">web</td><td class="port">6200</td>
+          <td class="now"><span class="is-up"><i></i>up</span></td><td class="prog">node</td><td class="detail">started by walkdown, after 4s</td></tr>
+      </table>
+      <div class="commands">
+        <div class="actions">
+          <button class="btn" data-testid="hub.stop" title="blog has no stop command, so this ends what walkdown's start ran">Stop</button>
+          <span class="sub">blog has no stop command, so Stop ends what walkdown's start ran.</span>
+        </div>
+      </div>
+    </section>
+
+    <p class="moment-label">5 · Start pressed on blog, and web did not come up.</p>
+    <section class="card" aria-label="blog, start failed">
+      <div class="project-head" data-testid="hub.project">
+        <span class="pname">blog</span><span class="mono sub">~/code/blog</span><span class="range mono">6200 to 6299</span>
+      </div>
+      <table>
+        <tr><td class="who">web</td><td class="port">6200</td>
+          <td class="now"><span class="is-quiet"><i></i>not answering</span></td><td class="prog">–</td><td class="detail"></td></tr>
+      </table>
+      <div class="commands failed">
+        <p class="cmd-state">web did not come up at 6200. <code>bin/dev</code> exited (status 1) after 2s. The last lines it printed:</p>
+        <pre class="output" data-testid="hub.start-output">web.1  | Error: Cannot find module 'eleventy'
+web.1  |     at Module._resolveFilename (node:internal/modules/cjs/loader:1225:15)
+web.1  |   code: 'MODULE_NOT_FOUND'
+system | web.1 exited with code 1</pre>
+        <div class="actions">
+          <button class="btn btn-neutral" data-testid="hub.start" title="Run bin/dev in ~/code/blog">Start again <code>bin/dev</code></button>
+          <span class="sub">Fix the error above, then start blog again.</span>
+        </div>
+      </div>
+    </section>
+
+    <p class="moment-label">For comparison · a project with no start command offers neither Confirm nor Start.</p>
+    <section class="card" aria-label="docs, no command">
+      <div class="project-head" data-testid="hub.project">
+        <span class="pname">docs</span><span class="mono sub">~/code/docs</span><span class="range mono">6300 to 6399</span>
+      </div>
+      <div class="no-command" style="border-top:0;margin-top:0;padding-top:0">No start command on this machine. Give it one with
+        <code>walkdown hub command --project docs --start "&lt;command&gt;" --in &lt;folder&gt;</code></div>
+    </section>
+  </main>
+</body>
+</html>

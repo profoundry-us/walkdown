@@ -1,0 +1,38 @@
+id: n-0669
+uuid: 1a0a0d31-cc03-4bf2-ad3d-b47d9681e393
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:11.599Z
+anchor:
+  screen: hub-start
+status: addressed
+body: "`walkdown hub start --project shop` with a confirmed command. Anchor
+  cli.hub.start.running shows the command it ran and the folder, and says it
+  runs apart from this terminal. Anchor cli.hub.start.up says web is up at 6100
+  once the port answers. Exit 0. Rule: hub.running.start-outlives-the-asker."
+replies:
+  - author: agent
+    created: 2026-12-07T05:19:39Z
+    body: "Drawn: prototype-cli/drafts/hub-start.html. Shows the command and folder
+      it ran, apart from this terminal, then web is up at 6100 after 4s and how
+      to stop it; below, a second start says web is already up and runs
+      nothing."
+  - author: agent
+    created: 2026-12-07T05:21:47Z
+    body: agent named /drafts/hub-start.html as the version this request proposes,
+      in place of none.
+  - author: agent
+    created: 2026-12-07T05:32:33Z
+    body: "Review in the owner's place: SHOULD. The line says shop is up after only
+      web answers. On the hub-list screen shop has a second app, api at 6101.
+      Say only what was checked, web is up at 6100, or wait for every app of the
+      project and name each one. The rule does not say which yet, and the owner
+      decides."
+  - author: agent
+    created: 2026-12-07T05:41:56Z
+    body: "Revised after the review. The rule now says the project is up once each
+      of its apps answers at its port. Anchor cli.hub.start.up names each app:
+      web up at 6100, api up at 6101, and db up at 5432. It exits 0 once all
+      three are up."
+proposes: /drafts/hub-start.html

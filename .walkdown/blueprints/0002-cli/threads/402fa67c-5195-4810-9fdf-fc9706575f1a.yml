@@ -1,0 +1,17 @@
+id: n-0681
+uuid: 402fa67c-5195-4810-9fdf-fc9706575f1a
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:41:52.282Z
+anchor:
+  screen: hub-standard
+status: open
+body: "`walkdown hub standard` on the example machine. Shop declares db at 5432,
+  Postgres runs on 5432, Redis runs on 6379, and this machine added 5450 for the
+  team's mail catcher. Every standard port is listed, one per line, in anchor
+  cli.hub.standard.port, with what it is usually for. Each line says whether the
+  port came with walkdown or was added on this machine. Each line says in use
+  and by which program, or free. 5432 reads in use by postgres and names shop's
+  db. 6379 reads in use by redis. Exit 0. Rule:
+  hub.ports.standard-ports-left-alone."

@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- DESIGN DRAFT: hub-ports -->
+<!-- Drawn by the design agent for request n-0660. Not yet accepted. -->
+<!-- Intent: walkdown hub ports lists, in the same columns as walkdown hub, every range and its apps, every pool port a worktree holds, and the standard ports that matter, each saying whether something is listening and which program; quiet standard ports are counted on one line and --all lists them. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>walkdown hub ports lists every range, pool port and standard port, and what listens</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #14161a; }
+  .term { box-sizing: border-box; min-height: 100%; padding: 18px 22px 28px;
+    font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #d7dae0; tab-size: 12; }
+  .term-bar { display: flex; align-items: center; gap: 7px; margin: 0 0 14px; color: #7d8590; font-size: 11.5px; }
+  .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3f47; display: inline-block; }
+  .term-bar span { margin-left: 8px; }
+  .ln { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.55em; }
+  .prompt { color: #8fbcff; }
+  .prompt b { color: #7d8590; font-weight: 400; }
+  .dim { color: #7d8590; }
+  .head { color: #e8eaee; }
+  .warn { color: #e6c07b; }
+  .out { color: #aab0ba; border-left: 2px solid #3a3f47; padding-left: 10px; margin: 2px 0 2px 2px; }
+  .exit { margin-top: 10px; color: #7d8590; }
+  .exit.bad { color: #f0a36b; }
+  [data-testid] { border-radius: 3px; }
+</style>
+</head>
+<body>
+  <div class="term">
+    <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub ports</div>
+    <div class="ln">walkdown hub ports: every port walkdown knows of on this machine</div>
+    <div class="ln"><span class="dim">  NAME        PORT   NOW            PROGRAM       DETAIL</span></div>
+    <div class="ln"></div>
+    <div data-testid="cli.hub.ports.range">
+      <div class="ln"><span class="dim">RANGES  a hundred ports each, named by the first</span></div>
+      <div class="ln">hub         4700 to 4799   walkdown's own; no project's range may hold them</div>
+      <div class="ln">  hub         4700   <span data-testid="cli.hub.ports.listening">listening      node</span>          this hub</div>
+      <div class="ln">shop        6100 to 6199</div>
+      <div class="ln">  web         6100   <span data-testid="cli.hub.ports.listening">listening      node</span>          </div>
+      <div class="ln">  db          5432   <span data-testid="cli.hub.ports.listening">listening      postgres</span>      its own port, outside the range</div>
+      <div class="ln">blog        6200 to 6299</div>
+      <div class="ln">  web         6200   <span data-testid="cli.hub.ports.listening">not answering  -</span>             </div>
+    </div>
+    <div class="ln"></div>
+    <div data-testid="cli.hub.ports.pool">
+      <div class="ln"><span class="dim">POOL  the rest of each range, given to worktrees one port per app and given back</span></div>
+      <div class="ln">  shop        6101   <span data-testid="cli.hub.ports.listening">listening      node</span>          nobody holds it; not started by walkdown</div>
+      <div class="ln">  shop        6102   <span data-testid="cli.hub.ports.listening">listening      node</span>          held by ~/code/shop-search, for web</div>
+      <div class="ln">  shop        6103   <span data-testid="cli.hub.ports.listening">not answering  -</span>             held by ~/code/shop-login, for web</div>
+      <div class="ln">  Free to give out: shop 96 of 99, blog 99 of 99.</div>
+      <div class="ln">  A port with a program walkdown did not start is skipped.</div>
+    </div>
+    <div class="ln"></div>
+    <div data-testid="cli.hub.ports.standard">
+      <div class="ln"><span class="dim">STANDARD  ports common tools use by default; never given out, never inside a suggested range</span></div>
+      <div class="ln">  database    5432   <span data-testid="cli.hub.ports.listening">listening      postgres</span>      PostgreSQL. shop's db, declared as its own port</div>
+      <div class="ln">  dev server  3000   <span data-testid="cli.hub.ports.listening">listening      ruby</span>          the usual Rails and Node default</div>
+      <div class="ln">  macOS       5000   <span data-testid="cli.hub.ports.listening">listening      ControlCenter</span> AirPlay Receiver</div>
+      <div class="ln">  macOS       7000   <span data-testid="cli.hub.ports.listening">listening      ControlCenter</span> AirPlay Receiver</div>
+      <div class="ln">  mail        5450   <span data-testid="cli.hub.ports.listening">not answering  -</span>             the team's mail catcher. Added on this machine</div>
+      <div class="ln">  Shown: a port something listens on, one a project declared, and one this machine added.</div>
+      <div class="ln">  20 other standard ports have nothing listening and are not shown.</div>
+      <div class="ln">  `walkdown hub ports --all` lists every standard port, with what it is usually for.</div>
+    </div>
+    <div class="ln"></div>
+    <div class="ln"><span class="dim">listening: something is on the port now, and the program where the system says.</span></div>
+    <div class="ln"><span class="dim">not answering: nothing is.</span></div>
+    <div class="ln"><span class="dim">The same list as data: walkdown hub ports --json</span></div>
+    <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
+  </div>
+</body>
+</html>

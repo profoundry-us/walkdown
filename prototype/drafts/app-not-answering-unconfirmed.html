@@ -1,0 +1,223 @@
+<!doctype html>
+<!-- DESIGN DRAFT: app-not-answering-unconfirmed -->
+<!-- Drawn for design request n-0678 (rule panel.apps.unconfirmed-sends-to-the-hub), from the accepted app-not-answering and the app-not-answering-start draft. Not yet accepted. -->
+<!-- Intent: as app-not-answering-start, but shop's command is not confirmed: the line shows the command and its folder with no Start, and a link says it must be confirmed on the hub's page first and opens that page at shop; once it is confirmed there, Start appears without a reload. -->
+<html lang="en" data-theme="wireframe">
+<head>
+<meta charset="utf-8">
+<title>Draft — the app is not answering, and its command waits to be confirmed on the hub's page</title>
+<link rel="stylesheet" href="/walkdown.css">
+<style>
+  [hidden] { display: none !important; }
+  .desk {
+    position: fixed; inset: -60vmax; z-index: 0; pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 59px, currentColor 59px 60px),
+      repeating-linear-gradient(90deg, transparent 0 59px, currentColor 59px 60px);
+    opacity: .08; transform: rotate(35deg);
+  }
+  #screen { width: 10.5rem; height: 1.6rem; min-height: 0; font-size: 11.5px; padding-block: 0; }
+  .layer { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: var(--color-base-100); }
+
+  /* The open tooltip, as in the accepted design. */
+  .tip-wrap { position: relative; display: inline-flex; }
+  .tip { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 30;
+    width: 17rem; padding: .5rem .65rem; border-radius: .4rem; font-size: 11.5px; line-height: 1.4;
+    text-align: left; white-space: normal;
+    background: var(--color-neutral); color: var(--color-neutral-content); box-shadow: 0 6px 18px rgb(0 0 0 / .18); }
+  .tip::before { content: ''; position: absolute; top: -5px; left: 50%; margin-left: -5px;
+    border: 5px solid transparent; border-top: 0; border-bottom-color: var(--color-neutral); }
+  #design-tip { left: auto; right: -6px; transform: none; }
+  #design-tip::before { left: auto; right: 14px; }
+  #app-tip { left: -6px; transform: none; }
+  /* Unlike the accepted draft, App's tooltip is not held open here: held open,
+     it would cover the command and Start on the line below. It opens on hover,
+     as it does in the build. */
+  #app-wrap:not(:hover) #app-tip { display: none; }
+  #app-tip::before { left: 18px; }
+  .tip b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+
+  /* The line on the bar: the warning colour, one line, never wrapping. */
+  .app-down { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%;
+    font-size: 11.5px; color: var(--color-warning-content); background: color-mix(in oklab, var(--color-warning) 22%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-warning) 60%, transparent); border-radius: .35rem; padding: 2px 8px; }
+  .app-down .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-warning); flex: none; }
+  .app-down span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app-down code { font-size: 11px; font-weight: 600; }
+
+  /* New in this draft: the command beside the line, and Start. Plain ink, so
+     the warning stays the one coloured thing on the row. */
+  .app-command { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; opacity: .8; }
+  .app-command code { font-size: 11px; font-weight: 600; }
+  #start-btn { height: 1.45rem; min-height: 0; font-size: 11.5px; }
+  /* The way to the hub's page: a link, never a button, because nothing on
+     this page confirms anything. */
+  .confirm-on-hub { font-size: 11.5px; white-space: nowrap; font-weight: 600; text-decoration: underline;
+    text-underline-offset: 2px; text-decoration-style: dashed; }
+
+  .wl { height: 100%; display: grid; place-items: center; }
+  .wl-card { width: 22rem; padding: 1.75rem; border: 1px solid var(--color-base-300); border-radius: .75rem; }
+  .wl h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em; }
+  .wl p { font-size: 12.5px; opacity: .65; margin-top: .25rem; }
+  .wl input { width: 100%; margin-top: 1rem; padding: .5rem .65rem; border: 1px solid var(--color-base-300); border-radius: .4rem; font-size: 13px; }
+  .wl .go { margin-top: .6rem; width: 100%; padding: .5rem; border-radius: .4rem; font-weight: 700; font-size: 13px; text-align: center;
+    background: var(--color-neutral); color: var(--color-neutral-content); }
+  .empty { height: 100%; }
+</style>
+</head>
+<body class="h-screen overflow-hidden bg-base-200 text-sm">
+  <div class="desk" data-testid="panel.desk"></div>
+
+  <header class="navbar relative z-20 min-h-0 gap-2 border-b border-dashed border-base-content/25 bg-base-100 px-3 py-1.5"
+          data-testid="panel.bar">
+    <span class="flex min-w-0 max-w-[calc(50%-9rem)] items-center gap-2">
+      <button class="btn btn-xs btn-ghost btn-square" title="Tune the desk" data-testid="panel.desk-tuner">⚙</button>
+      <span class="font-extrabold tracking-tight">walkdown</span>
+      <span class="text-xs opacity-50" data-testid="panel.blueprint">walkdown-example</span>
+      <select class="select select-xs w-44 border-dashed" id="screen" data-testid="panel.screen-picker"
+              title="Which screen this page is">
+        <option value="join">Join the waitlist</option>
+        <option value="export">Export the list (no design)</option>
+      </select>
+    </span>
+
+    <span class="absolute left-1/2 flex -translate-x-1/2 items-center gap-2" title="Fade between the design and the app">
+      <span class="tip-wrap" id="design-wrap">
+        <button class="btn btn-xs btn-active" data-surface="design" data-testid="panel.surface-design"
+                id="design-btn" title="Show the design">Design</button>
+        <span class="tip" id="design-tip" hidden>This screen has no design yet. File a design request on it, and a design gets drawn.</span>
+      </span>
+      <input type="range" min="0" max="100" value="0" class="range range-xs w-28" id="fade"
+             data-testid="panel.fade" disabled
+             aria-label="Fade between the design and the app. Out while the app is not answering.">
+      <span class="tip-wrap" id="app-wrap">
+        <button class="btn btn-xs btn-ghost border-[1.5px] border-dashed border-base-content/25" data-surface="app"
+                data-testid="panel.surface-build" id="app-btn" disabled
+                aria-describedby="app-tip">App</button>
+        <span class="tip" id="app-tip" role="tooltip">web is not answering at <b>localhost:6100</b>, so the design is shown. Start it once its command is confirmed, or remove this screen's app path.</span>
+      </span>
+    </span>
+
+    <span class="ml-auto flex items-center gap-2">
+      <span class="join border-[1.5px] border-dashed border-base-content/25" data-testid="panel.viewport-toggle">
+        <button class="btn btn-xs join-item btn-ghost" title="Fit the frame to the space">Fit</button>
+        <button class="btn btn-xs join-item btn-active" title="Desktop — lay the page out at 1440px">▭</button>
+        <button class="btn btn-xs join-item btn-ghost" title="Mobile — lay the page out at 390px">▯</button>
+      </span>
+      <button class="btn btn-xs btn-ghost border-[1.5px] border-dashed border-base-content/25" data-testid="panel.pin-mode">📌 Pin mode</button>
+      <button class="btn btn-xs btn-neutral" data-testid="panel.walk">Start walkdown</button>
+      <button class="btn btn-xs btn-ghost" title="Put walkdown away">✕</button>
+    </span>
+  </header>
+
+  <!-- The line on the bar, as accepted. Beside it, new: the command and its
+       folder, and in place of Start a link to the hub's page. A page under
+       review never confirms a command (ADR 0019 §5). -->
+  <div class="relative z-10 flex items-center justify-center gap-3 border-b border-dashed border-base-content/25 bg-base-100 px-3 pb-1.5" id="down-row">
+    <div class="app-down" data-testid="panel.app-down" role="status">
+      <i class="dot"></i>
+      <span>web is not answering at <code>localhost:6100</code>.</span>
+    </div>
+    <span class="app-command" data-testid="panel.app-command" id="command"
+          title="shop's start command on this machine. It has not been confirmed, so walkdown will not run it.">shop starts with <code>bin/dev</code>, in <code>~/code/shop</code>. Not confirmed yet.</span>
+    <a class="confirm-on-hub" data-testid="panel.app-confirm-on-hub" id="confirm-link"
+       href="http://localhost:4700/hub/#shop" target="_blank" rel="noopener"
+       title="Opens the hub's page at shop, in a new tab. A person may also confirm it at a terminal: walkdown hub confirm --project shop">It must be confirmed on the hub's page first ↗</a>
+    <!-- No Start while the command is unconfirmed. The mockup adds it, with its
+         anchor panel.app-start, only once the hub's page has confirmed it. -->
+    <button class="btn btn-xs btn-neutral" id="start-btn" hidden
+            title="Run bin/dev in ~/code/shop">Start</button>
+  </div>
+
+  <main class="relative z-10 flex h-[calc(100vh-4.6rem)] gap-3 p-3">
+    <section class="relative flex-1 wire rounded-xl bg-base-100 shadow-lg" data-testid="panel.app-frame">
+      <div class="layer" id="design-layer"></div>
+      <span class="badge badge-sm badge-ghost absolute bottom-2 right-2 z-10 border-dashed"
+            data-testid="panel.zoom">fit 74%</span>
+    </section>
+
+    <aside class="flex w-72 shrink-0 flex-col wire rounded-xl bg-base-100 shadow-lg">
+      <div class="m-2 flex items-center justify-center gap-1 self-center rounded-lg border border-dashed border-base-content/25 p-1 text-xs"
+           data-testid="panel.tabs">
+        <button class="btn btn-xs btn-ghost gap-1">▦ Blueprints</button>
+        <button class="btn btn-xs btn-active gap-1">✓ Rules</button>
+        <button class="btn btn-xs btn-ghost gap-1">⛶ Screens</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-2 text-xs" data-testid="panel.rules-list" id="rules"></div>
+      <!-- Mockup control, not part of the design: confirm the command as the
+           hub's page would, and Start appears on the bar without a reload. -->
+      <div class="border-t border-dashed border-base-content/25 p-2 text-[10.5px] leading-relaxed opacity-60">
+        Try it:
+        <button class="btn btn-xs btn-ghost border-dashed" id="confirm-mock">confirm it on the hub's page</button>,
+        press Start, then
+        <button class="btn btn-xs btn-ghost border-dashed" id="answer">let web answer</button>
+      </div>
+    </aside>
+  </main>
+
+<script>
+  const SCREENS = {
+    join: {
+      design: `<div class="wl"><div class="wl-card"><h1>Join the waitlist</h1><p>We'll email you when a spot opens.</p>
+        <input placeholder="you@example.com"><div class="go">Join</div></div></div>`,
+      app: `<div class="wl"><div class="wl-card"><h1>Join the waitlist</h1><p>We'll email you when a spot opens.</p>
+        <input value="ada@example.com"><div class="go">Join the waitlist</div></div></div>`,
+      rules: [['waitlist.join', [['○', 'opacity-30', 'email-required'], ['○', 'opacity-30', 'confirmation'], ['○', 'opacity-30', 'already-joined']]]],
+    },
+    export: {
+      design: null,
+      app: `<div class="wl"><div class="wl-card"><h1>Export the list</h1><p>A CSV of everyone waiting, oldest first.</p><div class="go">Download CSV</div></div></div>`,
+      rules: [['waitlist.export', [['□', 'opacity-30', 'says-why-it-waits']]]],
+    },
+  };
+  // starting: Start was pressed and web has not answered yet.
+  // confirmed: the hub's page has confirmed the command since this page loaded.
+  const state = { screen: 'join', answering: false, confirmed: false, starting: false, fade: 0 };
+  const $ = (id) => document.getElementById(id);
+
+  function render() {
+    const s = SCREENS[state.screen];
+    const appOut = !state.answering;
+    if (appOut) state.fade = 0;
+    $('fade').disabled = appOut; $('fade').value = state.fade;
+    $('app-btn').disabled = appOut;
+    $('app-tip').hidden = !appOut;
+    $('down-row').hidden = !appOut;
+    document.querySelector('main').style.height = appOut ? '' : 'calc(100vh - 2.5rem)';
+    $('design-btn').disabled = !s.design;
+    $('design-tip').hidden = !!s.design || !appOut;
+    $('design-btn').title = s.design ? 'Show the design' : 'This screen has no design yet. File a design request on it, and a design gets drawn.';
+    $('design-btn').classList.toggle('btn-active', state.fade < 50);
+    $('app-btn').classList.toggle('btn-active', state.fade >= 50);
+    const showApp = !appOut && (state.fade >= 50 || !s.design);
+    $('design-layer').innerHTML = showApp ? s.app : (s.design || '<div class="empty"></div>');
+    $('rules').innerHTML = s.rules.map(([story, rows]) =>
+      `<div class="px-2 pb-0.5 pt-1.5 text-[10px] font-bold uppercase tracking-widest opacity-40">${story}</div>` +
+      rows.map(([g, c, n]) => `<button class="flex w-full items-center gap-2 rounded px-2 py-1 text-left hover:bg-base-200">
+        <span class="w-3.5 shrink-0 text-center ${c}">${g}</span><span class="truncate">${n}</span></button>`).join('')).join('');
+
+    // Unconfirmed: the command, the link, no Start. Confirmed on the hub's
+    // page: the link goes and Start comes, as in app-not-answering-start.
+    $('confirm-link').hidden = state.confirmed;
+    $('start-btn').hidden = !state.confirmed;
+    if (state.confirmed) $('start-btn').dataset.testid = 'panel.app-start';
+    $('confirm-mock').disabled = state.confirmed;
+    $('command').innerHTML = state.starting
+      ? 'Starting shop: <code>bin/dev</code>, in <code>~/code/shop</code>. The design stays shown until web answers.'
+      : 'shop starts with <code>bin/dev</code>, in <code>~/code/shop</code>.' + (state.confirmed ? '' : ' Not confirmed yet.');
+    $('start-btn').disabled = state.starting;
+    $('start-btn').textContent = state.starting ? 'Starting…' : 'Start';
+    $('answer').textContent = state.answering ? 'stop web' : 'let web answer';
+  }
+  $('fade').addEventListener('input', () => { state.fade = +$('fade').value; render(); });
+  $('design-btn').onclick = () => { state.fade = 0; render(); };
+  $('app-btn').onclick = () => { state.fade = 100; render(); };
+  $('screen').onchange = () => { state.screen = $('screen').value; render(); };
+  $('start-btn').onclick = () => { state.starting = true; render(); };
+  $('confirm-mock').onclick = () => { state.confirmed = true; render(); };
+  $('answer').onclick = () => { state.answering = !state.answering; state.starting = false; render(); };
+  render();
+</script>
+<script src="/embed.js" data-walkdown></script>
+</body>
+</html>

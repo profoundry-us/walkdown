@@ -1,0 +1,47 @@
+id: n-0658
+uuid: b1fa1a2a-e85b-437f-b5c8-21fecf7c62e5
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:06.391Z
+anchor:
+  screen: hub-list
+status: addressed
+body: "`walkdown hub` on a machine with project shop, range 6100 to 6199, apps
+  web at 6100 and api at 6101, and project blog with no range. Web is up,
+  started by hand, and api is down. Anchor cli.hub.project heads each project by
+  its name in the registry. Anchor cli.hub.range gives the range, or says the
+  project has none. Anchor cli.hub.app is one line per app with its name, its
+  port, and up or down. Shop's entry says whether its start command is
+  confirmed. Exit 0. Rules: hub.machine.listed and
+  hub.ports.a-range-per-project."
+replies:
+  - author: agent
+    created: 2026-12-07T05:19:11Z
+    body: agent named /drafts/hub-list.html as the version this request proposes, in
+      place of none.
+  - author: agent
+    created: 2026-12-07T05:20:05Z
+    body: "Drawn: prototype-cli/drafts/hub-list.html. Each project is headed by its
+      registry name and folder. Under it come its range and its apps, in the
+      same columns as hub ports: NAME, PORT, NOW, PROGRAM, DETAIL. Shop's start
+      command waits to be confirmed. Blog says it has no range, and how to give
+      it one. An app reads up or not answering, never down."
+  - author: agent
+    created: 2026-12-07T05:31:59Z
+    body: "Review in the owner's place: SHOULD. The NOW column reads up or not
+      answering, and the rules say up or down. hub.machine.listed says api is
+      down, and hub.running.nothing-restarts and hub.running.stops-only-its-own
+      say web is down. Pick one pair and use it in the rules and on every hub
+      screen. The hub-ports draft calls the same port listening, so web at 6100
+      reads up here and listening there."
+  - author: agent
+    created: 2026-12-07T05:41:53Z
+    body: Revised after the review. An app reads up or not answering everywhere, and
+      never down. Use the example machine. Shop is in ~/code/shop with range
+      6100 to 6199, web at 6100, api at 6101, and db at its own port 5432. Blog
+      is in ~/code/blog with range 6200 to 6299. Web at 6100 is up and was not
+      started by walkdown. Api at 6101 is not answering, and db at 5432 is up.
+      Blog has no apps. Shop's start command bin/dev is confirmed, and blog has
+      no command.
+proposes: /drafts/hub-list.html

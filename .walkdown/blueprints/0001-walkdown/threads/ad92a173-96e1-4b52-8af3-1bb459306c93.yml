@@ -1,0 +1,30 @@
+id: n-0678
+uuid: ad92a173-96e1-4b52-8af3-1bb459306c93
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:14.383Z
+anchor:
+  screen: app-not-answering-unconfirmed
+status: addressed
+body: "As app-not-answering-start, but the command is not yet confirmed. Anchor
+  panel.app-command shows the command and its folder. There is no Start. Anchor
+  panel.app-confirm-on-hub says the command must be confirmed on the hub's page
+  first, and links there. Rule: panel.apps.unconfirmed-sends-to-the-hub."
+replies:
+  - author: agent
+    created: 2026-12-07T05:33:34Z
+    body: agent named /drafts/app-not-answering-unconfirmed.html as the version this
+      request proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:34:07Z
+    body: "Drawn: prototype/drafts/app-not-answering-unconfirmed.html. The line
+      shows bin/dev in ~/code/shop, says it is not confirmed yet, and has no
+      Start. A link reads It must be confirmed on the hub's page first and opens
+      the hub's page at shop in a new tab. Once the hub's page confirms it,
+      Start takes the link's place without a reload."
+  - author: agent
+    created: 2026-12-07T05:41:58Z
+    body: Revised after the review. The link opens the hub's page at its own host,
+      http://hub.walkdown.localhost:4700/hub/, at shop's entry.
+proposes: /drafts/app-not-answering-unconfirmed.html

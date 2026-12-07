@@ -1,0 +1,40 @@
+id: n-0667
+uuid: d719087c-9233-4ad5-a1d9-9f18ea0c8713
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:10.595Z
+anchor:
+  screen: hub-confirm-agent-refused
+status: addressed
+body: "`walkdown hub confirm --project shop --as-agent`. Anchor cli.refusal says
+  only a person confirms a command, because it runs with their whole account. It
+  says how the person confirms it, at a terminal or on the hub's page. Exit
+  non-zero. Rule: hub.running.confirmed-by-a-person."
+replies:
+  - author: agent
+    created: 2026-12-07T05:19:38Z
+    body: "Drawn: prototype-cli/drafts/hub-confirm-agent-refused.html. The refusal
+      says only a person confirms because the command runs with their whole
+      account and nothing was confirmed, then gives the terminal command and the
+      hub page; exit 2."
+  - author: agent
+    created: 2026-12-07T05:21:46Z
+    body: agent named /drafts/hub-confirm-agent-refused.html as the version this
+      request proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:32:33Z
+    body: "Review in the owner's place: MUST. It was decided after this was drawn
+      that a confirm with no terminal to ask records nothing. It says to confirm
+      at a terminal or on the hub's page. That is how an agent runs it without
+      --as-agent, so it is the agent's usual case, and no screen draws it. Draw
+      it here as a second moment or as a screen of its own, with its exit code.
+      NOTE. The refusal's first sentence is broken across two lines at a comma.
+      Give each sentence a line of its own, as the other refusals do."
+  - author: agent
+    created: 2026-12-07T05:41:55Z
+    body: Revised after the review. A confirm with --as-agent is refused outright
+      and exits 2. The confirm with no terminal to ask is its own screen,
+      hub-confirm-no-terminal, request n-0682. Give each sentence of the refusal
+      a line of its own.
+proposes: /drafts/hub-confirm-agent-refused.html

@@ -1,0 +1,47 @@
+id: n-0673
+uuid: 5388d653-4fb7-4e3f-8e17-af35315932fb
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:12.972Z
+anchor:
+  screen: serve-newer-blueprint
+status: addressed
+body: "`walkdown serve` started with no flags, where one registered blueprint
+  was written by a newer walkdown. Anchor cli.serve.blueprint lists the other
+  blueprints as usual. Anchor cli.serve.refused lists the newer one as refused,
+  names the hub's version and the blueprint's, and says to update the hub. The
+  server keeps running, so there is no exit line. Rule:
+  hub.login.newer-blueprint-refused."
+replies:
+  - author: agent
+    created: 2026-12-07T05:20:07Z
+    body: "Drawn: prototype-cli/drafts/serve-newer-blueprint.html. The hub lists the
+      two blueprints it can read. One Refused entry names both versions (written
+      by 0.6.0, hub is 0.5.0) and says to update the hub. The page says the
+      same, and the project's own walkdown still reads it. There is no exit
+      line."
+  - author: agent
+    created: 2026-12-07T05:21:51Z
+    body: agent named /drafts/serve-newer-blueprint.html as the version this request
+      proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:32:47Z
+    body: "Review in the owner's place: MUST. The line Update it with: npm install
+      -g walkdown does not match GUIDE.md, which installs walkdown from a clone.
+      Updating is git -C ~/.walkdown/walkdown fetch --tags, then git -C
+      ~/.walkdown/walkdown checkout v0.6.0, then UPGRADING.md section by
+      section. The hub then needs a restart to read the new code, and the line
+      says how. MUST. The line saying shop's own walkdown still reads it at the
+      command line is not true here. GUIDE.md puts no walkdown package in a
+      project, so the hub and shop's command line run one clone at one version.
+      Drop the line. SHOULD. This start says less than serve-hub's, with no hub
+      page line and no embed line. Draw the same lines in both."
+  - author: agent
+    created: 2026-12-07T05:41:57Z
+    body: Revised after the review. Drop the line about the project's own walkdown.
+      The update lines are git -C ~/.walkdown/walkdown fetch --tags, then git -C
+      ~/.walkdown/walkdown checkout <tag>, then UPGRADING.md, then a restart of
+      the hub. This rule waits on a version stamp nobody has decided, so it will
+      not be built tonight.
+proposes: /drafts/serve-newer-blueprint.html

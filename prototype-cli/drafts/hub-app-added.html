@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- DESIGN DRAFT: hub-app-added -->
+<!-- Drawn by the design agent for request n-0663. Not yet accepted. -->
+<!-- Intent: walkdown hub app records web at place 0 and says it is at 6100 in shop's range; below, an app given --port says its port is its own and outside the range. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>walkdown hub app records an app at a place in the range</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #14161a; }
+  .term { box-sizing: border-box; min-height: 100%; padding: 18px 22px 28px;
+    font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #d7dae0; tab-size: 12; }
+  .term-bar { display: flex; align-items: center; gap: 7px; margin: 0 0 14px; color: #7d8590; font-size: 11.5px; }
+  .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3f47; display: inline-block; }
+  .term-bar span { margin-left: 8px; }
+  .ln { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.55em; }
+  .prompt { color: #8fbcff; }
+  .prompt b { color: #7d8590; font-weight: 400; }
+  .dim { color: #7d8590; }
+  .head { color: #e8eaee; }
+  .warn { color: #e6c07b; }
+  .out { color: #aab0ba; border-left: 2px solid #3a3f47; padding-left: 10px; margin: 2px 0 2px 2px; }
+  .exit { margin-top: 10px; color: #7d8590; }
+  .exit.bad { color: #f0a36b; }
+  [data-testid] { border-radius: 3px; }
+</style>
+</head>
+<body>
+  <div class="term">
+    <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub app --project shop --name web --place 0</div>
+    <div class="ln" data-testid="cli.hub.app.added">web is at 6100, place 0 of shop's range 6100 to 6199.</div>
+    <div class="ln"><span class="dim">A blueprint of shop can now name it: `app: web` in its local target.</span></div>
+    <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
+    <div class="ln"></div>
+    <div class="ln"><span class="dim"># For comparison: an app that cannot be told its port</span></div>
+    <div class="ln prompt"><b>~/code/shop $</b> walkdown hub app --project shop --name db --port 5432</div>
+    <div class="ln">db is at 5432. That port is its own, outside shop's range 6100 to 6199.</div>
+    <div class="ln"><span class="dim">walkdown checks it like any other port.</span></div>
+    <div class="ln"><span class="dim">Port 5432 is also on walkdown's standard list (PostgreSQL). It is recorded as shop's db.</span></div>
+    <div class="ln exit">[exit 0]</div>
+  </div>
+</body>
+</html>

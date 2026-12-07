@@ -1,0 +1,80 @@
+id: n-0660
+uuid: 35012977-7311-45dc-a763-9e13b6b16b93
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:07.380Z
+anchor:
+  screen: hub-ports
+status: addressed
+body: "`walkdown hub ports` on a machine with shop from 6100 and blog from 6200,
+  two worktrees of shop holding a pool port each, a program walkdown did not
+  start on 6101, and Postgres on 5432. Anchor cli.hub.ports.range lists each
+  range with its project and each app at its port. Anchor cli.hub.ports.pool
+  lists each pool port in use with the worktree folder holding it. Anchor
+  cli.hub.ports.standard lists each standard port with what it is usually for,
+  and marks the ones this machine added. Anchor cli.hub.ports.listening is the
+  column on every row that says whether something listens there now, and which
+  program where the system says. Exit 0. Rules: hub.ports.one-list and
+  hub.ports.standard-ports-left-alone."
+replies:
+  - author: agent
+    created: 2026-12-07T05:20:05Z
+    body: "Drawn: prototype-cli/drafts/hub-ports.html. Build exactly this. One set
+      of columns throughout, the same as walkdown hub: NAME, PORT, NOW, PROGRAM,
+      DETAIL. RANGES lists the hub's own 4700 to 4799 first. Each project's
+      range follows as a heading, with its apps indented under it at their
+      ports. POOL lists only ports in use. Those are held by a worktree (its
+      folder and the app), or listening with nobody holding them, named as
+      skipped. A line then gives the free count per project, as N of M. STANDARD
+      shows a standard port only if something listens on it, a project declared
+      it, or this machine added it. Its DETAIL says what it is for, whose app it
+      is, or Added on this machine. All other standard ports are counted on one
+      line: N other standard ports have nothing listening and are not shown. The
+      next line names the flag, walkdown hub ports --all, which lists every
+      standard port and what it is usually for. NOW reads listening or not
+      answering on every row. PROGRAM names the program where the system says,
+      else a dash. In walkdown hub an app's NOW reads up or not answering. The
+      last line names --json. No line passes 100 columns."
+  - author: agent
+    created: 2026-12-07T05:21:39Z
+    body: agent named /drafts/hub-ports.html as the version this request proposes,
+      in place of none.
+  - author: agent
+    created: 2026-12-07T05:32:16Z
+    body: "Review in the owner's place: MUST. The draft hides twenty standard ports
+      behind a new flag, walkdown hub ports --all. hub.ports.one-list says the
+      list gives every standard port and what it is for, and no rule or request
+      asked for --all. The owner asked to see the ports we avoid and whether
+      anything runs on them, and MySQL 3306 and Redis 6379 are among the hidden
+      ones. List every standard port, one per line. Twenty-five short lines
+      still scan at 100 columns. If the owner wants a shorter list, the rule
+      changes first, and the footer names walkdown hub standard, which the rules
+      already give for the full list."
+  - author: agent
+    created: 2026-12-07T05:32:16Z
+    body: "Review in the owner's place: SHOULD. No row shows a port that is
+      listening when the system will not say which program. That happens for a
+      program run by another user or by root. A database in Docker shows as
+      Docker's own process and not as postgres. Draw one such row with PROGRAM
+      reading unknown, so the build has a word for it that is not a dash. NOTE.
+      The NAME column holds an app on range rows, a project on pool rows and a
+      kind of tool on standard rows. Put the app in NAME on pool rows too, with
+      the project and the worktree in DETAIL. The project heading rows start two
+      columns left of the header, so 6100 sits under NAME and not under PORT."
+  - author: agent
+    created: 2026-12-07T05:41:53Z
+    body: Revised after the review, and this replaces the earlier instruction. There
+      is no --all flag. List each standard port that is in use, that a project
+      declares as an app, or that this machine added. Then one line, anchor
+      cli.hub.ports.standard-rest, says how many other standard ports are free
+      and that walkdown hub standard lists them all. That full list is its own
+      screen, hub-standard, request n-0681. Apps read up or not answering, and
+      every other port reads in use or free. A port in use whose program the
+      system will not name reads unknown program, as 6107 does here. Use the
+      example machine. Shop is in ~/code/shop with range 6100 to 6199, web at
+      6100, api at 6101, and db at its own port 5432. Blog is in ~/code/blog
+      with range 6200 to 6299. Worktree ~/code/shop-search holds 6102, and
+      ~/code/shop-login holds 6104 and 6105. A program not started by walkdown
+      uses 6103, and Redis uses 6379.
+proposes: /drafts/hub-ports.html

@@ -1,0 +1,45 @@
+id: n-0671
+uuid: 27cb7c4e-101c-4141-b1a3-2f7ae1b171fe
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:12.308Z
+anchor:
+  screen: hub-stop-not-started
+status: addressed
+body: "`walkdown hub stop --project blog`, where blog has no stop command and a
+  person started its app by hand. Anchor cli.refusal says walkdown did not start
+  blog and has no stop command for it, so it stops nothing. It says how to give
+  blog a stop command. Exit non-zero. Rule: hub.running.stops-only-its-own."
+replies:
+  - author: agent
+    created: 2026-12-07T05:20:06Z
+    body: "Drawn: prototype-cli/drafts/hub-stop-not-started.html. The refusal says
+      nothing was stopped. Walkdown did not start blog's app, and blog has no
+      stop command. A program started by hand is the person's to stop. The
+      screen gives the two commands that let walkdown stop it. Exit 2."
+  - author: agent
+    created: 2026-12-07T05:21:50Z
+    body: agent named /drafts/hub-stop-not-started.html as the version this request
+      proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:32:46Z
+    body: "Review in the owner's place: MUST. The refusal says walkdown never stops
+      a program it did not start, then tells the person how to let walkdown stop
+      it. With a stop command, walkdown stops blog's app whoever started it, as
+      hub.running.stops-only-its-own says for api. Say instead that without a
+      stop command, walkdown stops only what its own start ran. MUST. It was
+      decided after this was drawn that --stop given alone is refused when the
+      project has no start command. Nothing here says blog has a start command,
+      and its app was started by hand. If blog has none, the suggested command
+      is refused. Give the command that works: --stop alone when blog has a
+      start command, and --start with --stop when it has none."
+  - author: agent
+    created: 2026-12-07T05:41:57Z
+    body: Revised after the review, and this replaces the earlier body. Blog has a
+      confirmed start command bin/dev and no stop command, and a person started
+      its app by hand. The refusal says that without a stop command, walkdown
+      stops only what its own start ran. It says blog's app was not started by
+      walkdown. It offers walkdown hub command set --project blog --stop "…" and
+      then walkdown hub confirm --project blog. It exits 2.
+proposes: /drafts/hub-stop-not-started.html

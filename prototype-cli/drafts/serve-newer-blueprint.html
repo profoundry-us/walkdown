@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- DESIGN DRAFT: serve-newer-blueprint -->
+<!-- Drawn by the design agent for request n-0673. Not yet accepted. -->
+<!-- Intent: The hub starts with two blueprints served and a third refused because a newer walkdown (0.6.0) wrote it; the refused line names both versions and says to update the hub, and says the project's own walkdown still reads it. It keeps running, so there is no exit line. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The hub refuses a blueprint written by a newer walkdown</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #14161a; }
+  .term { box-sizing: border-box; min-height: 100%; padding: 18px 22px 28px;
+    font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #d7dae0; tab-size: 12; }
+  .term-bar { display: flex; align-items: center; gap: 7px; margin: 0 0 14px; color: #7d8590; font-size: 11.5px; }
+  .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3f47; display: inline-block; }
+  .term-bar span { margin-left: 8px; }
+  .ln { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.55em; }
+  .prompt { color: #8fbcff; }
+  .prompt b { color: #7d8590; font-weight: 400; }
+  .dim { color: #7d8590; }
+  .head { color: #e8eaee; }
+  .warn { color: #e6c07b; }
+  .out { color: #aab0ba; border-left: 2px solid #3a3f47; padding-left: 10px; margin: 2px 0 2px 2px; }
+  .exit { margin-top: 10px; color: #7d8590; }
+  .exit.bad { color: #f0a36b; }
+  [data-testid] { border-radius: 3px; }
+</style>
+</head>
+<body>
+  <div class="term">
+    <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown serve</div>
+    <div class="ln">walkdown serve is this machine's hub, listening on port 4700. It prefers no blueprint.</div>
+    <div class="ln">Every blueprint this hub can read (2 of 3), each at an address of its own:</div>
+    <div data-testid="cli.serve.blueprint">
+      <div class="ln">  0001-sp-checkout  shop  http://0001-sp-checkout.walkdown.localhost:4700/</div>
+      <div class="ln">  0003-bl-posts     blog  http://0003-bl-posts.walkdown.localhost:4700/</div>
+    </div>
+    <div class="ln"></div>
+    <div data-testid="cli.serve.refused" class="warn">
+      <div class="ln">⚠ Refused (1):</div>
+      <div class="ln">  0002-sp-search    shop  written by walkdown 0.6.0. This hub is walkdown 0.5.0.</div>
+      <div class="ln">  The hub needs updating before it can show this blueprint. Update it with: npm install -g walkdown</div>
+    </div>
+    <div class="ln"><span class="dim">  Its page on the hub says the same and shows none of its rules.</span></div>
+    <div class="ln"><span class="dim">  shop's own walkdown still reads it at the command line.</span></div>
+    <div class="ln"></div>
+    <div class="ln">  review:  http://localhost:4700/</div>
+    <div class="ln"><span class="dim">  Ctrl-C to stop</span></div>
+  </div>
+</body>
+</html>

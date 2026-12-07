@@ -1,0 +1,140 @@
+feature: hub
+title: The hub's page, and starting an app from the panel
+stories:
+  - id: hubpage.list
+    title: The hub's page shows the machine's projects and ports
+    statement: As someone with several projects on one machine, I can see on one page which ports are whose, what is running, and what is using each port.
+    rules:
+
+      - id: hubpage.list.one-page
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks, agent]
+        signoff: [eng, product]
+        statement: The hub's page lists each project with its range and its apps, every pool port in use and its worktree, and the standard ports that matter. Each app reads up or not answering, and each other port in use or free.
+        because: A person sorting out a collision wants the whole machine on one page, with the same facts the command line gives.
+        history: "ADR 0019 §§3, 7."
+        screens: [hub-page]
+        steps:
+          given:
+            - Project shop in ~/code/shop, with range 6100 to 6199, web at 6100, api at 6101, and db at its own port 5432
+            - Project blog in ~/code/blog, with range 6200 to 6299
+            - Worktree ~/code/shop-search holding 6102, worktree ~/code/shop-login holding 6104 and 6105, and a program not started by walkdown on 6103
+            - Web up, api not answering, Postgres on 5432, and Redis on 6379
+          when:
+            - Open http://hub.walkdown.localhost:4700/hub/
+          then:
+            - Anchor `hub.project` heads each project by its name in the registry
+            - Anchor `hub.range` gives each project's range, and each `hub.app` gives an app, its port, and up or not answering
+            - Anchor `hub.pool` lists 6102, 6104 and 6105, each with the app it was taken for and the folder of the worktree holding it
+            - Anchor `hub.standard` lists each standard port that is in use, declared as an app, or added on this machine, with what it is usually for
+            - One line under it counts the other standard ports, which are free, and opens the full list
+            - Anchor `hub.listening` says on each port in use or free and names the program, or reads unknown program where the system will not say
+            - 6103 reads in use and not started by walkdown
+            - Each warning `walkdown hub ports` gives is shown in anchor `hub.warning`
+            - The page agrees with `walkdown hub ports --json`, and whether each app is up stays current without a reload
+          statement_hash: sha256:527298bb6201
+
+  - id: hubpage.commands
+    title: A person confirms, starts and stops a project on the hub's page
+    statement: As the person whose machine it is, I can read a project's commands before anything runs them, and start or stop the project from one page.
+    rules:
+
+      - id: hubpage.commands.confirm-start-stop
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks, agent]
+        signoff: [eng, product]
+        statement: On the hub's page, a project's commands are shown in full with their folder. Confirm confirms exactly the text shown and runs nothing, and a confirmed project offers Start or Stop as it is up or not answering.
+        because: The commands run with the person's whole account, so the one place in a browser where they can be confirmed shows them in full.
+        history: "ADR 0019 §5."
+        screens: [hub-page-confirm]
+        steps:
+          given:
+            - Project shop in ~/code/shop, with start command bin/dev and stop command bin/dev stop, not yet confirmed
+            - Project blog in ~/code/blog, with app web at 6200, a confirmed start command bin/dev and no stop command, and web not answering
+          when:
+            - Open the hub's page at http://hub.walkdown.localhost:4700/hub/
+            - Press anchor `hub.confirm` on shop
+            - Change shop's start command at a terminal, then press `hub.confirm` on the page still showing the old one
+            - Press anchor `hub.start` on blog
+          then:
+            - Anchor `hub.command` shows shop's start and stop commands in full, and `hub.command-folder` the folder they run in
+            - Confirm records the confirmation against exactly the text shown, starts nothing, and then offers Start
+            - Confirm on text that has since changed is refused, and the page shows the new text to confirm
+            - Blog offers Start and no Confirm, and Start names the command it will run
+            - Starting says it is starting, and once web answers, blog reads up
+            - Blog then offers Stop only if walkdown's start ran it or blog has a stop command, as anchor `hub.stop`
+            - A failed start shows the final lines of the command's output under the project, in anchor `hub.start-output`
+            - A project with no start command offers neither, and says how to give it one with `walkdown hub command set`
+          statement_hash: sha256:6809e61d8106
+
+  - id: panel.apps
+    title: The panel can start an app that is not answering
+    statement: As a reviewer whose app has stopped, I can start it from the panel and carry on with the walk.
+    rules:
+
+      - id: panel.apps.offer-to-start
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: When the app is not answering and its project has a confirmed start command on this machine, the panel's not-answering line offers Start and shows the command it will run.
+        because: The person already knows what is wrong when the app is not answering, and a button that fixes it saves a trip to a terminal.
+        history: "ADR 0019 §5 and part 3 of its consequences. The line it adds to belongs to panel.dock.app-not-answering, whose accepted design is unchanged."
+        screens: [app-not-answering-start]
+        steps:
+          given:
+            - A blueprint of shop whose local target names the app web, shop's confirmed start command bin/dev in ~/code/shop, and web not answering at 6100
+          when:
+            - Open the panel on a screen with an app path
+            - Press anchor `panel.app-start`
+          then:
+            - Anchor `panel.app-down` says web is not answering, and anchor `panel.app-command` shows the command and its folder
+            - Anchor `panel.app-start` offers Start
+            - Pressed, it says it is starting, and the App side comes back without a reload once web answers
+            - A project with no start command on this machine shows the line as before, with no Start
+          statement_hash: sha256:65e5732e4747
+
+      - id: panel.apps.unconfirmed-sends-to-the-hub
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: When the project's start command is not confirmed, the panel shows the command with no Start, and says it can be confirmed only on the hub's page, with a link there.
+        because: Any page can draw a button, so a page under review is never where a command gets its first yes.
+        history: "ADR 0019 §5."
+        screens: [app-not-answering-unconfirmed]
+        steps:
+          given:
+            - A blueprint of shop whose local target names the app web, shop's start command bin/dev in ~/code/shop not yet confirmed, and web not answering at 6100
+          when:
+            - Open the panel on a screen with an app path
+            - Follow anchor `panel.app-confirm-on-hub`
+          then:
+            - Anchor `panel.app-command` shows the command and its folder
+            - There is no Start, and anchor `panel.app-confirm-on-hub` says the command must be confirmed on the hub's page first
+            - The link opens the hub's page at its own host, hub.walkdown.localhost on port 4700, at shop's entry
+            - Once the command is confirmed there, the panel offers Start without a reload
+          statement_hash: sha256:d5ad46c10926
+
+      - id: panel.apps.failed-start-shows-output
+        origin: walkdown
+        created_at: 2026-12-06
+        verify: [checks]
+        signoff: [eng, product]
+        statement: A start from the panel that does not bring the app up shows the end of the command's output under the not-answering line, and offers Start again.
+        because: Without the output, a failed start in the panel sends the person to a terminal to find out why.
+        history: "ADR 0019 §5."
+        screens: [app-start-failed]
+        steps:
+          given:
+            - Shop's confirmed start command bin/dev in ~/code/shop, which prints an error and exits before web answers at 6100
+          when:
+            - Press anchor `panel.app-start`
+          then:
+            - Anchor `panel.app-start-failed` says web did not come up
+            - Anchor `panel.app-start-output` shows the final lines the command printed, as plain text that can be copied
+            - Anchor `panel.app-start` offers another try
+            - The design side stays shown, as it does while the app is not answering
+          statement_hash: sha256:5590bfeba543

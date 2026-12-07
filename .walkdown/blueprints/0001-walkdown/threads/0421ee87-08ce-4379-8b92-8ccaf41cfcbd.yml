@@ -1,0 +1,27 @@
+id: n-0679
+uuid: 0421ee87-08ce-4379-8b92-8ccaf41cfcbd
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:14.666Z
+anchor:
+  screen: app-start-failed
+status: addressed
+body: "After Start was pressed in the panel and the app did not come up. Anchor
+  panel.app-start-failed says web did not come up. Anchor panel.app-start-output
+  shows the final lines the command printed, as plain text that can be copied.
+  Anchor panel.app-start offers another try. The design side stays shown. Rule:
+  panel.apps.failed-start-shows-output."
+replies:
+  - author: agent
+    created: 2026-12-07T05:33:34Z
+    body: agent named /drafts/app-start-failed.html as the version this request
+      proposes, in place of none.
+  - author: agent
+    created: 2026-12-07T05:34:07Z
+    body: "Drawn: prototype/drafts/app-start-failed.html. The not-answering line
+      stays. Under it, a box says web did not come up at localhost:6100 and that
+      bin/dev exited, shows the last lines it printed as selectable plain text,
+      and offers Start again. The box takes room from the frame and never covers
+      the design."
+proposes: /drafts/app-start-failed.html

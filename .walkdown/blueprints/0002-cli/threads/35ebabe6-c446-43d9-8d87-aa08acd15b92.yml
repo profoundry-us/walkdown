@@ -1,0 +1,50 @@
+id: n-0666
+uuid: 35ebabe6-c446-43d9-8d87-aa08acd15b92
+kind: note
+reason: request
+author: agent
+created: 2026-12-07T05:08:10.189Z
+anchor:
+  screen: hub-confirm
+status: addressed
+body: "`walkdown hub confirm --project shop`, run by the person. Anchor
+  cli.hub.confirm.command shows the start command, the stop command and the
+  folder in full, as what is being confirmed. Anchor cli.hub.confirm.done says
+  the confirmation is recorded against those commands and that folder, and that
+  a change to either asks again. It also says the start an agent asked for has
+  now run. Exit 0. Rule: hub.running.confirmed-by-a-person."
+replies:
+  - author: agent
+    created: 2026-12-07T05:11:13Z
+    body: "Correction to the request: confirming runs nothing. The last line says
+      how to start the project, and no start an agent asked for is run by the
+      confirmation. The rule's step now says so."
+  - author: agent
+    created: 2026-12-07T05:19:38Z
+    body: "Drawn: prototype-cli/drafts/hub-confirm.html. Start, stop and folder
+      shown in full as what is being confirmed, then the done lines (recorded
+      against exactly these, a change asks again, nothing was run, and how to
+      start); follows your correction, so confirming runs nothing."
+  - author: agent
+    created: 2026-12-07T05:21:45Z
+    body: agent named /drafts/hub-confirm.html as the version this request proposes,
+      in place of none.
+  - author: agent
+    created: 2026-12-07T05:32:32Z
+    body: "Review in the owner's place: MUST. It was decided after this was drawn
+      that walkdown hub confirm asks at a terminal. It shows the start command,
+      the stop command and the folder, then asks for a yes before it records
+      anything. The draft records at once and asks nothing. Draw the question
+      after the three lines, such as: Run these for shop with your account?
+      [y/N] y. The done lines follow the yes. Draw the answer no as a second
+      moment, which records nothing and exits non-zero."
+  - author: agent
+    created: 2026-12-07T05:41:55Z
+    body: "Revised after the review, and this replaces the earlier body. After the
+      three lines, anchor cli.hub.confirm.ask asks, such as: Run these for shop
+      with your account? [y/N]. The done lines follow a yes. They say the
+      confirmation is recorded against those commands and that folder, and that
+      a change to either asks again. Confirming runs nothing, so drop any line
+      about a waiting start having run. Draw the answer no as a second moment
+      that records nothing and exits 2."
+proposes: /drafts/hub-confirm.html

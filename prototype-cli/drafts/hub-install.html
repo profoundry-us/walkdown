@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- DESIGN DRAFT: hub-install -->
+<!-- Drawn by the design agent for request n-0672. Not yet accepted. -->
+<!-- Intent: walkdown hub install on macOS registers the hub with launchd so it starts at login, names the walkdown it will run by path and version as this machine's walkdown, and says how to take it out; the same command run again says it is already installed. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>walkdown hub install has the system start the hub at login</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #14161a; }
+  .term { box-sizing: border-box; min-height: 100%; padding: 18px 22px 28px;
+    font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #d7dae0; tab-size: 12; }
+  .term-bar { display: flex; align-items: center; gap: 7px; margin: 0 0 14px; color: #7d8590; font-size: 11.5px; }
+  .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3f47; display: inline-block; }
+  .term-bar span { margin-left: 8px; }
+  .ln { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.55em; }
+  .prompt { color: #8fbcff; }
+  .prompt b { color: #7d8590; font-weight: 400; }
+  .dim { color: #7d8590; }
+  .head { color: #e8eaee; }
+  .warn { color: #e6c07b; }
+  .out { color: #aab0ba; border-left: 2px solid #3a3f47; padding-left: 10px; margin: 2px 0 2px 2px; }
+  .exit { margin-top: 10px; color: #7d8590; }
+  .exit.bad { color: #f0a36b; }
+  [data-testid] { border-radius: 3px; }
+</style>
+</head>
+<body>
+  <div class="term">
+    <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub install</div>
+    <div data-testid="cli.hub.install.registered">
+      <div class="ln">The hub is registered with launchd and starts whenever you log in.</div>
+      <div class="ln">It will run this machine's walkdown:</div>
+      <div class="ln">  /opt/homebrew/lib/node_modules/walkdown/bin/walkdown.js  (version 0.5.0)</div>
+      <div class="ln">Registered in ~/Library/LaunchAgents/dev.walkdown.hub.plist</div>
+    </div>
+    <div class="ln">To start it now without logging out: walkdown serve</div>
+    <div class="ln">To take it out: walkdown hub uninstall</div>
+    <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
+    <div class="ln"></div>
+    <div class="ln"><span class="dim"># For comparison: run again</span></div>
+    <div class="ln prompt"><b>~/code/shop $</b> walkdown hub install</div>
+    <div class="ln">The hub is already installed. It runs the same walkdown (version 0.5.0). Nothing changed.</div>
+    <div class="ln exit">[exit 0]</div>
+  </div>
+</body>
+</html>
