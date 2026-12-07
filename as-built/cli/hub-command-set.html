@@ -53,42 +53,38 @@
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub command set --project shop --start bin/dev --stop "bin/dev stop" --in .</div>
       <div class="ln">Recorded for shop on this machine. Nothing was run.</div>
       <div data-testid="cli.hub.command">
-      <div class="ln">    start       bin/dev</div>
-      <div class="ln">    stop        bin/dev stop</div>
-      <div class="ln">    in          ~/code/shop</div>
+      <div class="ln">  start       bin/dev</div>
+      <div class="ln">  stop        bin/dev stop</div>
+      <div class="ln">  in          ~/code/shop</div>
       </div>
       <div class="ln">Each command runs in the folder it is given.</div>
       <div data-testid="cli.hub.command.waits">
-      <div class="ln">  walkdown will not run these until a person confirms them. They run with that person's whole account.</div>
-      <div class="ln">  Any change to a command or the folder waits to be confirmed again.</div>
+      <div class="ln">walkdown will not run these until a person confirms them. They run with that person's whole account.</div>
+      <div class="ln">Any change to a command or the folder waits to be confirmed again.</div>
       <div class="ln">  At a terminal:  walkdown hub confirm --project shop</div>
       <div class="ln">  On the hub's page:  http://hub.walkdown.localhost:4700/hub/</div>
       </div>
       <div class="ln exit">[exit 0]</div>
       <div class="ln prompt"><b>~/code/shop $</b> walkdown hub command set --project shop --stop "bin/dev down"</div>
       <div class="ln">Recorded for shop on this machine. Nothing was run.</div>
-      <div class="ln">    start       bin/dev</div>
-      <div class="ln">    stop        bin/dev down</div>
-      <div class="ln">    in          ~/code/shop</div>
-      <div class="ln">Each command runs in the folder it is given.</div>
-      <div class="ln">  walkdown will not run these until a person confirms them. They run with that person's whole account.</div>
-      <div class="ln">  Any change to a command or the folder waits to be confirmed again.</div>
-      <div class="ln">  At a terminal:  walkdown hub confirm --project shop</div>
-      <div class="ln">  On the hub's page:  http://hub.walkdown.localhost:4700/hub/</div>
+      <div class="ln">  start       bin/dev</div>
+      <div class="ln">  stop        bin/dev down</div>
+      <div class="ln">  in          ~/code/shop</div>
+      <div class="ln">The commands wait to be confirmed again: walkdown hub confirm --project shop</div>
       <div class="ln exit">[exit 0]</div>
       <div class="ln prompt"><b>~/code/shop $</b> walkdown hub command set --project shop --start "foreman start"</div>
       <div class="ln">Recorded for shop on this machine. Nothing was run.</div>
-      <div class="ln">    start       foreman start</div>
-      <div class="ln">    in          ~/code/shop</div>
-      <div class="ln">Each command runs in the folder it is given.</div>
-      <div class="ln">The start command is replaced, and so is the stop command `bin/dev down`, which was written for the old one. Set a stop command again if shop needs one.</div>
-      <div class="ln">  walkdown will not run these until a person confirms them. They run with that person's whole account.</div>
-      <div class="ln">  Any change to a command or the folder waits to be confirmed again.</div>
-      <div class="ln">  At a terminal:  walkdown hub confirm --project shop</div>
-      <div class="ln">  On the hub's page:  http://hub.walkdown.localhost:4700/hub/</div>
+      <div class="ln">  start       foreman start</div>
+      <div class="ln">  in          ~/code/shop</div>
+      <div class="ln">The stop command bin/dev down was removed, because it went with the old start command.</div>
+      <div class="ln">The start command waits to be confirmed again: walkdown hub confirm --project shop</div>
     <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
   </div>
   <div class="as-built-ring"></div>
   <div class="as-built-label">As-built</div>
+  <details class="as-built-notes" open><summary>Redlines</summary><ul>
+    <li>The scenario runs a middle command the draft does not draw, <code>--stop "bin/dev down"</code> alone, which sets up the draft's second moment. It prints the recorded commands and "The commands wait to be confirmed again: walkdown hub confirm --project shop".</li>
+    <li>The first command is typed <code>--start bin/dev --stop "bin/dev stop" --in .</code>, where the draft types the start quoted and <code>--in ~/code/shop</code>.</li>
+  </ul></details>
 </body>
 </html>

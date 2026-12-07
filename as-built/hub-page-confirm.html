@@ -1,0 +1,638 @@
+<!doctype html>
+<!--
+  AS-BUILT: the hub page, confirming commands
+
+  A drawing of the machine hub's own page as it was actually built - its
+  markup and stylesheet, captured from a serve over the example machine by
+  tools/as-built.mjs on 2026-12-07 and kept by hand since (ADR 0007). It is
+  neither the design (prototype/drafts/hub-page-confirm.html, which stays as it was
+  drawn) nor the build (lib/hub/page/, served at
+  http://hub.walkdown.localhost:4700/hub/). It exists so the App side of the
+  fade has something true to show.
+
+  Nothing here is evidence. A verdict given against this page is a verdict
+  about a drawing of the build.
+-->
+<html lang="en"> 
+  <head> 
+    <meta charset="utf-8"> 
+    <title>As-built &mdash; walkdown the hub page, confirming commands</title> 
+    <style>/*
+ * The machine hub's page. Self-contained: walkdown's wireframe values, copied
+ * from the drafts (prototype/drafts/hub-page.html), because this page is the
+ * hub's own and not the panel, and lib/hub/ imports nothing from walkdown.
+ */
+:root {
+  color-scheme: light;
+  --b1: oklch(100% 0 0);
+  --b2: oklch(97% 0 0);
+  --b3: oklch(94% 0 0);
+  --ink: oklch(20% 0 0);
+  --line: color-mix(in oklab, var(--ink) 25%, transparent);
+  --neutral: oklch(87% 0 0);
+  --neutral-ink: oklch(26% 0 0);
+  --up: oklch(43% 0.095 166.913);
+  --warn: oklch(47% 0.137 46.201);
+  --sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial,
+    sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  margin: 0;
+}
+body {
+  background: var(--b2);
+  color: var(--ink);
+  font: 14px / 1.45 var(--sans);
+}
+code,
+.mono {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 0.2rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  background: var(--b1);
+  border-bottom: 1px dashed var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+header .name {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+header .where {
+  font-size: 12px;
+  opacity: 0.6;
+}
+.live {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  opacity: 0.75;
+}
+.live i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--up);
+}
+.live.is-stale i {
+  background: var(--warn);
+}
+.live.is-paused i {
+  background: transparent;
+  border: 1.5px solid color-mix(in oklab, var(--ink) 35%, transparent);
+}
+
+main {
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.lede {
+  font-size: 13px;
+  margin: 0;
+  opacity: 0.8;
+}
+.projects {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card {
+  background: var(--b1);
+  border: 1.5px dashed var(--line);
+  border-radius: 0.25rem;
+  padding: 0.75rem 0.9rem;
+  /* A card opened by its address starts below the header, never under it. */
+  scroll-margin-top: 3rem;
+}
+.card.is-target {
+  border-color: var(--ink);
+  border-style: solid;
+}
+.kicker {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.55;
+  margin: 0 0 0.4rem;
+}
+.kicker-out {
+  margin: 0.25rem 0 -0.5rem;
+}
+.sub {
+  font-size: 11.5px;
+  opacity: 0.7;
+}
+.calm {
+  font-size: 12.5px;
+  opacity: 0.7;
+  margin: 0;
+}
+.intro {
+  margin: 0 0 0.4rem;
+}
+
+.warnings {
+  border-color: color-mix(in oklab, var(--warn) 60%, transparent);
+  background: color-mix(in oklab, var(--warn) 7%, var(--b1));
+}
+.warning {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 13px;
+}
+.warning + .warning {
+  margin-top: 0.35rem;
+}
+.warning .mark {
+  color: var(--warn);
+  font-weight: 700;
+  flex: none;
+}
+.warning p {
+  margin: 0;
+}
+
+.project-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.35rem;
+}
+.project-head .pname {
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.project-head .folder {
+  overflow-wrap: anywhere;
+}
+.project-head .range {
+  margin-left: auto;
+  font-size: 12.5px;
+}
+.project-head .state {
+  font-size: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th {
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.6;
+  padding: 0.2rem 0.5rem 0.2rem 0;
+}
+td {
+  padding: 0.3rem 0.5rem 0.3rem 0;
+  border-top: 1px dashed var(--b3);
+  vertical-align: baseline;
+  overflow-wrap: anywhere;
+}
+.who {
+  width: 9rem;
+}
+.port {
+  width: 4.5rem;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.now {
+  width: 15rem;
+}
+td.detail {
+  opacity: 0.8;
+  font-size: 12.5px;
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.state i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+.state code {
+  font-size: 11.5px;
+}
+.is-up i {
+  background: var(--up);
+}
+.is-up {
+  color: var(--up);
+  font-weight: 600;
+}
+.is-used i {
+  background: color-mix(in oklab, var(--ink) 70%, transparent);
+}
+.is-quiet i {
+  background: transparent;
+  border: 1.5px solid color-mix(in oklab, var(--ink) 35%, transparent);
+}
+.is-quiet {
+  opacity: 0.8;
+}
+
+.foot {
+  margin-top: 0.5rem;
+  font-size: 12px;
+  opacity: 0.75;
+}
+.foot p {
+  margin: 0.15rem 0;
+}
+
+details summary {
+  cursor: pointer;
+  margin-top: 0.5rem;
+  font-size: 12.5px;
+  list-style: none;
+}
+details summary::-webkit-details-marker {
+  display: none;
+}
+details summary .open {
+  text-decoration: underline dashed;
+  text-underline-offset: 2px;
+  font-weight: 600;
+  margin-left: 0.35rem;
+}
+details[open] summary .open::after {
+  content: " (close it)";
+  font-weight: 400;
+}
+details table {
+  margin-top: 0.4rem;
+}
+
+.no-command {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--line);
+  font-size: 12.5px;
+}
+.no-command code,
+.calm code,
+.cmd-state code,
+.legend code {
+  background: var(--b2);
+  padding: 1px 4px;
+  border-radius: 0.2rem;
+  overflow-wrap: anywhere;
+}
+
+.legend {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.legend p {
+  margin: 0.15rem 0;
+}
+
+.commands {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--line);
+  font-size: 13px;
+}
+.commands.needs-you .cmd-state b {
+  color: var(--warn);
+}
+.cmd-state {
+  margin: 0 0 0.4rem;
+}
+.cmd-state.done b {
+  color: var(--up);
+}
+.cmd-grid {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 0.25rem 0.5rem;
+  align-items: baseline;
+}
+.cmd-grid + .cmd-grid {
+  margin-top: 0.25rem;
+}
+.cmd-label {
+  font-size: 11.5px;
+  opacity: 0.7;
+}
+.cmd-cell {
+  min-width: 0;
+}
+code.cmd {
+  display: block;
+  background: var(--b2);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+code.cmd.is-new {
+  background: color-mix(in oklab, var(--warn) 20%, var(--b1));
+}
+.cmd-none {
+  font-size: 12px;
+  opacity: 0.7;
+}
+.was {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 11.5px;
+  opacity: 0.75;
+}
+.was code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+  flex-wrap: wrap;
+}
+.btn {
+  font: 600 12px / 1.3 var(--sans);
+  min-height: 1.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--b1);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: left;
+  max-width: 100%;
+}
+.btn-neutral {
+  background: var(--neutral);
+  color: var(--neutral-ink);
+  border-color: transparent;
+}
+.btn code {
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+.commands.failed .cmd-state {
+  color: var(--warn);
+}
+.commands.failed .cmd-state code {
+  color: var(--ink);
+}
+.output {
+  margin: 0.4rem 0 0;
+  padding: 0.4rem 0.6rem;
+  max-height: 9rem;
+  overflow: auto;
+  border-radius: 0.25rem;
+  background: var(--b2);
+  font: 11.5px / 1.5 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.steady {
+  margin: 0.5rem 0 0;
+}
+.said {
+  margin: 0.4rem 0 0;
+  font-size: 12.5px;
+}</style> 
+    <style>
+  /* The as-built's own marks. Baked into the page rather than injected by the
+     server, because this is a file somebody keeps - not a trick. The ring
+     stands 4px in with its own corner: flush, it was a square inside the
+     frame's rounded clip, cut through at every corner (Topher, 2026-09-18). */
+  .as-built-ring { position: fixed; inset: 4px; z-index: 10; pointer-events: none;
+    border: 2px solid oklch(72% 0.17 25); border-radius: 10px; }
+  .as-built-label { position: fixed; left: 0; bottom: 0; z-index: 11; pointer-events: none;
+    padding: 3px 10px; font: 700 10.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: .08em; text-transform: uppercase; color: oklch(22% 0.045 25);
+    background: oklch(72% 0.17 25); border-top-right-radius: 6px; }
+  .as-built-notes { position: fixed; left: 12px; bottom: 34px; z-index: 11; width: 320px; max-height: 60vh; overflow-y: auto;
+    padding: 10px 12px; border: 1px dashed oklch(72% 0.17 25); border-radius: 6px;
+    background: oklch(26% 0.042 25 / .96); color: oklch(93% 0.015 40); font-size: 11.5px; line-height: 1.5; }
+  .as-built-notes summary { cursor: pointer; font-weight: 700; color: oklch(78% 0.15 30); letter-spacing: .04em; }
+  .as-built-notes ul { margin: 6px 0 0; padding-left: 16px; }
+  .as-built-notes li { margin: 4px 0; }
+  .as-built-notes li + li { border-top: 1px dotted oklch(41% 0.05 25); padding-top: 4px; }
+</style> 
+  </head> 
+  <body> 
+    <header> <span class="name">walkdown</span> <span class="where" data-part="where">hub · this machine · hub.walkdown.localhost:4700</span> <span class="live" data-part="live" title="Every few seconds while this page is shown, it checks which ports answer. It never changes a command's text without saying so."> <i></i><span data-part="live-text">Kept current. Checked 2s ago.</span></span> </header> 
+    <main> 
+      <p class="lede">Every port walkdown knows of on this machine, whose it is, and whether it is in use now.
+      The same list as <code>walkdown hub ports</code>.</p> 
+      <section class="card" data-part="warnings" aria-label="Warnings" data-sig="[]">
+        <p class="calm">No warnings. No two ranges overlap, and no app's port lies in another project's range.</p>
+      </section> 
+      <section class="card" data-part="hub" aria-label="This hub" data-sig="{&quot;first&quot;:4700,&quot;last&quot;:4799,&quot;port&quot;:4700,&quot;program&quot;:&quot;node&quot;,&quot;named&quot;:true}">
+        <div class="project-head"><span class="pname">hub</span><span class="sub">walkdown's own. No project's range may hold these ports.</span><span class="range mono">4700 to 4799</span></div>
+        <table>
+          <tr><td class="who">this hub</td><td class="port">4700</td><td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>node</code></span></td><td class="detail">This page</td></tr>
+        </table>
+      </section> 
+      <p class="kicker kicker-out">Projects</p> 
+      <div class="projects" data-part="projects">
+        <section class="card is-target" id="shop" aria-label="shop" data-project="shop" data-sig="{&quot;name&quot;:&quot;shop&quot;,&quot;folder&quot;:&quot;~/code/shop&quot;,&quot;range&quot;:{&quot;first&quot;:6100,&quot;last&quot;:6199},&quot;head&quot;:&quot;api not answering&quot;,&quot;up&quot;:false,&quot;startedHere&quot;:false,&quot;since&quot;:null,&quot;apps&quot;:[{&quot;name&quot;:&quot;web&quot;,&quot;port&quot;:6100,&quot;up&quot;:true,&quot;own&quot;:false,&quot;outside&quot;:false},{&quot;name&quot;:&quot;api&quot;,&quot;port&quot;:6101,&quot;up&quot;:false,&quot;own&quot;:false,&quot;outside&quot;:false},{&quot;name&quot;:&quot;db&quot;,&quot;port&quot;:5432,&quot;up&quot;:true,&quot;own&quot;:true,&quot;outside&quot;:true}],&quot;confirmed&quot;:false,&quot;shown&quot;:{&quot;start&quot;:&quot;bin/dev&quot;,&quot;stop&quot;:&quot;bin/dev stop&quot;,&quot;in&quot;:&quot;~/code/shop&quot;},&quot;was&quot;:null,&quot;held&quot;:false,&quot;phase&quot;:&quot;idle&quot;,&quot;said&quot;:null,&quot;output&quot;:null,&quot;failure&quot;:null,&quot;confirmedHere&quot;:false}">
+          <div class="project-head" data-testid="hub.project"><span class="pname">shop</span><span class="mono sub folder" title="~/code/shop">~/code/shop</span><span class="state is-quiet"><i></i>api not answering</span><span class="range mono" data-testid="hub.range">6100 to 6199</span></div>
+          <table>
+            <tr><th class="who">App</th><th class="port">Port</th><th class="now">Now</th><th class="">Detail</th></tr>
+            <tr data-testid="hub.app"><td class="who">web</td><td class="port">6100</td><td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">Not started by walkdown</td></tr>
+            <tr data-testid="hub.app"><td class="who">api</td><td class="port">6101</td><td class="now"><span class="state is-quiet"><i></i>not answering</span></td><td class="detail"></td></tr>
+            <tr data-testid="hub.app"><td class="who">db</td><td class="port">5432</td><td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">Its own port, outside the range. Not started by walkdown</td></tr>
+          </table>
+          <div class="commands needs-you">
+            <p class="cmd-state"><b>Not confirmed.</b> walkdown runs these with your whole account. Read them in full before you confirm.</p>
+            <div class="cmd-grid" data-testid="hub.command"><span class="cmd-label">Start</span>
+              <div class="cmd-cell"><code class="cmd">bin/dev</code></div><span class="cmd-label">Stop</span>
+              <div class="cmd-cell"><code class="cmd">bin/dev stop</code></div>
+            </div>
+            <div class="cmd-grid" data-testid="hub.command-folder"><span class="cmd-label">In</span>
+              <div class="cmd-cell"><code class="cmd" title="~/code/shop">~/code/shop</code></div>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-neutral" data-testid="hub.confirm" data-key="shop:confirm" title="Confirms exactly the commands and folder shown above">Confirm these commands</button><span class="sub">Confirming starts nothing. A change to either command or the folder asks again.</span></div>
+            <p class="steady"><span class="sub">The text above does not change by itself. If a command changes while this page is open, the page says so and shows the new text beside what it was.</span></p>
+          </div>
+        </section>
+        <section class="card" id="blog" aria-label="blog" data-project="blog" data-sig="{&quot;name&quot;:&quot;blog&quot;,&quot;folder&quot;:&quot;~/code/blog&quot;,&quot;range&quot;:{&quot;first&quot;:6200,&quot;last&quot;:6299},&quot;head&quot;:null,&quot;up&quot;:false,&quot;startedHere&quot;:false,&quot;since&quot;:null,&quot;apps&quot;:[],&quot;confirmed&quot;:false,&quot;shown&quot;:null,&quot;was&quot;:null,&quot;held&quot;:false,&quot;phase&quot;:&quot;idle&quot;,&quot;said&quot;:null,&quot;output&quot;:null,&quot;failure&quot;:null,&quot;confirmedHere&quot;:false}">
+          <div class="project-head" data-testid="hub.project"><span class="pname">blog</span><span class="mono sub folder" title="~/code/blog">~/code/blog</span><span class="range mono" data-testid="hub.range">6200 to 6299</span></div>
+          <p class="calm">No apps yet. Give it one with <code>walkdown hub app add --project blog --name web --place 0</code></p>
+          <div class="no-command">No start command on this machine, so there is nothing to confirm or start. Give it one with <code>walkdown hub command set --project blog --start "&lt;command&gt;"</code></div>
+        </section>
+      </div> 
+      <section class="card" data-part="pool" data-testid="hub.pool" aria-label="Pool ports held by worktrees" data-sig="{&quot;claims&quot;:[{&quot;project&quot;:&quot;shop&quot;,&quot;app&quot;:&quot;web&quot;,&quot;port&quot;:6102,&quot;state&quot;:&quot;in use&quot;,&quot;program&quot;:&quot;node&quot;,&quot;usedBy&quot;:&quot;node&quot;,&quot;holder&quot;:&quot;~/code/shop-search&quot;},{&quot;project&quot;:&quot;shop&quot;,&quot;app&quot;:&quot;web&quot;,&quot;port&quot;:6104,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;holder&quot;:&quot;~/code/shop-login&quot;},{&quot;project&quot;:&quot;shop&quot;,&quot;app&quot;:&quot;api&quot;,&quot;port&quot;:6105,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;holder&quot;:&quot;~/code/shop-login&quot;}],&quot;free&quot;:&quot;Free to give out: shop 93 of 98 and blog 100 of 100.&quot;}">
+        <p class="kicker">Pool ports held by worktrees</p>
+        <p class="sub intro">The rest of each range, given to worktrees one port per app, and given back when the worktree is gone.</p>
+        <table>
+          <tr><th class="who">Taken for</th><th class="port">Port</th><th class="now">Now</th><th class="">Held by</th></tr>
+          <tr><td class="who">shop · web</td><td class="port">6102</td><td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>node</code></span></td><td class="detail"><span class="mono" title="~/code/shop-search">~/code/shop-search</span></td></tr>
+          <tr><td class="who">shop · web</td><td class="port">6104</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"><span class="mono" title="~/code/shop-login">~/code/shop-login</span></td></tr>
+          <tr><td class="who">shop · api</td><td class="port">6105</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"><span class="mono" title="~/code/shop-login">~/code/shop-login</span></td></tr>
+        </table>
+        <div class="foot">
+          <p>Free to give out: shop 93 of 98 and blog 100 of 100.</p>
+        </div>
+      </section> 
+      <section class="card" data-part="nobody" aria-label="In use, held by nobody" data-sig="[{&quot;project&quot;:&quot;shop&quot;,&quot;port&quot;:6103,&quot;state&quot;:&quot;in use&quot;,&quot;program&quot;:&quot;node&quot;,&quot;usedBy&quot;:&quot;node&quot;},{&quot;project&quot;:&quot;shop&quot;,&quot;port&quot;:6107,&quot;state&quot;:&quot;in use&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:&quot;unknown program&quot;}]">
+        <p class="kicker">In use, held by nobody</p>
+        <table>
+          <tr><th class="who">In the range of</th><th class="port">Port</th><th class="now">Now</th><th class="">Detail</th></tr>
+          <tr><td class="who">shop</td><td class="port">6103</td><td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>node</code></span></td><td class="detail">A program is using it, so it is passed over when ports are given out. Not started by walkdown.</td></tr>
+          <tr><td class="who">shop</td><td class="port">6107</td><td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by unknown program</span></td><td class="detail">A program is using it, so it is passed over when ports are given out.</td></tr>
+        </table>
+      </section> 
+      <section class="card" data-part="standard" data-testid="hub.standard" aria-label="Standard ports" data-sig="{&quot;shown&quot;:[{&quot;port&quot;:5432,&quot;use&quot;:&quot;PostgreSQL&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;in use&quot;,&quot;program&quot;:&quot;postgres&quot;,&quot;usedBy&quot;:&quot;postgres&quot;,&quot;declaredBy&quot;:[{&quot;project&quot;:&quot;shop&quot;,&quot;app&quot;:&quot;db&quot;}]},{&quot;port&quot;:6379,&quot;use&quot;:&quot;Redis&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;in use&quot;,&quot;program&quot;:&quot;redis&quot;,&quot;usedBy&quot;:&quot;redis&quot;,&quot;declaredBy&quot;:[]}],&quot;rest&quot;:[{&quot;port&quot;:1025,&quot;use&quot;:&quot;MailHog and Mailpit, catching mail sent by an app&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:1234,&quot;use&quot;:&quot;LM Studio local server&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:1313,&quot;use&quot;:&quot;Hugo dev server&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:1433,&quot;use&quot;:&quot;Microsoft SQL Server&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:1521,&quot;use&quot;:&quot;Oracle database listener&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:2181,&quot;use&quot;:&quot;Apache ZooKeeper&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:3000,&quot;use&quot;:&quot;Rails, Express, Next.js, Create React App and Grafana&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:3001,&quot;use&quot;:&quot;second dev server next to one on 3000&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:3100,&quot;use&quot;:&quot;Grafana Loki&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:3306,&quot;use&quot;:&quot;MySQL and MariaDB&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:3333,&quot;use&quot;:&quot;AdonisJS dev server&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:4000,&quot;use&quot;:&quot;Phoenix and Jekyll dev servers&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:4173,&quot;use&quot;:&quot;Vite preview of a production build&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:4200,&quot;use&quot;:&quot;Angular dev server&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:4317,&quot;use&quot;:&quot;OpenTelemetry collector over gRPC&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:4318,&quot;use&quot;:&quot;OpenTelemetry collector over HTTP&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:4321,&quot;use&quot;:&quot;Astro dev server&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:4444,&quot;use&quot;:&quot;Selenium server&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:4566,&quot;use&quot;:&quot;LocalStack, a local copy of AWS services&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:5000,&quot;use&quot;:&quot;Flask dev server, and AirPlay Receiver on macOS&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:5173,&quot;use&quot;:&quot;Vite dev server&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:5174,&quot;use&quot;:&quot;second Vite dev server&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:5555,&quot;use&quot;:&quot;Prisma Studio&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:5601,&quot;use&quot;:&quot;Kibana&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:5672,&quot;use&quot;:&quot;RabbitMQ&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:5678,&quot;use&quot;:&quot;n8n&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:5984,&quot;use&quot;:&quot;Apache CouchDB&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:6006,&quot;use&quot;:&quot;Storybook&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:6333,&quot;use&quot;:&quot;Qdrant vector database&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:7000,&quot;use&quot;:&quot;AirPlay Receiver on macOS&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:7474,&quot;use&quot;:&quot;Neo4j browser&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:7687,&quot;use&quot;:&quot;Neo4j Bolt connections&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:7860,&quot;use&quot;:&quot;Gradio&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:8000,&quot;use&quot;:&quot;Django and Python http.server&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:8025,&quot;use&quot;:&quot;MailHog and Mailpit, the page showing caught mail&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:8080,&quot;use&quot;:&quot;the usual second web server: Tomcat, Jenkins, proxies&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:8081,&quot;use&quot;:&quot;Metro bundler for React Native, and a second web server&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:8086,&quot;use&quot;:&quot;InfluxDB&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:8123,&quot;use&quot;:&quot;ClickHouse over HTTP&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:8200,&quot;use&quot;:&quot;HashiCorp Vault&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:8443,&quot;use&quot;:&quot;the usual second HTTPS server&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:8500,&quot;use&quot;:&quot;HashiCorp Consul&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:8501,&quot;use&quot;:&quot;Streamlit&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:8529,&quot;use&quot;:&quot;ArangoDB&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:8787,&quot;use&quot;:&quot;Cloudflare Wrangler dev server&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:8888,&quot;use&quot;:&quot;Jupyter&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:9000,&quot;use&quot;:&quot;MinIO storage, and PHP-FPM&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:9001,&quot;use&quot;:&quot;MinIO console&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:9042,&quot;use&quot;:&quot;Apache Cassandra&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:9090,&quot;use&quot;:&quot;Prometheus&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:9092,&quot;use&quot;:&quot;Apache Kafka&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:9200,&quot;use&quot;:&quot;Elasticsearch over HTTP&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:9222,&quot;use&quot;:&quot;Chrome remote debugging&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:9229,&quot;use&quot;:&quot;Node.js inspector&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:9300,&quot;use&quot;:&quot;Elasticsearch between nodes&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:11211,&quot;use&quot;:&quot;Memcached&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:11434,&quot;use&quot;:&quot;Ollama&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:15672,&quot;use&quot;:&quot;RabbitMQ management page&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:16686,&quot;use&quot;:&quot;Jaeger page&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:24678,&quot;use&quot;:&quot;Vite hot reload connection&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:26257,&quot;use&quot;:&quot;CockroachDB&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:27017,&quot;use&quot;:&quot;MongoDB&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]},{&quot;port&quot;:35729,&quot;use&quot;:&quot;LiveReload&quot;,&quot;from&quot;:&quot;walkdown&quot;,&quot;state&quot;:&quot;free&quot;,&quot;program&quot;:null,&quot;usedBy&quot;:null,&quot;declaredBy&quot;:[]}],&quot;count&quot;:63}">
+        <p class="kicker">Standard ports</p>
+        <p class="sub intro">Ports common tools use by default. walkdown never gives one out of a pool, and never suggests a range that holds one.</p>
+        <table>
+          <tr><th class="who">Usually for</th><th class="port">Port</th><th class="now">Now</th><th class="">Detail</th></tr>
+          <tr><td class="who">PostgreSQL</td><td class="port">5432</td><td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>postgres</code></span></td><td class="detail">Declared as shop's db</td></tr>
+          <tr><td class="who">Redis</td><td class="port">6379</td><td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>redis</code></span></td><td class="detail"></td></tr>
+        </table>
+        <details data-key="standard-rest">
+          <summary>63 other standard ports are free.<span class="open">Open the full list</span></summary>
+          <table>
+            <tr><td class="who">MailHog and Mailpit, catching mail sent by an app</td><td class="port">1025</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">LM Studio local server</td><td class="port">1234</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Hugo dev server</td><td class="port">1313</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Microsoft SQL Server</td><td class="port">1433</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Oracle database listener</td><td class="port">1521</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Apache ZooKeeper</td><td class="port">2181</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Rails, Express, Next.js, Create React App and Grafana</td><td class="port">3000</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">second dev server next to one on 3000</td><td class="port">3001</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Grafana Loki</td><td class="port">3100</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">MySQL and MariaDB</td><td class="port">3306</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">AdonisJS dev server</td><td class="port">3333</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Phoenix and Jekyll dev servers</td><td class="port">4000</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Vite preview of a production build</td><td class="port">4173</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Angular dev server</td><td class="port">4200</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">OpenTelemetry collector over gRPC</td><td class="port">4317</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">OpenTelemetry collector over HTTP</td><td class="port">4318</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Astro dev server</td><td class="port">4321</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Selenium server</td><td class="port">4444</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">LocalStack, a local copy of AWS services</td><td class="port">4566</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Flask dev server, and AirPlay Receiver on macOS</td><td class="port">5000</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Vite dev server</td><td class="port">5173</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">second Vite dev server</td><td class="port">5174</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Prisma Studio</td><td class="port">5555</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Kibana</td><td class="port">5601</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">RabbitMQ</td><td class="port">5672</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">n8n</td><td class="port">5678</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Apache CouchDB</td><td class="port">5984</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Storybook</td><td class="port">6006</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Qdrant vector database</td><td class="port">6333</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">AirPlay Receiver on macOS</td><td class="port">7000</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Neo4j browser</td><td class="port">7474</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Neo4j Bolt connections</td><td class="port">7687</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Gradio</td><td class="port">7860</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Django and Python http.server</td><td class="port">8000</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">MailHog and Mailpit, the page showing caught mail</td><td class="port">8025</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">the usual second web server: Tomcat, Jenkins, proxies</td><td class="port">8080</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Metro bundler for React Native, and a second web server</td><td class="port">8081</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">InfluxDB</td><td class="port">8086</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">ClickHouse over HTTP</td><td class="port">8123</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">HashiCorp Vault</td><td class="port">8200</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">the usual second HTTPS server</td><td class="port">8443</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">HashiCorp Consul</td><td class="port">8500</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Streamlit</td><td class="port">8501</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">ArangoDB</td><td class="port">8529</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Cloudflare Wrangler dev server</td><td class="port">8787</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Jupyter</td><td class="port">8888</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">MinIO storage, and PHP-FPM</td><td class="port">9000</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">MinIO console</td><td class="port">9001</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Apache Cassandra</td><td class="port">9042</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Prometheus</td><td class="port">9090</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Apache Kafka</td><td class="port">9092</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Elasticsearch over HTTP</td><td class="port">9200</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Chrome remote debugging</td><td class="port">9222</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Node.js inspector</td><td class="port">9229</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Elasticsearch between nodes</td><td class="port">9300</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Memcached</td><td class="port">11211</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Ollama</td><td class="port">11434</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">RabbitMQ management page</td><td class="port">15672</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Jaeger page</td><td class="port">16686</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">Vite hot reload connection</td><td class="port">24678</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">CockroachDB</td><td class="port">26257</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">MongoDB</td><td class="port">27017</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+            <tr><td class="who">LiveReload</td><td class="port">35729</td><td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
+          </table>
+        </details>
+      </section> 
+      <div class="legend" data-part="legend"> 
+        <p><b>up</b>: the app answers at its port, whoever started it. <b>not answering</b>: it does not.
+        A project reads up once each of its apps answers.</p> 
+        <p><b>in use</b>: a program is on the port now, named where the system says, and otherwise <b>unknown program</b>.
+        <b>free</b>: nothing is on it.</p> 
+        <p data-part="stray" hidden="">
+        </p> 
+        <p>The same list as data: <code>walkdown hub ports --json</code></p> 
+      </div> 
+    </main> 
+    <div class="as-built-ring" aria-hidden="true">
+    </div> 
+    <div class="as-built-label" aria-hidden="true">as-built &mdash; a drawing of the build, redlined after the fact</div> 
+    <details class="as-built-notes"> 
+      <summary>Redlines &mdash; where the build left the design</summary> 
+      <ul> 
+        <li>One moment is drawn: shop&rsquo;s commands not yet confirmed, the page opened at <code>#shop</code> (the card the panel&rsquo;s link lands on is outlined). The design&rsquo;s later moments (a command changed, confirmed, starting, up with Stop, a failed start, a plain Stop, no Stop) are built and checked, and not drawn here.</li> 
+        <li>The commands grid stays in every moment. The design hid Start, Stop and In while starting, when up and after a failure; the build keeps them, so the text that ran is always beside the button.</li> 
+        <li>Confirm waits a moment and a half after a command changes, so a press already on its way lands on nothing rather than on text just drawn. The design drew no wait.</li> 
+        <li>A start that fails shows its output only on the page that pressed Start. Opened again, or after a Start pressed in the panel, the page cannot show the failure: the hub keeps no record of a start that has ended.</li> 
+        <li>The pool, held-by-nobody and standard ports sections are drawn as they are built; the design left them to <i>hub-page</i>.</li> 
+        <li>Blog says how to give it apps as well as a start command. The design drew <i>No apps yet.</i> alone.</li> 
+        <li>Drawn over the example machine in a temporary home: its folder stands for the home folder, its ports are put back to the example&rsquo;s (6100, 4700), and db answers through a stand-in while the page is drawn.</li> 
+      </ul> 
+    </details> 
+    <script src="/embed.js" data-walkdown>
+    </script> 
+  </body>
+</html>

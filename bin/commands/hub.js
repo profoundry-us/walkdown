@@ -9,6 +9,7 @@ import { runVerbs } from './hub-run.js';
 import {
   folderTyped,
   guarded,
+  knownProjects,
   listOf,
   numberTyped,
   openHub,
@@ -40,10 +41,18 @@ const json = (data) => console.log(JSON.stringify(data, null, 2));
 
 /** A table row: the name, the port, whether it answers, the program and the rest. */
 function row(indent, name, port, now, program, detail) {
-  const line = `${' '.repeat(indent)}${name.padEnd(12 - (indent - 2))}${String(port).padEnd(7)}${now.padEnd(15)}${(program ?? '-').padEnd(18)}${detail ?? ''}`;
+  const line = `${' '.repeat(indent)}${padName(name, 12 - (indent - 2))}${String(port).padEnd(7)}${now.padEnd(15)}${programCell(program)}${detail ?? ''}`;
   return line.trimEnd();
 }
-const HEADER = dim('  NAME        PORT   NOW            PROGRAM           DETAIL');
+/** A name column, never run into the port after it. */
+const padName = (name, width) => (name.length >= width ? `${name} ` : name.padEnd(width));
+
+/** The program column: sixteen wide, and never run into the column after it. */
+const programCell = (program) => {
+  const text = program ?? '-';
+  return text.length >= 16 ? `${text} ` : text.padEnd(16);
+};
+const HEADER = dim('  NAME        PORT   NOW            PROGRAM         DETAIL');
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const spanText = (r) => `${r.first} to ${r.first + r.size - 1}`;
@@ -102,11 +111,12 @@ async function list(args) {
     return;
   }
   if (!shown.length) {
-    console.log('walkdown hub: no project has a range yet.');
-    console.log('Give one a range, by naming it and the first of its hundred ports:');
-    console.log(`  walkdown hub range set --project <name> --first ${suggestion(hub) ?? '<port>'}`);
-    console.log('');
-    console.log(dim('Every port, and what is using it: walkdown hub ports'));
+    const example = knownProjects(hub)[0];
+    console.log('No project has a range yet.');
+    console.log('Give one a range first, for example:');
+    console.log(
+      `  walkdown hub range set --project ${example ? word(example) : '<name>'} --first ${suggestion(hub) ?? '<port>'}`,
+    );
     return;
   }
   console.log(`walkdown hub: ${plural(shown.length, 'project')} on this machine`);
@@ -153,7 +163,7 @@ const inRange = (range, port) => port >= range.first && port < range.first + ran
 
 /* ----------------------------------------------------------------- ports */
 
-function ports(args) {
+async function ports(args) {
   const { values } = parseArgs({ args, options: { json: { type: 'boolean' } } });
   const hub = openHub();
   const all = hub.ports();
@@ -172,17 +182,22 @@ function ports(args) {
   const standard = rows.filter((r) => r.kind === 'standard' && r.shown);
   const stray = rows.filter((r) => r.kind === 'other' && !r.project).length;
   const port = hubPort();
+  // An app that answers and that walkdown did not start says so, as `walkdown hub` does.
+  const startedHere = new Map();
+  for (const p of projects.filter((x) => x.apps.length))
+    startedHere.set(p.name, !!(await hub.status(p.name))?.startedHere);
 
   console.log('walkdown hub ports: every port walkdown knows of on this machine');
   console.log(HEADER);
-  console.log('  RANGES  a hundred ports each, named by the first');
+  console.log('');
+  console.log('RANGES  a hundred ports each, named by the first');
   console.log(
-    `  ${'walkdown'.padEnd(12)}${`${hubRow.first} to ${hubRow.last}`.padEnd(15)}${"walkdown's own: the hub, its scratch copies and dev servers"}`,
+    `${'walkdown'.padEnd(14)}${`${hubRow.first} to ${hubRow.last}`.padEnd(15)}walkdown's own: the hub, and the servers walkdown starts for itself`,
   );
   const mine = hubRow.listeners.find((l) => l.port === port);
   console.log(
     row(
-      4,
+      2,
       'hub',
       port,
       mine ? 'in use' : 'free',
@@ -191,39 +206,46 @@ function ports(args) {
     ),
   );
   for (const r of ranges) {
-    console.log(`  ${r.project.padEnd(12)}${`${r.first} to ${r.last}`}`);
+    console.log(`${r.project.padEnd(14)}${`${r.first} to ${r.last}`}`);
     const apps = appsOf(r.project);
     for (const a of apps) {
       const own = a.place === null;
-      const detail = own
-        ? `its own port${inRange({ first: r.first, size: 100 }, a.port) ? '' : ', outside the range'}`
-        : '';
-      console.log(row(4, a.app, a.port, a.state, a.listening ? a.usedBy : null, detail));
+      const detail = [
+        own
+          ? `its own port${inRange({ first: r.first, size: 100 }, a.port) ? '' : ', outside the range'}`
+          : '',
+        a.state === 'up' && startedHere.get(r.project) === false ? NOT_BY_US : '',
+      ]
+        .filter(Boolean)
+        .join('; ');
+      console.log(row(2, a.app, a.port, a.state, a.listening ? a.usedBy : null, detail));
     }
     const project = projects.find((p) => p.name === r.project);
-    if (!project.apps.length) console.log('    no apps yet');
+    if (!project.apps.length) console.log('  no apps yet');
   }
   for (const p of projects.filter((x) => !x.range && x.apps.length)) {
-    console.log(`  ${p.name.padEnd(12)}no range yet`);
+    console.log(`${p.name.padEnd(14)}no range yet`);
     for (const a of appsOf(p.name))
-      console.log(row(4, a.app, a.port, a.state, a.listening ? a.usedBy : null, 'its own port'));
+      console.log(row(2, a.app, a.port, a.state, a.listening ? a.usedBy : null, 'its own port'));
   }
 
   console.log('');
   console.log(
-    '  POOL  the rest of each range. A worktree is given one port per app, and gives it back',
+    'POOL  the rest of each range. A worktree is given one port per app, and gives it back',
   );
-  if (!pool.length) console.log('    no port is taken from a pool');
+  if (!pool.length) console.log('  no port is taken from a pool');
   for (const r of pool) {
     const taken = r.kind === 'claim';
     console.log(
       row(
-        4,
+        2,
         taken ? r.app : '-',
         r.port,
         r.state,
         r.listening ? r.usedBy : null,
-        taken ? `${r.project}, ${tilde(r.holder)}` : `${r.project}'s range. ${capital(NOT_BY_US)}`,
+        taken
+          ? `${r.project}, ${tilde(r.holder)}`
+          : `${r.project}. ${capital(NOT_BY_US)}; passed over`,
       ),
     );
   }
@@ -247,18 +269,24 @@ function ports(args) {
         span.delete(x.port);
     return `${r.project} ${span.size} of ${size}`;
   });
-  if (free.length) console.log(`    Free to give out: ${listOf(free)}.`);
+  if (free.length) {
+    console.log(`  Free to give out: ${free.join(', ')}.`);
+    if (pool.some((r) => r.kind === 'other'))
+      console.log(
+        '  A port in use that walkdown did not start is passed over when ports are given out.',
+      );
+  }
 
   console.log('');
   console.log(
-    '  STANDARD  ports common tools use by default. Never given out, never inside a suggested range',
+    'STANDARD  ports common tools use by default. Never given out, never inside a suggested range',
   );
   for (const r of standard) {
     const by = r.declaredBy[0];
     console.log(
       row(
-        4,
-        by ? by.app : '-',
+        2,
+        r.standardKind ?? '-',
         r.port,
         r.state,
         r.listening ? r.usedBy : null,
@@ -306,7 +334,7 @@ function standardList(args) {
   console.log(
     `${all.length - added} came with walkdown. ${added} ${added === 1 ? 'was' : 'were'} added on this machine.`,
   );
-  console.log(dim('  PORT   NOW            PROGRAM         DETAIL'));
+  console.log(HEADER);
   for (const s of all) {
     const by = s.declaredBy[0];
     const detail = [
@@ -316,9 +344,7 @@ function standardList(args) {
     ]
       .filter(Boolean)
       .join('. ');
-    console.log(
-      `  ${String(s.port).padEnd(7)}${s.state.padEnd(15)}${(s.inUse ? s.usedBy : '-').padEnd(16)}${detail}`.trimEnd(),
-    );
+    console.log(row(2, s.kind ?? '-', s.port, s.state, s.inUse ? s.usedBy : null, detail));
   }
   console.log(
     `${inUse} ${inUse === 1 ? 'is' : 'are'} in use. To add a port: walkdown hub standard add <port> --use <text>`,
@@ -353,7 +379,8 @@ const standardVerbs = {
         const hub = openHub();
         const added = hub.addStandard(numberTyped(positionals[0]), values.use);
         console.log(`Added ${added.port} to this machine's standard ports: ${added.use}.`);
-        console.log('walkdown will not hand it out of a pool or suggest a range that holds it.');
+        console.log('walkdown will not give it out from a pool, or put it in a suggested range.');
+        console.log(`To take it out: walkdown hub standard remove ${added.port}`);
       }, 'Nothing was recorded.'),
   },
   remove: {
@@ -396,14 +423,13 @@ function rangeList(args) {
     console.log('walkdown hub range: no project is registered on this machine yet.');
     return;
   }
-  console.log(`walkdown hub range: ${plural(all.length, 'project')}`);
-  const wide = Math.max(...all.map((p) => p.name.length)) + 2;
+  const wide = Math.max(14, ...all.map((p) => p.name.length + 2));
   for (const p of all) {
     if (p.range) {
-      console.log(`  ${p.name.padEnd(wide)}${spanText(p.range)}`);
+      console.log(`${p.name.padEnd(wide)}${spanText(p.range)}`);
     } else {
       console.log(
-        `  ${p.name.padEnd(wide)}none. Give it one with: walkdown hub range set --project ${word(p.name)} --first ${suggestion(hub, p.name) ?? '<port>'}`,
+        `${p.name.padEnd(wide)}no range yet. Give it one with: walkdown hub range set --project ${word(p.name)} --first ${suggestion(hub, p.name) ?? '<port>'}`,
       );
     }
   }
@@ -432,17 +458,15 @@ function rangeSet(args) {
     label,
     (name) => hub.setRange(name, numberTyped(values.first)),
     (error) => [
-      ...(error.message.includes("walkdown's own range")
-        ? ['Those ports hold the hub, and the servers walkdown starts for itself.']
-        : []),
       'Nothing was recorded.',
       ...(error.suggested
         ? [
-            `Ports ${error.suggested} to ${error.suggested + 99} are in no project's range, none of them is a standard port, and nothing is using them now. To use them:`,
+            `No range holds ports ${error.suggested} to ${error.suggested + 99}, and none of them is a standard port. To use them:`,
             `  walkdown hub range set --project ${word(label)} --first ${error.suggested}`,
           ]
         : []),
     ],
+    (error) => rangeRefusal(error.message),
   );
   if (!done) return;
   console.log(`${label}'s range is now ${done.range.first} to ${done.range.first + 99}.`);
@@ -454,16 +478,48 @@ function rangeSet(args) {
     );
   }
   for (const w of done.warnings) {
+    if (w.kind === 'ranges-overlap') {
+      const other = w.projects.find((n) => n !== label);
+      const theirs = hub.projects().find((p) => p.name === other)?.range;
+      console.log(
+        `⚠ Warning: that overlaps ${other}'s range at ${w.span.first} to ${w.span.last}${theirs ? ` (${other} holds ${spanText(theirs)})` : ''}.`,
+      );
+      console.log('  Two apps could be given the same port.');
+      const to = suggestion(hub, label);
+      console.log(
+        `  Moving one project's range on this machine settles it.${to ? ' For example:' : ''}`,
+      );
+      if (to) console.log(`    walkdown hub range set --project ${word(label)} --first ${to}`);
+      continue;
+    }
     console.log('');
     console.log(`Warning: ${tildeText(w.message)}`);
-    if (w.kind === 'ranges-overlap') {
-      const to = suggestion(hub, label);
-      if (to) {
-        console.log('For example, to move this one:');
-        console.log(`  walkdown hub range set --project ${word(label)} --first ${to}`);
-      }
-    }
   }
+}
+
+/** The ends a range may have: walkdown's rule, said where a person typed a first port outside it. */
+const RANGE_FIRST = { lowest: 1024, highest: 49151, last: 49052 };
+
+/** What a refused range says, in the sentences drawn for it (hub-range-refused). */
+function rangeRefusal(message) {
+  const within = `A range must lie within ${RANGE_FIRST.lowest} to ${RANGE_FIRST.highest}, so its first port is from ${RANGE_FIRST.lowest} to ${RANGE_FIRST.last}.`;
+  const own = message.match(
+    /^A range from (\d+) to (\d+) would overlap walkdown's own range, (\d+) to (\d+)\./,
+  );
+  if (own) {
+    return [
+      `The range ${own[1]} to ${own[2]} would overlap ${own[3]} to ${own[4]}, which are walkdown's own.`,
+      'Those ports hold the hub, and the servers walkdown starts for itself.',
+      within,
+    ];
+  }
+  if (message.startsWith('A range lies within')) {
+    return [
+      within,
+      `Below ${RANGE_FIRST.lowest} the system keeps ports for itself. Above ${RANGE_FIRST.highest} it hands them out at random to outgoing connections.`,
+    ];
+  }
+  return [message];
 }
 
 const rangeVerbs = {
@@ -563,22 +619,20 @@ function appAdd(args) {
       `${app.name} is at ${app.port}. That port is its own${project.range ? `, outside ${label}'s range ${spanText(project.range)}` : ''}.`,
     );
   }
-  if (done.standard) {
-    console.log(
-      `${app.port} is a standard port (${done.standard.use}). An app may declare one; walkdown still never hands it to a worktree.`,
-    );
-  }
-  if (done.inUse) {
-    console.log(
-      `${done.inUse.usedBy} is using ${app.port} now. That is not a warning: the app may simply be running.`,
-    );
+  if (app.place === null) {
+    if (done.inUse) {
+      console.log(
+        `${done.inUse.usedBy} is using ${app.port} now. The app may simply be running, so this is not a warning.`,
+      );
+    }
+    console.log('`walkdown hub ports` lists it.');
+    console.log('walkdown warns if another project declares the same port.');
   }
   for (const w of done.warnings) {
     console.log('');
     console.log(`Warning: ${tildeText(w.message)}`);
   }
   if (done.unavailable) console.log(dim(done.unavailable));
-  console.log(dim('`walkdown hub ports` lists it.'));
 }
 
 function appRemove(args) {

@@ -54,14 +54,17 @@
       <div data-testid="cli.refusal">
       <div class="ln">Nothing was stopped.</div>
       <div class="ln">Without a stop command, walkdown stops only what its own start ran.</div>
-      <div class="ln">blog's app web was not started by walkdown.</div>
+      <div class="ln">blog's app was not started by walkdown.</div>
       <div class="ln">To give blog a stop command, then confirm it:</div>
-      <div class="ln">  walkdown hub command set --project blog --stop "…"</div>
+      <div class="ln">  walkdown hub command set --project blog --stop "&lt;the command that stops blog&gt;"</div>
       <div class="ln">  walkdown hub confirm --project blog</div>
       </div>
     <div class="ln exit bad" data-testid="cli.exit">[exit 2]</div>
   </div>
   <div class="as-built-ring"></div>
   <div class="as-built-label">As-built</div>
+  <details class="as-built-notes" open><summary>Redlines</summary><ul>
+    <li>The draft's shop moment, where walkdown started the app and no stop command is needed, is not in the capture. It is checked by "a start of a program already up says so and runs nothing, and a stop without a stop command signals only what walkdown ran" in test/hub-cli.test.js.</li>
+  </ul></details>
 </body>
 </html>

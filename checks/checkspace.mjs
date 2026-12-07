@@ -963,6 +963,7 @@ if [ "$1" = stop ]; then
 fi
 if [ -f fail ]; then
   echo "web.1  | Error: Cannot find module 'express'"
+  echo "web.1  |     at Module._resolveFilename (node:internal/modules/cjs/loader:1225:15)"
   echo "web.1  |   code: 'MODULE_NOT_FOUND'"
   echo "system | web.1 exited with code 1"
   exit 1
@@ -1096,17 +1097,27 @@ export async function hubMachine({
  * system picks, so its WALKDOWN_HOME and listeners file are the machine's and
  * never this run's. It is the server a person's browser would talk to: the
  * hub's page on its own host, the panel on the blueprint's.
+ *
+ * With `home`, the machine's folder is the person's home folder (HOME), so its
+ * folders read as `~/code/shop`, as they do on a person's machine; without it
+ * they lie outside it and read whole. `port` is the system's pick unless given;
+ * `env` is added to the serve's environment.
+ *
+ * @param {any} m
+ * @param {{ home?: boolean, port?: number, env?: Record<string, string> }} [o]
  */
-export async function serveMachine(m) {
+export async function serveMachine(m, { home = false, port: asked = 0, env: more = {} } = {}) {
   const { spawn } = await import('node:child_process');
   const { pathToFileURL } = await import('node:url');
   const serve = pathToFileURL(join(REPO_ROOT, 'lib', 'serve.js')).href;
-  const script = `import(${JSON.stringify(serve)}).then(({ startServe }) => startServe(null, { port: 0, cwd: ${JSON.stringify(m.dir)} })).then(({ port }) => console.log('PORT ' + port));`;
+  const script = `import(${JSON.stringify(serve)}).then(({ startServe }) => startServe(null, { port: ${Number(asked)}, cwd: ${JSON.stringify(m.dir)} })).then(({ port }) => console.log('PORT ' + port));`;
   const env = {
     ...process.env,
     WALKDOWN_HOME: m.home,
     WALKDOWN_TEST_LISTENERS: m.listeners,
     SHELL: '/bin/sh',
+    ...(home ? { HOME: m.dir } : {}),
+    ...more,
   };
   delete env.WALKDOWN_RESOLVE;
   const child = spawn(process.execPath, ['-e', script], {

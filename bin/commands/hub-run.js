@@ -44,7 +44,7 @@ const after = (ms) => (ms < 1000 ? 'less than a second' : `${Math.round(ms / 100
 const findProject = (hub, label) => hub.projects().find((p) => p.name === label);
 
 /** The start, stop and folder, one to a line. */
-const commandLines = (c, indent = '    ') => [
+const commandLines = (c, indent = '  ') => [
   `${indent}${'start'.padEnd(12)}${c.start}`,
   ...(c.stop ? [`${indent}${'stop'.padEnd(12)}${c.stop}`] : []),
   `${indent}${'in'.padEnd(12)}${tilde(c.in)}`,
@@ -66,7 +66,7 @@ function projectWithCommands(hub, label, doing) {
   if (!project && !knownProjects(hub).includes(label)) {
     refuseWith([
       `No project is registered as ${label}.`,
-      `The projects registered here are ${listOf(knownProjects(hub))}.`,
+      `The projects registered here are ${knownProjects(hub).join(', ')}.`,
       'Nothing was run.',
     ]);
     return null;
@@ -127,6 +127,7 @@ function commandSet(args) {
   if (values.start !== undefined) given.start = values.start;
   if (values.stop !== undefined) given.stop = values.stop;
   if (values.in !== undefined) given.in = folderTyped(values.in);
+  const earlier = findProject(hub, label)?.commands ?? null;
   const done = writeFor(hub, label, (name) => hub.setCommands(name, given));
   if (!done) return;
   if (!done.commands) {
@@ -135,13 +136,23 @@ function commandSet(args) {
   }
   console.log(`Recorded for ${label} on this machine. Nothing was run.`);
   for (const line of commandLines(done.commands)) console.log(line);
+  if (earlier) {
+    // Commands that were there before: say what went with the change, and that a person confirms again.
+    if (done.stopRemoved)
+      console.log(
+        `The stop command ${done.stopRemoved} was removed, because it went with the old start command.`,
+      );
+    console.log(
+      `${done.commands.stop ? 'The commands wait' : 'The start command waits'} to be confirmed again: walkdown hub confirm --project ${word(label)}`,
+    );
+    return;
+  }
   console.log('Each command runs in the folder it is given.');
-  for (const note of done.notes) console.log(note);
   console.log(
-    "  walkdown will not run these until a person confirms them. They run with that person's whole account.",
+    "walkdown will not run these until a person confirms them. They run with that person's whole account.",
   );
-  console.log('  Any change to a command or the folder waits to be confirmed again.');
-  for (const line of whereToConfirm(label)) console.log(`  ${line.trimStart()}`);
+  console.log('Any change to a command or the folder waits to be confirmed again.');
+  for (const line of whereToConfirm(label)) console.log(line);
 }
 
 /* --------------------------------------------------------------- confirm */
@@ -288,7 +299,8 @@ async function start(args) {
   console.log(
     `Running \`${r.command}\` in ${tilde(r.in)}, in your login shell and apart from this terminal.`,
   );
-  console.log('It keeps running if this terminal closes or the hub restarts.');
+  // A start that has already exited keeps nothing running.
+  if (!r.exited) console.log('It keeps running if this terminal closes or the hub restarts.');
   if (r.note) console.log(r.note);
   if (!r.apps.length) return;
   if (r.up) {
@@ -341,7 +353,9 @@ async function stop(args) {
     if (error?.notStarted || error?.exited) {
       const names = error.apps ?? [];
       const own = names.length
-        ? `${label}'s ${names.length === 1 ? 'app' : 'apps'} ${listOf(names)} ${names.length === 1 ? 'was' : 'were'} not started by walkdown.`
+        ? names.length === 1
+          ? `${label}'s app was not started by walkdown.`
+          : `${label}'s apps ${listOf(names)} were not started by walkdown.`
         : `${label} was not started by walkdown.`;
       return refuseWith([
         'Nothing was stopped.',
@@ -350,7 +364,7 @@ async function stop(args) {
           : 'Without a stop command, walkdown stops only what its own start ran.',
         ...(error.exited ? [] : [own]),
         `To give ${label} a stop command, then confirm it:`,
-        `  ${error.offer?.set ?? `walkdown hub command set --project ${word(label)} --stop "…"`}`,
+        `  walkdown hub command set --project ${word(label)} --stop "<the command that stops ${label}>"`,
         `  ${error.offer?.confirm ?? `walkdown hub confirm --project ${word(label)}`}`,
       ]);
     }

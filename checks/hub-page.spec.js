@@ -91,7 +91,8 @@ test('the hub page lists each project, its range and apps, the pool, and the sta
     await expect(blog).toContainText('No apps yet.');
     await expect(blog.getByTestId('hub.app')).toHaveCount(0);
 
-    // The pool ports worktrees hold, with the app each was taken for and the folder holding it.
+    // The pool ports worktrees hold, with the app each was taken for and the
+    // folder holding it: outside the home folder here, so each reads whole.
     const pool = page.getByTestId('hub.pool');
     const held = pool.locator('tr').filter({ has: page.getByTestId('hub.listening') });
     await expect(held).toHaveCount(3);
@@ -204,7 +205,8 @@ test('the hub page shows commands in full, confirms exactly what it shows, and s
   let served;
   let outside = null;
   try {
-    served = await serveMachine(m);
+    // The machine's folder is the person's home here, so shop's reads ~/code/shop.
+    served = await serveMachine(m, { home: true });
     writeFileSync(m.listeners, '[]');
     const run = join(m.home, 'hub', 'run', 'shop.json');
     const shopCommands = () => m.hub.projects().find((p) => p.name === 'shop').commands;
@@ -214,7 +216,12 @@ test('the hub page shows commands in full, confirms exactly what it shows, and s
     const blog = card(page, 'blog');
     const command = shop.getByTestId('hub.command');
     await expect(command).toContainText('Startbin/devStopbin/dev stop');
-    await expect(shop.getByTestId('hub.command-folder')).toHaveText(`In${m.shop}`);
+    // A folder under the home folder reads as the command line prints it, and
+    // its title is the whole path.
+    const folder = shop.getByTestId('hub.command-folder');
+    await expect(folder).toHaveText('In~/code/shop');
+    await expect(folder.locator('code')).toHaveAttribute('title', m.shop);
+    await expect(shop.getByTestId('hub.project')).toContainText('~/code/shop');
     await expect(shop).toContainText('Not confirmed.');
     await expect(shop.getByTestId('hub.start')).toHaveCount(0);
     await expect(shop.getByTestId('hub.confirm')).toHaveText('Confirm these commands');
@@ -278,7 +285,7 @@ test('the hub page shows commands in full, confirms exactly what it shows, and s
       await route.continue();
     });
     await start.click();
-    await expect(shop).toContainText(`Starting shop: bin/dev, in ${m.shop}.`);
+    await expect(shop).toContainText('Starting shop: bin/dev, in ~/code/shop.');
     await expect(shop.getByTestId('hub.project')).toContainText('up', { timeout: 15_000 });
     await expect(shop.getByTestId('hub.project')).not.toContainText('not answering');
     expect(await portAnswers(first)).toBe(true);

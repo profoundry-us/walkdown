@@ -7,11 +7,12 @@ cwd: code/shop
 command: [hub, range, set, --project, shop, --first, '4750']
 exit: 2
 expect:
-  - '^A range from 4750 to 4849 would overlap walkdown.s own range, 4700 to 4799\.'
+  - '^The range 4750 to 4849 would overlap 4700 to 4799, which are walkdown.s own\.$'
   - '^Those ports hold the hub, and the servers walkdown starts for itself\.$'
+  - '^A range must lie within 1024 to 49151, so its first port is from 1024 to 49052\.$'
   - '^Nothing was recorded\.$'
-  - '^Ports \d+ to \d+ are in no project.s range, none of them is a standard port, and nothing is using them now\. To use them:$'
+  - '^No range holds ports \d+ to \d+, and none of them is a standard port\. To use them:$'
   - '^  walkdown hub range set --project shop --first \d+$'
 anchors:
-  - { id: cli.refusal, match: '^(A range from|Those ports|Nothing was recorded)' }
-  - { id: cli.hub.range.suggested, match: '^(Ports \d+ to|  walkdown hub range set --project shop)' }
+  - { id: cli.refusal, match: '^(The range \d+ to|Those ports|A range must|Nothing was recorded)' }
+  - { id: cli.hub.range.suggested, match: '^(No range holds|  walkdown hub range set --project shop)' }

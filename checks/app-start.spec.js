@@ -26,10 +26,10 @@ test.describe.configure({ mode: 'serial' });
 const COMMANDS = { start: 'bin/dev', stop: 'bin/dev stop' };
 
 /** The example machine with shop's commands, a serve over it, and the panel open on shop's blueprint. */
-async function opened(page, { confirmed }) {
+async function opened(page, { confirmed, home = false }) {
   const first = await freeRangeFirst();
   const m = await hubMachine({ first, db: false, commands: COMMANDS, confirmed });
-  const served = await serveMachine(m);
+  const served = await serveMachine(m, { home });
   writeFileSync(m.listeners, '[]');
   const panel = `http://${m.bpId}.walkdown.localhost:${served.port}/`;
   await page.goto(panel);
@@ -52,12 +52,14 @@ test('a confirmed start command is offered beside the not-answering line, and St
   let served;
   try {
     let first;
-    ({ m, served, first } = await opened(page, { confirmed: true }));
+    // The machine's folder is the person's home here, so shop's reads ~/code/shop.
+    ({ m, served, first } = await opened(page, { confirmed: true, home: true }));
 
     const down = page.getByTestId('panel.app-down');
     await expect(down).toHaveText(`web is not answering at localhost:${first}.`);
     const command = page.getByTestId('panel.app-command');
-    await expect(command).toHaveText(`shop starts with bin/dev, in ${m.shop}.`);
+    await expect(command).toHaveText('shop starts with bin/dev, in ~/code/shop.');
+    await expect(command.locator('code').nth(1)).toHaveAttribute('title', m.shop);
     const start = page.getByTestId('panel.app-start');
     await expect(start).toHaveText('Start bin/dev');
     await expect(page.getByTestId('panel.surface-build')).toBeDisabled();
@@ -66,7 +68,7 @@ test('a confirmed start command is offered beside the not-answering line, and St
     for (const width of [1280, 820]) {
       await page.setViewportSize({ width, height: 800 });
       expect(await wholeText(command)).toEqual({ fits: true, ellipsis: false });
-      await expect(command).toHaveText(`shop starts with bin/dev, in ${m.shop}.`);
+      await expect(command).toHaveText('shop starts with bin/dev, in ~/code/shop.');
     }
     await page.setViewportSize({ width: 1280, height: 800 });
 
@@ -80,8 +82,9 @@ test('a confirmed start command is offered beside the not-answering line, and St
     });
     const sent = page.waitForRequest((r) => r.url().endsWith('/hub/api/projects/shop/start'));
     await start.click();
+    // What Start sends is the recorded folder, never the short form.
     expect((await sent).postDataJSON()).toEqual({ shown: { start: 'bin/dev', in: m.shop } });
-    await expect(command).toContainText(`Starting shop: bin/dev, in ${m.shop}.`);
+    await expect(command).toContainText('Starting shop: bin/dev, in ~/code/shop.');
     await expect(down).toHaveCount(0, { timeout: 15_000 });
     await expect(page.getByTestId('panel.surface-build')).toBeEnabled();
     expect(await page.evaluate(() => window.__stillHere)).toBe(true);

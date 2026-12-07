@@ -52,7 +52,7 @@
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub</div>
       <div class="ln">walkdown hub: 2 projects on this machine</div>
-      <div class="ln">  NAME        PORT   NOW            PROGRAM           DETAIL</div>
+      <div class="ln">  NAME        PORT   NOW            PROGRAM         DETAIL</div>
       <div class="ln"></div>
       <div data-testid="cli.hub.project">
       <div class="ln">shop          ~/code/shop</div>
@@ -61,9 +61,9 @@
       <div class="ln">  range       6100 to 6199</div>
       </div>
       <div data-testid="cli.hub.app">
-      <div class="ln">  web         6100   up             node              not started by walkdown</div>
+      <div class="ln">  web         6100   up             node            not started by walkdown</div>
       <div class="ln">  api         6101   not answering  -</div>
-      <div class="ln">  db          5432   up             postgres          its own port, outside the range; not started by walkdown</div>
+      <div class="ln">  db          5432   up             postgres        its own port, outside the range; not started by walkdown</div>
       </div>
       <div class="ln">  start       bin/dev, in ~/code/shop. Confirmed.</div>
       <div class="ln"></div>
@@ -78,5 +78,9 @@
   </div>
   <div class="as-built-ring"></div>
   <div class="as-built-label">As-built</div>
+  <details class="as-built-notes" open><summary>Redlines</summary><ul>
+    <li>The db row also says "; not started by walkdown", because the hub tells an app it did not start from one it did, and the draft shows it on web only.</li>
+    <li>The draft's two later moments are not in the capture. `walkdown hub range` with a third project that has no range is checked by "a project with no range is listed by walkdown hub range with the command that gives it one", and the machine with nothing set up by "a machine where nothing is set up says so, and gives the command that starts it", both in test/hub-cli.test.js. The first port the empty machine suggests is whatever the hub finds free, where the draft says 6100.</li>
+  </ul></details>
 </body>
 </html>

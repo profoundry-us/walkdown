@@ -18,6 +18,7 @@ import net from 'node:net';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
+import { project } from '../tools/cli-fixtures/hub-machine.mjs';
 import { FIXTURES, machine } from '../tools/cli-scenarios.mjs';
 
 /** Run `fn` on a machine the named fixtures have set up; the machine is deleted after. */
@@ -42,13 +43,13 @@ test('a write names its project, and does not take it from the folder it is run 
     const none = wd(['hub', 'range', 'set', '--first', '6100'], 'code/shop');
     assert.equal(none.status, 2);
     assert.match(said(m, none), /does not choose the project for you, even from inside/);
-    assert.match(said(m, none), /The projects registered here are shop and blog\./);
+    assert.match(said(m, none), /The projects registered here are shop, blog\./);
     assert.match(said(m, none), /Nothing was written\./);
 
     const stranger = wd(['hub', 'range', 'set', '--project', 'nosuch', '--first', '6300']);
     assert.equal(stranger.status, 2);
     assert.match(said(m, stranger), /No project is registered as nosuch\./);
-    assert.match(said(m, stranger), /The projects registered here are shop and blog\./);
+    assert.match(said(m, stranger), /The projects registered here are shop, blog\./);
     assert.equal(recorded(m), before, 'a refusal records nothing');
 
     // Run in blog's folder, the write still goes to the project it names.
@@ -56,8 +57,8 @@ test('a write names its project, and does not take it from the folder it is run 
     assert.equal(named.status, 0, said(m, named));
     assert.match(said(m, named), /^shop's range is now 6100 to 6199\.$/m);
     const list = wd(['hub', 'range']);
-    assert.match(said(m, list), /^ {2}shop {2}6100 to 6199$/m);
-    assert.match(said(m, list), /^ {2}blog {2}6200 to 6299$/m);
+    assert.match(said(m, list), /^shop {10}6100 to 6199$/m);
+    assert.match(said(m, list), /^blog {10}6200 to 6299$/m);
   });
 });
 
@@ -66,13 +67,19 @@ test('a range outside the usable ports is refused, with a free one offered, and 
     const before = recorded(m);
     const high = wd(['hub', 'range', 'set', '--project', 'shop', '--first', '49100']);
     assert.equal(high.status, 2);
-    assert.match(said(m, high), /A range lies within 1024 to 49151/);
+    assert.match(
+      said(m, high),
+      /A range must lie within 1024 to 49151, so its first port is from 1024 to 49052\./,
+    );
     assert.match(said(m, high), /Nothing was recorded\./);
     assert.match(said(m, high), /walkdown hub range set --project shop --first \d+/);
 
     const low = wd(['hub', 'range', 'set', '--project', 'shop', '--first', '1000']);
     assert.equal(low.status, 2);
-    assert.match(said(m, low), /A range lies within 1024 to 49151/);
+    assert.match(
+      said(m, low),
+      /A range must lie within 1024 to 49151, so its first port is from 1024 to 49052\./,
+    );
 
     const text = wd(['hub', 'range', 'set', '--project', 'shop', '--first', 'six']);
     assert.equal(text.status, 2);
@@ -104,7 +111,12 @@ test('a range over another project is recorded with a warning that names the ove
     assert.equal(r.status, 0);
     assert.match(
       said(m, r),
-      /Warning: .* range 61\d\d to 6\d\d\d overlaps .* range .* at 6150 to 6199\./,
+      /^⚠ Warning: that overlaps shop's range at 6150 to 6199 \(shop holds 6100 to 6199\)\.$/m,
+    );
+    assert.match(said(m, r), /^ {2}Two apps could be given the same port\.$/m);
+    assert.match(
+      said(m, r),
+      /^ {2}Moving one project's range on this machine settles it\. For example:$/m,
     );
   });
 });
@@ -224,8 +236,23 @@ test('a machine where nothing is set up says so, and gives the command that star
   await on('hub-login', (m, wd) => {
     const r = wd(['hub'], 'shop');
     assert.equal(r.status, 0, said(m, r));
-    assert.match(said(m, r), /No project/i);
-    assert.match(said(m, r), /walkdown hub range set --project/);
+    assert.match(said(m, r), /^No project has a range yet\.$/m);
+    assert.match(said(m, r), /^Give one a range first, for example:$/m);
+    assert.match(said(m, r), /^ {2}walkdown hub range set --project \S+ --first \d+$/m);
+  });
+});
+
+test('a project with no range is listed by walkdown hub range with the command that gives it one @rule:hub.machine.listed', async () => {
+  await on('hub-example', (m, wd) => {
+    project(m, 'notes', 'notes-spec');
+    const r = wd(['hub', 'range']);
+    assert.equal(r.status, 0, said(m, r));
+    assert.match(said(m, r), /^shop {10}6100 to 6199$/m);
+    assert.match(said(m, r), /^blog {10}6200 to 6299$/m);
+    assert.match(
+      said(m, r),
+      /^notes {9}no range yet\. Give it one with: walkdown hub range set --project notes --first \d+$/m,
+    );
   });
 });
 
@@ -258,7 +285,14 @@ test('a person who answers no confirms nothing, and a command changed after a ye
     m.env.WALKDOWN_TEST_TTY_ANSWER = 'n';
     const no = wd(['hub', 'confirm', '--project', 'shop']);
     assert.equal(no.status, 2);
-    assert.match(said(m, no), /Nothing was recorded\./);
+    assert.match(
+      said(m, no),
+      /^Let walkdown run these for shop, with your account, when asked\? \[y\/N\] n$/m,
+    );
+    assert.match(
+      said(m, no),
+      /^Nothing was recorded\. shop's commands are still not confirmed\.$/m,
+    );
     const early = wd(['hub', 'start', '--project', 'shop']);
     assert.equal(early.status, 2);
     assert.match(said(m, early), /no person has confirmed shop's start command/);
@@ -276,7 +310,7 @@ test('a person who answers no confirms nothing, and a command changed after a ye
     assert.equal(changed.status, 0, said(m, changed));
     assert.match(
       said(m, changed),
-      /Any change to a command or the folder waits to be confirmed again\./,
+      /^The start command waits to be confirmed again: walkdown hub confirm --project shop$/m,
     );
     const blocked = wd(['hub', 'start', '--project', 'shop']);
     assert.equal(blocked.status, 2);
@@ -340,7 +374,12 @@ test('a start of a program already up says so and runs nothing, and a stop witho
       /^shop is already up: web at 6100, api at 6101 and db at 5432 answer\. Nothing was run\.$/m,
     );
     const stopped = wd(['hub', 'stop', '--project', 'shop']);
-    assert.match(said(m, stopped), /stop|stopped/i);
+    assert.equal(stopped.status, 0, said(m, stopped));
+    assert.match(
+      said(m, stopped),
+      /^Stopped what shop's start ran, with everything it started\.$/m,
+    );
+    assert.match(said(m, stopped), /^shop's apps are not answering\.$/m);
   });
 });
 
@@ -349,7 +388,42 @@ test('a start that waits on an app that never opens ends with the output tail, a
     m.env.WALKDOWN_TEST_START_WAIT_MS = '2500';
     const r = wd(['hub', 'start', '--project', 'blog'], 'code/blog');
     assert.equal(r.status, 1, said(m, r));
-    assert.match(said(m, r), /waiting for the database at localhost:5433/);
+    const text = said(m, r);
+    assert.match(
+      text,
+      /^Running `bin\/dev` in ~\/code\/blog, in your login shell and apart from this terminal\.$/m,
+    );
+    assert.match(text, /^It keeps running if this terminal closes or the hub restarts\.$/m);
+    assert.match(text, /^web did not come up at \d+ after waiting \d+s\.$/m);
+    assert.match(text, /^The start command is still running\.$/m);
+    assert.match(text, /^The last lines it printed:$/m);
+    assert.match(text, /^ {2}web\.1 {2}\| booting blog$/m);
+    assert.match(text, /^ {2}web\.1 {2}\| waiting for the database at localhost:5433$/m);
+    assert.match(
+      text,
+      /^It may be slow, or stuck\. To stop it: walkdown hub stop --project blog$/m,
+    );
+  });
+});
+
+test('a start whose command has exited does not say it keeps running @rule:hub.running.failed-start-shows-output', async () => {
+  await on('hub-failing', (m, wd) => {
+    const r = wd(['hub', 'start', '--project', 'shop']);
+    assert.equal(r.status, 1, said(m, r));
+    assert.match(said(m, r), /^Running `bin\/dev` in ~\/code\/shop/m);
+    assert.doesNotMatch(said(m, r), /keeps running/);
+  });
+});
+
+test('a stop where walkdown did not start the apps, and a shop whose start walkdown ran, differ as drawn @rule:hub.running.stops-only-its-own', async () => {
+  await on('hub-blog-by-hand', (m, wd) => {
+    const r = wd(['hub', 'stop', '--project', 'blog'], 'code/blog');
+    assert.equal(r.status, 2, said(m, r));
+    assert.match(said(m, r), /^blog's app was not started by walkdown\.$/m);
+    assert.match(
+      said(m, r),
+      /^ {2}walkdown hub command set --project blog --stop "<the command that stops blog>"$/m,
+    );
   });
 });
 
@@ -390,8 +464,9 @@ test('an install on a machine whose port is held by a program that is not walkdo
     assert.match(said(m, r), /The hub is registered with launchd, and nothing was started\./);
     assert.match(
       said(m, r),
-      /A program not started by walkdown is using port 4700: node \(pid 4821\)\./,
+      /^A program not started by walkdown is using port 4700: node \(pid 4821\)\.$/m,
     );
+    assert.match(said(m, r), /^Stop it, then run `walkdown hub install` again\.$/m);
   });
 });
 
@@ -417,7 +492,11 @@ test('an install where a walkdown serve started by hand holds the port says whic
           `Port ${port} is held by a walkdown serve started by hand: node \\(pid 4821\\)\\.`,
         ),
       );
-      assert.match(said(m, r), /Stop that serve, then run `walkdown hub install` again/);
+      assert.match(said(m, r), /^The hub starts at your next login\.$/m);
+      assert.match(
+        said(m, r),
+        /^To start it now, stop that serve, then run `walkdown hub install` again\.$/m,
+      );
     });
   } finally {
     server.close();

@@ -54,14 +54,23 @@
       <div data-testid="cli.refusal">
       <div class="ln">`walkdown hub range set` changes one project's record on this machine.</div>
       <div class="ln">It does not choose the project for you, even from inside that project's folder.</div>
-      <div class="ln">The projects registered here are shop and blog.</div>
+      <div class="ln">The projects registered here are shop, blog.</div>
       <div class="ln">Name one with `--project &lt;name&gt;`, for example:</div>
       <div class="ln">  walkdown hub range set --project &lt;name&gt; --first 6200</div>
       <div class="ln">Nothing was written.</div>
       </div>
+      <div class="ln exit bad">[exit 2]</div>
+      <div class="ln prompt"><b>~/code/shop $</b> walkdown hub range set --project nosuch --first 6200</div>
+      <div class="ln">No project is registered as nosuch.</div>
+      <div class="ln">The projects registered here are shop, blog.</div>
+      <div class="ln">Name one with `--project &lt;name&gt;`.</div>
+      <div class="ln">Nothing was written.</div>
     <div class="ln exit bad" data-testid="cli.exit">[exit 2]</div>
   </div>
   <div class="as-built-ring"></div>
   <div class="as-built-label">As-built</div>
+  <details class="as-built-notes" open><summary>Redlines</summary><ul>
+    <li>The draft's second moment, a project nobody registered, is in the capture. Its third moment, the project named and run from shop's folder, is not: the build prints only "blog's range is now 6200 to 6299." and not the draft's "It was written under blog on this machine." and "Nothing in ~/code/shop or ~/code/blog was read or changed." The write itself is checked by "a write names its project, and does not take it from the folder it is run in" in test/hub-cli.test.js.</li>
+  </ul></details>
 </body>
 </html>

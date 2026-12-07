@@ -12,7 +12,9 @@ expect:
   - '^web is at 6100, place 0 of shop.s range 6100 to 6199\.$'
   - '^A blueprint of shop can now name it: `app: web` in its local target\.$'
   - '^db is at 5432\. That port is its own, outside shop.s range 6100 to 6199\.$'
-  - '^postgres is using 5432 now\. That is not a warning: the app may simply be running\.$'
+  - '^postgres is using 5432 now\. The app may simply be running, so this is not a warning\.$'
+  - '^`walkdown hub ports` lists it\.$'
+  - '^walkdown warns if another project declares the same port\.$'
 anchors:
   - { id: cli.hub.app.added, match: '^\w+ is at \d+' }
   - { id: cli.hub.app.in-use, match: '^postgres is using 5432 now' }

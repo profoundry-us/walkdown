@@ -8,8 +8,10 @@ command: [hub, range, set, --project, blog, --first, '6150']
 exit: 0
 expect:
   - '^blog.s range is now 6150 to 6249\.$'
-  - '^Warning: shop.s range 6100 to 6199 overlaps blog.s range 6150 to 6249 at 6150 to 6199\. Moving one project.s range settles it\.$'
-  - '^  walkdown hub range set --project blog --first \d+$'
+  - '^⚠ Warning: that overlaps shop.s range at 6150 to 6199 \(shop holds 6100 to 6199\)\.$'
+  - '^  Two apps could be given the same port\.$'
+  - '^  Moving one project.s range on this machine settles it\. For example:$'
+  - '^    walkdown hub range set --project blog --first \d+$'
 anchors:
   - { id: cli.hub.range.set, match: '^blog''s range is now' }
-  - { id: cli.hub.warning, match: '^(Warning:|For example|  walkdown hub range set)' }
+  - { id: cli.hub.warning, match: '^(⚠ Warning:|  Two apps|  Moving one|    walkdown hub range set)' }

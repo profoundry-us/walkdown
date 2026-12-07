@@ -11,16 +11,18 @@ then:
 exit: 0
 expect:
   - '^Recorded for shop on this machine\. Nothing was run\.$'
-  - '^    start +bin/dev$'
-  - '^    stop +bin/dev stop$'
-  - '^    stop +bin/dev down$'
-  - '^    in +~/code/shop$'
-  - '^    start +foreman start$'
-  - '^The start command is replaced, and so is the stop command `bin/dev down`, which was written for the old one\.'
-  - '^  walkdown will not run these until a person confirms them\. They run with that person.s whole account\.$'
-  - '^  Any change to a command or the folder waits to be confirmed again\.$'
+  - '^  start +bin/dev$'
+  - '^  stop +bin/dev stop$'
+  - '^  stop +bin/dev down$'
+  - '^  in +~/code/shop$'
+  - '^  start +foreman start$'
+  - '^Each command runs in the folder it is given\.$'
+  - '^walkdown will not run these until a person confirms them\. They run with that person.s whole account\.$'
+  - '^Any change to a command or the folder waits to be confirmed again\.$'
   - '^  At a terminal:  walkdown hub confirm --project shop$'
   - '^  On the hub''s page:  http://hub.walkdown.localhost:4700/hub/$'
+  - '^The stop command bin/dev down was removed, because it went with the old start command\.$'
+  - '^The start command waits to be confirmed again: walkdown hub confirm --project shop$'
 anchors:
-  - { id: cli.hub.command, match: '^    (start|stop|in) +\S' }
-  - { id: cli.hub.command.waits, match: '^  (walkdown will not run|Any change|At a terminal|On the hub''s page)' }
+  - { id: cli.hub.command, match: '^  (start|stop|in) +\S' }
+  - { id: cli.hub.command.waits, match: '^(walkdown will not run|Any change|  At a terminal|  On the hub''s page)' }

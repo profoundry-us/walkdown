@@ -197,5 +197,154 @@
       "Only the first moment is drawn: a hub already answers. The second, where a serve given <code>--blueprint</code> holds the port and the command ends 1, needs two servers and is checked by test/serve-hub-cli.test.js.",
       "The design's first line for a serve given a blueprint ends <em>It prefers &lt;id&gt;.</em> Built, the list's <code>(default)</code> mark and the line under it say so instead."
     ]
+  },
+  "hub-page": {
+    "title": "the hub page",
+    "redlines": [
+      "Shop&rsquo;s commands are drawn in full on this page too: the build shows the Start, Stop and In rows and Confirm on every project that has a start command. The design left them to <i>hub-page-confirm</i> and drew a note in their place.",
+      "Blog, with no start command, carries the line that says how to give it one (<code>walkdown hub command set</code>). The design drew blog with its range and apps only.",
+      "The pool&rsquo;s count joins the projects with <i>and</i>, as the command line prints it: &ldquo;shop 93 of 98 and blog 100 of 100&rdquo;. The design drew a comma.",
+      "The standard ports count reads the build&rsquo;s own list (64 others here); the design drew 22. <i>Usually for</i> is the list&rsquo;s own wording for each port.",
+      "A folder reads <code>~/code/shop</code> under the home folder and whole anywhere else, with the whole path as its title. The hub works the short form out and sends it beside the path.",
+      "The warning the design drew below the page, for comparison, is not drawn: this machine has no overlap. The build shows it in the same place, above the hub&rsquo;s own ports.",
+      "Drawn over the example machine in a temporary home: its folder stands for the home folder, its ports are put back to the example&rsquo;s (6100, 4700), and db answers through a stand-in while the page is drawn."
+    ]
+  },
+  "hub-page-confirm": {
+    "title": "the hub page, confirming commands",
+    "redlines": [
+      "One moment is drawn: shop&rsquo;s commands not yet confirmed, the page opened at <code>#shop</code> (the card the panel&rsquo;s link lands on is outlined). The design&rsquo;s later moments (a command changed, confirmed, starting, up with Stop, a failed start, a plain Stop, no Stop) are built and checked, and not drawn here.",
+      "The commands grid stays in every moment. The design hid Start, Stop and In while starting, when up and after a failure; the build keeps them, so the text that ran is always beside the button.",
+      "Confirm waits a moment and a half after a command changes, so a press already on its way lands on nothing rather than on text just drawn. The design drew no wait.",
+      "A start that fails shows its output only on the page that pressed Start. Opened again, or after a Start pressed in the panel, the page cannot show the failure: the hub keeps no record of a start that has ended.",
+      "The pool, held-by-nobody and standard ports sections are drawn as they are built; the design left them to <i>hub-page</i>.",
+      "Blog says how to give it apps as well as a start command. The design drew <i>No apps yet.</i> alone.",
+      "Drawn over the example machine in a temporary home: its folder stands for the home folder, its ports are put back to the example&rsquo;s (6100, 4700), and db answers through a stand-in while the page is drawn."
+    ]
+  },
+  "app-not-answering-start": {
+    "title": "the not-answering line, with Start",
+    "redlines": [
+      "The badge is the panel&rsquo;s warning badge, readable on the desk; the design drew a red-on-red pill. Each piece of the line sits on its own pill.",
+      "The line wraps rather than cuts: with a long folder the badge stays on the first row and the command and Start move to the next. At this width it is one row, as drawn.",
+      "The tooltip on the dimmed App side says the start command is waiting to be confirmed on the hub&rsquo;s page when it is; where Start is offered it reads as drawn.",
+      "Pressed, Start says <i>Starting shop: bin/dev, in ~/code/shop. The design stays shown until web answers.</i> A start that keeps running and never answers shows the end of its output as it goes, with no second Start.",
+      "The design is shown while web does not answer; the drawing cannot frame it, so the box stands where it is shown.",
+      "Drawn over the example blueprint, told that its local target is shop&rsquo;s web on the example machine; the hub the panel asks is that machine&rsquo;s, in a temporary home."
+    ]
+  },
+  "app-not-answering-unconfirmed": {
+    "title": "the not-answering line, not confirmed",
+    "redlines": [
+      "The link to the hub&rsquo;s page sits on its own row under the command; the design drew it at the end of the one row.",
+      "The tooltip on the dimmed App side reads <i>Its start command waits to be confirmed on the hub&rsquo;s page.</i> The design said <i>Start it from the line below</i>.",
+      "The badge is the panel&rsquo;s warning badge; the design drew a red-on-red pill.",
+      "Confirmed on the hub&rsquo;s page, the line offers Start without a reload: the panel asks the hub again every few seconds while the app does not answer.",
+      "The design is shown while web does not answer; the drawing cannot frame it, so the box stands where it is shown.",
+      "Drawn over the example blueprint, told that its local target is shop&rsquo;s web on the example machine; the hub the panel asks is that machine&rsquo;s, in a temporary home."
+    ]
+  },
+  "app-start-failed": {
+    "title": "a start that failed",
+    "redlines": [
+      "The output begins with the hub&rsquo;s own line, <code>[walkdown] &lt;time&gt; in ~/code/shop: bin/dev</code>, before what the command printed; the design drew the command&rsquo;s lines alone.",
+      "The badge stays the warning badge and the failure box uses the panel&rsquo;s own colours; the design drew orange on pale.",
+      "The failure is shown only by the panel that pressed Start. Opened again after the start has ended, the panel offers Start with no failure, because the hub keeps no record of a start that ended; opened while it still runs, it follows it and, if it ends with web down, says only that <code>bin/dev</code> ended, with its output.",
+      "The design is shown while web does not answer; the drawing cannot frame it, so the box stands where it is shown.",
+      "Drawn over the example blueprint, told that its local target is shop&rsquo;s web on the example machine; the hub the panel asks is that machine&rsquo;s, in a temporary home."
+    ]
+  },
+  "cli/hub-list": {
+    "title": "walkdown hub lists each project, its range, its apps and whether each is up; walkdown hub range lists the ranges; an empty machine says so",
+    "redlines": [
+      "The db row also says \"; not started by walkdown\", because the hub tells an app it did not start from one it did, and the draft shows it on web only.",
+      "The draft's two later moments are not in the capture. `walkdown hub range` with a third project that has no range is checked by \"a project with no range is listed by walkdown hub range with the command that gives it one\", and the machine with nothing set up by \"a machine where nothing is set up says so, and gives the command that starts it\", both in test/hub-cli.test.js. The first port the empty machine suggests is whatever the hub finds free, where the draft says 6100."
+    ]
+  },
+  "cli/hub-write-needs-project": {
+    "title": "A hub write is refused until --project names the project",
+    "redlines": [
+      "The draft's second moment, a project nobody registered, is in the capture. Its third moment, the project named and run from shop's folder, is not: the build prints only \"blog's range is now 6200 to 6299.\" and not the draft's \"It was written under blog on this machine.\" and \"Nothing in ~/code/shop or ~/code/blog was read or changed.\" The write itself is checked by \"a write names its project, and does not take it from the folder it is run in\" in test/hub-cli.test.js."
+    ]
+  },
+  "cli/hub-ports": {
+    "title": "walkdown hub ports lists every range, pool port and standard port that matters, and what is using each",
+    "redlines": [
+      "The db row also says \"; not started by walkdown\", as in hub-list, where the draft leaves it out.",
+      "The count of other standard ports reads 63, because the shipped list holds 65 ports and the draft drew 24."
+    ]
+  },
+  "cli/hub-standard": {
+    "title": "walkdown hub standard lists every standard port, what it is for, and whether it is in use",
+    "redlines": [
+      "The list is the shipped one, 66 ports with the one added here (65 came with walkdown), where the draft draws 25. Its details are the shipped list's words, so they differ from the draft's. The kinds on rows the draft does not draw (AI, cluster, monitoring, storage, secrets, discovery, testing, cloud, debugging, dev tool, automation) are the build's.",
+      "The port added on this machine, 5450, has no kind and its NAME reads \"-\", where the draft names it \"mail\"."
+    ]
+  },
+  "cli/hub-range-refused": {
+    "title": "A range over walkdown's own ports is refused, and a free one offered",
+    "redlines": [
+      "The first port suggested is the first free hundred the hub finds, 3200 on this machine's example, where the draft suggests 6100."
+    ]
+  },
+  "cli/hub-range-overlap-warned": {
+    "title": "A range that overlaps another project's is recorded, with a warning",
+    "redlines": [
+      "The first port suggested for the move is the first free hundred the hub finds, 3200 here, where the draft suggests 6200."
+    ]
+  },
+  "cli/hub-claim": {
+    "title": "walkdown hub claim gives a worktree a port per app",
+    "redlines": [
+      "The line about 6103 says which program is using it, \"a program is using it: node\", where the draft says only that a program is.",
+      "The command is typed with a relative folder, <code>--for ../shop-login</code>, where the draft types <code>~/code/shop-login</code>; the capture's folder is a path under the machine's root."
+    ]
+  },
+  "cli/hub-command-set": {
+    "title": "walkdown hub command set records the start and stop commands, which wait to be confirmed",
+    "redlines": [
+      "The scenario runs a middle command the draft does not draw, <code>--stop \"bin/dev down\"</code> alone, which sets up the draft's second moment. It prints the recorded commands and \"The commands wait to be confirmed again: walkdown hub confirm --project shop\".",
+      "The first command is typed <code>--start bin/dev --stop \"bin/dev stop\" --in .</code>, where the draft types the start quoted and <code>--in ~/code/shop</code>."
+    ]
+  },
+  "cli/hub-confirm": {
+    "title": "A person confirms a project's commands at a terminal, after a yes",
+    "redlines": [
+      "The draft's second moment, the same command answered no, is not in the capture: the first answer confirms the commands, so a second run says they are already confirmed. It is checked by \"a person who answers no confirms nothing, and a command changed after a yes waits again\" in test/hub-cli.test.js."
+    ]
+  },
+  "cli/hub-start": {
+    "title": "walkdown hub start runs the confirmed command and says when each app is up",
+    "redlines": [
+      "The apps come up after 1s, where the draft says 4s: the fixture's servers open after a second."
+    ]
+  },
+  "cli/hub-start-failed": {
+    "title": "A start that does not bring the app up shows the end of the command's output",
+    "redlines": [
+      "The start command exited \"after 1s\", where the draft says 2s.",
+      "The draft's blog moment is not in the capture. It is checked by \"a start that waits on an app that never opens ends with the output tail, and exits 1\" in test/hub-cli.test.js, which shortens the wait; a real start waits 20s for each app, where the draft says 30s."
+    ]
+  },
+  "cli/hub-stop-not-started": {
+    "title": "walkdown hub stop refuses an app walkdown did not start, when there is no stop command",
+    "redlines": [
+      "The draft's shop moment, where walkdown started the app and no stop command is needed, is not in the capture. It is checked by \"a start of a program already up says so and runs nothing, and a stop without a stop command signals only what walkdown ran\" in test/hub-cli.test.js."
+    ]
+  },
+  "cli/hub-install": {
+    "title": "walkdown hub install starts the hub now and at every login",
+    "redlines": [
+      "The registered output adds a line the draft does not draw, \"Its login item: ~/Library/LaunchAgents/dev.walkdown.hub.plist\".",
+      "The walkdown it names is ~/src/walkdown/bin/walkdown.js in the capture, the folder the scenario runs it from, where the draft draws ~/.walkdown/walkdown/bin/walkdown.js. The prompt reads ~/shop where the draft reads ~/code/shop.",
+      "The draft's two held-port moments are not in the capture: \"an install where a walkdown serve started by hand holds the port says which, and starts nothing\" and \"an install on a machine whose port is held by a program that is not walkdown says so, and starts nothing\" in test/hub-cli.test.js check them."
+    ]
+  },
+  "cli/lint-target-app-unknown": {
+    "title": "Lint warns about a target naming an app this machine does not know",
+    "redlines": [
+      "The summary counts read \"0 rules, 0 screens, 0 anchors, 0 threads, 0 runs\", because the fixture's blueprint is empty; the draft draws \"9 rules, 6 screens, 21 anchors, 2 threads, 3 runs\". The prompt reads ~/shop where the draft reads ~/code/shop.",
+      "The draft's second moment, a machine where shop has no range, is not in the capture. It is checked by \"lint warns where this machine has no such app, and says what to run: machine C has a range, machine D has none\" in test/hub-targets.test.js."
+    ]
   }
 }

@@ -212,6 +212,12 @@ agent is such a program. That agents go through `walkdown hub` and never write t
 files is a rule for agents, in each blueprint's instructions, and nothing here
 enforces it.
 
+The check for a terminal, and the refusal of `--as-agent`, are of the same kind. A
+program running as the person can give `walkdown hub confirm` a terminal of its own
+making and answer it, and an agent that drives a browser can press Confirm on the
+hub's page. Both were tried and both work (review, 2026-12-07). They stop an agent
+that confirms by habit or by mistake. They do not stop one that sets out to.
+
 Nothing is restarted automatically, at login or after a crash.
 
 ### 6. The hub starts at login

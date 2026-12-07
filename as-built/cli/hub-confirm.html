@@ -53,9 +53,9 @@
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub confirm --project shop</div>
       <div class="ln">Confirm these commands for shop:</div>
       <div data-testid="cli.hub.confirm.command">
-      <div class="ln">    start       bin/dev</div>
-      <div class="ln">    stop        bin/dev stop</div>
-      <div class="ln">    in          ~/code/shop</div>
+      <div class="ln">  start       bin/dev</div>
+      <div class="ln">  stop        bin/dev stop</div>
+      <div class="ln">  in          ~/code/shop</div>
       </div>
       <div data-testid="cli.hub.confirm.ask">
       <div class="ln">Let walkdown run these for shop, with your account, when asked? [y/N] y</div>
@@ -69,5 +69,8 @@
   </div>
   <div class="as-built-ring"></div>
   <div class="as-built-label">As-built</div>
+  <details class="as-built-notes" open><summary>Redlines</summary><ul>
+    <li>The draft's second moment, the same command answered no, is not in the capture: the first answer confirms the commands, so a second run says they are already confirmed. It is checked by "a person who answers no confirms nothing, and a command changed after a yes waits again" in test/hub-cli.test.js.</li>
+  </ul></details>
 </body>
 </html>

@@ -10,13 +10,15 @@ then:
 exit: 0
 expect:
   - '^Added 5450 to this machine.s standard ports: the team.s mail catcher\.$'
+  - '^walkdown will not give it out from a pool, or put it in a suggested range\.$'
+  - '^To take it out: walkdown hub standard remove 5450$'
   - '^Never given out from a pool, and never inside a suggested range\.$'
-  - '^  5432 +in use +postgres +PostgreSQL\. shop.s db\. Came with walkdown$'
-  - '^  6379 +in use +redis +Redis\. Came with walkdown$'
-  - '^  5450 +free +- +the team.s mail catcher\. Added on this machine$'
-  - '^  3306 +free +- +MySQL and MariaDB\. Came with walkdown$'
-  - '^  5000 +free +- +Flask dev server, and AirPlay Receiver on macOS\. Came with walkdown$'
-  - '^  7000 +free +- +AirPlay Receiver on macOS\. Came with walkdown$'
+  - '^  database +5432 +in use +postgres +PostgreSQL\. shop.s db\. Came with walkdown$'
+  - '^  cache +6379 +in use +redis +Redis\. Came with walkdown$'
+  - '^  - +5450 +free +- +the team.s mail catcher\. Added on this machine$'
+  - '^  database +3306 +free +- +MySQL and MariaDB\. Came with walkdown$'
+  - '^  macOS +5000 +free +- +Flask dev server, and AirPlay Receiver on macOS\. Came with walkdown$'
+  - '^  macOS +7000 +free +- +AirPlay Receiver on macOS\. Came with walkdown$'
   - '^2 are in use\. To add a port: walkdown hub standard add <port> --use <text>$'
 anchors:
-  - { id: cli.hub.standard.port, match: '^  \d+ +(in use|free) ' }
+  - { id: cli.hub.standard.port, match: '^  \S.{0,10} +\d+ +(in use|free) ' }

@@ -52,36 +52,38 @@
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub ports</div>
       <div class="ln">walkdown hub ports: every port walkdown knows of on this machine</div>
-      <div class="ln">  NAME        PORT   NOW            PROGRAM           DETAIL</div>
+      <div class="ln">  NAME        PORT   NOW            PROGRAM         DETAIL</div>
+      <div class="ln"></div>
       <div data-testid="cli.hub.ports.range">
-      <div class="ln">  RANGES  a hundred ports each, named by the first</div>
-      <div class="ln">  walkdown    4700 to 4799   walkdown's own: the hub, its scratch copies and dev servers</div>
+      <div class="ln">RANGES  a hundred ports each, named by the first</div>
+      <div class="ln">walkdown      4700 to 4799   walkdown's own: the hub, and the servers walkdown starts for itself</div>
       <div data-testid="cli.hub.ports.listening">
-      <div class="ln">    hub       4700   in use         node              this hub</div>
+      <div class="ln">  hub         4700   in use         node            this hub</div>
       </div>
-      <div class="ln">  shop        6100 to 6199</div>
+      <div class="ln">shop          6100 to 6199</div>
       <div data-testid="cli.hub.ports.pool">
-      <div class="ln">    web       6100   up             node</div>
-      <div class="ln">    api       6101   not answering  -</div>
+      <div class="ln">  web         6100   up             node            not started by walkdown</div>
+      <div class="ln">  api         6101   not answering  -</div>
       </div>
+      <div class="ln">  db          5432   up             postgres        its own port, outside the range; not started by walkdown</div>
+      <div class="ln">blog          6200 to 6299</div>
+      <div class="ln">  no apps yet</div>
+      </div>
+      <div class="ln"></div>
+      <div class="ln">POOL  the rest of each range. A worktree is given one port per app, and gives it back</div>
+      <div class="ln">  web         6102   in use         node            shop, ~/code/shop-search</div>
+      <div class="ln">  -           6103   in use         node            shop. Not started by walkdown; passed over</div>
+      <div class="ln">  web         6104   free           -               shop, ~/code/shop-login</div>
+      <div class="ln">  api         6105   free           -               shop, ~/code/shop-login</div>
+      <div class="ln">  -           6107   in use         unknown program shop. Not started by walkdown; passed over</div>
+      <div class="ln">  Free to give out: shop 93 of 98, blog 100 of 100.</div>
+      <div class="ln">  A port in use that walkdown did not start is passed over when ports are given out.</div>
+      <div class="ln"></div>
       <div data-testid="cli.hub.ports.standard">
-      <div class="ln">    db        5432   up             postgres          its own port, outside the range</div>
+      <div class="ln">STANDARD  ports common tools use by default. Never given out, never inside a suggested range</div>
+      <div class="ln">  database    5432   in use         postgres        PostgreSQL. shop's db</div>
+      <div class="ln">  cache       6379   in use         redis           Redis. No project declares it</div>
       </div>
-      <div class="ln">  blog        6200 to 6299</div>
-      <div class="ln">    no apps yet</div>
-      </div>
-      <div class="ln"></div>
-      <div class="ln">  POOL  the rest of each range. A worktree is given one port per app, and gives it back</div>
-      <div class="ln">    web       6102   in use         node              shop, ~/code/shop-search</div>
-      <div class="ln">    -         6103   in use         node              shop's range. Not started by walkdown</div>
-      <div class="ln">    web       6104   free           -                 shop, ~/code/shop-login</div>
-      <div class="ln">    api       6105   free           -                 shop, ~/code/shop-login</div>
-      <div class="ln">    -         6107   in use         unknown program   shop's range. Not started by walkdown</div>
-      <div class="ln">    Free to give out: shop 93 of 98 and blog 100 of 100.</div>
-      <div class="ln"></div>
-      <div class="ln">  STANDARD  ports common tools use by default. Never given out, never inside a suggested range</div>
-      <div class="ln">    db        5432   in use         postgres          PostgreSQL. shop's db</div>
-      <div class="ln">    -         6379   in use         redis             Redis. No project declares it</div>
       <div data-testid="cli.hub.ports.standard-rest">
       <div class="ln">  63 other standard ports are free. `walkdown hub standard` lists them all.</div>
       </div>
@@ -92,5 +94,9 @@
   </div>
   <div class="as-built-ring"></div>
   <div class="as-built-label">As-built</div>
+  <details class="as-built-notes" open><summary>Redlines</summary><ul>
+    <li>The db row also says "; not started by walkdown", as in hub-list, where the draft leaves it out.</li>
+    <li>The count of other standard ports reads 63, because the shipped list holds 65 ports and the draft drew 24.</li>
+  </ul></details>
 </body>
 </html>

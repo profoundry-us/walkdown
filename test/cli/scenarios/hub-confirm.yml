@@ -8,14 +8,14 @@ command: [hub, confirm, --project, shop]
 exit: 0
 expect:
   - '^Confirm these commands for shop:$'
-  - '^    start +bin/dev$'
-  - '^    stop +bin/dev stop$'
-  - '^    in +~/code/shop$'
+  - '^  start +bin/dev$'
+  - '^  stop +bin/dev stop$'
+  - '^  in +~/code/shop$'
   - '^Let walkdown run these for shop, with your account, when asked\? \[y/N\] y$'
   - '^Confirmed\. It is recorded against exactly these commands and this folder\.$'
   - '^If either command or the folder changes, walkdown asks again\.$'
   - '^Nothing was run\. To start shop: walkdown hub start --project shop$'
 anchors:
-  - { id: cli.hub.confirm.command, match: '^    (start|stop|in) +\S' }
+  - { id: cli.hub.confirm.command, match: '^  (start|stop|in) +\S' }
   - { id: cli.hub.confirm.ask, match: '^Let walkdown run these for shop' }
   - { id: cli.hub.confirm.done, match: '^(Confirmed\.|If either command|Nothing was run)' }

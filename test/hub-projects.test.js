@@ -275,6 +275,8 @@ test('standard ports: the shipped list is sound, and a machine adds and removes 
   assert.ok(
     STANDARD_PORTS.every((s) => Number.isInteger(s.port) && s.port > 0 && s.use.length > 2),
   );
+  // Each names its kind in a word or two that fit a column twelve wide, for the lists that name a port by it.
+  assert.ok(STANDARD_PORTS.every((s) => /^\S+( \S+)?$/.test(s.kind) && s.kind.length < 12));
   for (const p of [5432, 3306, 6379, 27017, 3000, 5173, 8080, 11434, 1025, 8025, 7000, 5000]) {
     assert.ok(ports.includes(p), `${p} should be listed`);
   }
@@ -287,6 +289,12 @@ test('standard ports: the shipped list is sound, and a machine adds and removes 
     from: 'machine',
   });
   const added = hub.standardPorts().find((s) => s.port === 7777);
+  assert.equal(added.kind, null, 'a port added here has no kind');
+  assert.equal(hub.standardPorts().find((s) => s.port === 5432).kind, 'database');
+  assert.equal(
+    hub.ports().rows.find((r) => r.kind === 'standard' && r.port === 6379).standardKind,
+    'cache',
+  );
   assert.deepEqual(
     { port: added.port, use: added.use, from: added.from },
     { port: 7777, use: 'the studio render farm', from: 'machine' },

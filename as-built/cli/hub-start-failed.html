@@ -52,7 +52,6 @@
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub start --project shop</div>
       <div class="ln">Running `bin/dev` in ~/code/shop, in your login shell and apart from this terminal.</div>
-      <div class="ln">It keeps running if this terminal closes or the hub restarts.</div>
       <div data-testid="cli.hub.start.failed">
       <div class="ln">web did not come up at 6100.</div>
       <div class="ln">The start command exited with status 1 after 1s.</div>
@@ -69,5 +68,9 @@
   </div>
   <div class="as-built-ring"></div>
   <div class="as-built-label">As-built</div>
+  <details class="as-built-notes" open><summary>Redlines</summary><ul>
+    <li>The start command exited "after 1s", where the draft says 2s.</li>
+    <li>The draft's blog moment is not in the capture. It is checked by "a start that waits on an app that never opens ends with the output tail, and exits 1" in test/hub-cli.test.js, which shortens the wait; a real start waits 20s for each app, where the draft says 30s.</li>
+  </ul></details>
 </body>
 </html>

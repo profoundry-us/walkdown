@@ -9,9 +9,9 @@ exit: 2
 expect:
   - '^Nothing was stopped\.$'
   - '^Without a stop command, walkdown stops only what its own start ran\.$'
-  - '^blog''s app web was not started by walkdown\.$'
+  - '^blog''s app was not started by walkdown\.$'
   - '^To give blog a stop command, then confirm it:$'
-  - '^  walkdown hub command set --project blog --stop "…"$'
+  - '^  walkdown hub command set --project blog --stop "<the command that stops blog>"$'
   - '^  walkdown hub confirm --project blog$'
 anchors:
   - { id: cli.refusal, match: '^(Nothing was stopped|Without a stop|blog.s app|To give blog|  walkdown hub)' }

@@ -5,6 +5,8 @@ rule: hub.running.start-outlives-the-asker
 fixture: hub-startable
 cwd: code/shop
 command: [hub, start, --project, shop]
+then:
+  - command: [hub, start, --project, shop]
 exit: 0
 expect:
   - '^Running `bin/dev` in ~/code/shop, in your login shell and apart from this terminal\.$'
@@ -13,6 +15,7 @@ expect:
   - '^  api +up at 6101$'
   - '^  db +up at 5432$'
   - '^shop is up after \d+s\.$'
+  - '^shop is already up: web at 6100, api at 6101 and db at 5432 answer\. Nothing was run\.$'
 anchors:
   - { id: cli.hub.start.running, match: '^(Running `|It keeps running)' }
   - { id: cli.hub.start.up, match: '^(  (web|api|db) +up at|shop is up)' }

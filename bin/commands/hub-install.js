@@ -64,9 +64,8 @@ async function install(args) {
     console.error(`The hub is registered with ${system}, and nothing was started.`);
     if (hand) {
       console.error(`Port ${port} is held by a walkdown serve started by hand: ${holder}.`);
-      console.error(
-        `The hub starts at the next login. Stop that serve, then run \`walkdown hub install\` again to start it now.`,
-      );
+      console.error('The hub starts at your next login.');
+      console.error('To start it now, stop that serve, then run `walkdown hub install` again.');
     } else {
       console.error(`A program not started by walkdown is using port ${port}: ${holder}.`);
       console.error('Stop it, then run `walkdown hub install` again.');

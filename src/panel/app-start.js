@@ -225,7 +225,11 @@ export function appLine(origin, cameUp) {
   const app = S.data.appHub.app;
   const c = hub.view.commands;
   const cmd = html`<code style=${CODE}>${c.start}</code>`;
-  const dir = html`<code style=${CODE}>${c.in ?? hub.view.folder ?? ''}</code>`;
+  // The folder as a person reads it (`~/code/shop`), worked out by the hub;
+  // the whole path is its title, and what Start sends is the path itself.
+  const path = c.in ?? hub.view.folder ?? '';
+  const shownDir = (c.in ? c.inShown : hub.view.folderShown) ?? path;
+  const dir = html`<code style=${CODE} title=${shownDir === path ? nothing : path}>${shownDir}</code>`;
   const down = html`<span class="badge badge-warning badge-sm gap-1.5 font-medium"
     data-testid="panel.app-down" role="status">
     ${app} is not answering at <code>${host}</code>.</span>`;

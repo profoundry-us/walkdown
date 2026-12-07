@@ -345,7 +345,12 @@ test(`a confirm whose shown commands differ answers 409 with the current ones an
   });
   assert.equal(r.status, 409);
   assert.equal(r.body.changed, true);
-  assert.deepEqual(r.body.commands, { ...blogShown(hub), confirmed: false });
+  // The folder as a person reads it rides beside the recorded one.
+  assert.deepEqual(r.body.commands, {
+    ...blogShown(hub),
+    confirmed: false,
+    inShown: blogShown(hub).in,
+  });
   assert.match(r.body.error, /changed after they were shown, so nothing was confirmed/);
   assert.equal(isConfirmed(hub, 'blog'), false);
 
@@ -453,4 +458,46 @@ test('a start or a stop that names the commands it showed runs nothing once they
   assert.equal(stop.status, 409);
   assert.equal(stop.body.changed, true);
   assert.equal(stop.body.commands.stop, 'exit 0');
+});
+
+test("a folder under the person's home reads ~/…, beside the path it is, and is never what a change compares", async () => {
+  const { ask, hub, hubPage, root, folder } = await fresh();
+  hub.setRange('shop', 6100);
+  hub.setApp('shop', 'web', { place: 0 });
+  const worktree = join(root, 'shop-search');
+  mkdirSync(worktree);
+  hub.claim('shop', worktree, ['web']);
+  const home = process.env.HOME;
+  process.env.HOME = root;
+  try {
+    const { body } = await ask('GET', '/hub/api/projects/shop');
+    assert.equal(body.project.folder, folder);
+    assert.equal(body.project.folderShown, '~/shop');
+    assert.equal(body.project.commands.in, folder);
+    assert.equal(body.project.commands.inShown, '~/shop');
+    const ports = await ask('GET', '/hub/api/ports');
+    const held = ports.body.rows.find((r) => r.holder === worktree);
+    assert.equal(held.holderShown, '~/shop-search');
+
+    // What a person was shown is the recorded text: the short form is not it.
+    const c = body.project.commands;
+    const short = await ask('POST', '/hub/api/projects/blog/confirm', {
+      origin: hubPage,
+      body: { shown: { ...blogShown(hub), in: '~/shop' } },
+    });
+    assert.equal(short.status, 409);
+    assert.equal(isConfirmed(hub, 'blog'), false);
+    const start = await ask('POST', '/hub/api/projects/shop/start', {
+      origin: hubPage,
+      body: { shown: { start: c.start, in: c.inShown } },
+    });
+    assert.equal(start.status, 409);
+    assert.equal(start.body.commands.inShown, '~/shop');
+  } finally {
+    process.env.HOME = home;
+  }
+  // Anywhere else, the folder is read whole.
+  const { body } = await ask('GET', '/hub/api/projects/shop');
+  assert.equal(body.project.folderShown, folder);
+  assert.equal(body.project.commands.inShown, folder);
 });

@@ -24,8 +24,8 @@
  * tree's own blueprint; no verdict, pin or reply is ever posted.
  */
 import { spawn } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { createServer } from 'node:http';
+import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { createServer, request } from 'node:http';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -51,6 +51,9 @@ const args = process.argv.slice(2);
 const portAt = args.indexOf('--port');
 const PORT = portAt >= 0 ? Number(args[portAt + 1]) : 4732;
 const only = args.filter((a, i) => !a.startsWith('--') && (portAt < 0 || i !== portAt + 1));
+// The example machine's own serve (see `machine` on a state): the hub's page,
+// and the hub the panel asks. Never 4700: that port is a person's own hub.
+const HUB_PORT = PORT + 1;
 
 /* ---- the states --------------------------------------------------------- */
 
@@ -409,7 +412,176 @@ const STATES = {
       ['wait', 800],
     ],
   },
+
+  /*
+   * ADR 0019: the hub's own page, and the panel's line where this machine's
+   * hub knows how to start the app. Each is drawn over the example machine
+   * (`raiseMachine` below): a temporary home whose hub keeps shop, in
+   * ~/code/shop with web and api in 6100 to 6199 and db on 5432, and blog, in
+   * 6200 to 6299, served on HUB_PORT. `machine` says how it stands while the
+   * state is drawn: web answering, shop's commands confirmed, a start that
+   * fails. `hubPage` draws the hub's page at that address instead of the
+   * panel; the panel states are the example's panel, told that its local
+   * target is shop's web (`withHub`), asking that hub.
+   */
+  'hub-page': { machine: { web: true }, hubPage: '/hub/', steps: [['wait', 3500]] },
+  'hub-page-confirm': { machine: { web: true }, hubPage: '/hub/#shop', steps: [['wait', 3500]] },
+  'app-not-answering-start': {
+    machine: { confirmed: true },
+    steps: [
+      ['fn', `r => r.querySelector('[data-testid="panel.app-start"]')`],
+      ['wait', 600],
+    ],
+  },
+  'app-not-answering-unconfirmed': {
+    machine: {},
+    steps: [
+      ['fn', `r => r.querySelector('[data-testid="panel.app-confirm-on-hub"]')`],
+      ['wait', 600],
+    ],
+  },
+  'app-start-failed': {
+    machine: { confirmed: true, fail: true },
+    steps: [
+      ['fn', `r => r.querySelector('[data-testid="panel.app-start"]')`],
+      ['sr', `r => r.querySelector('[data-testid="panel.app-start"]').click()`],
+      ['fn', `r => r.querySelector('[data-testid="panel.app-start-failed"]')`],
+      ['wait', 600],
+    ],
+  },
 };
+
+/* ---- the example machine -------------------------------------------------- */
+
+/*
+ * The example machine for one state, built by the checks' own `hubMachine`
+ * (checks/checkspace.mjs) in a temporary folder that is the serve's HOME, so
+ * its folders read ~/code/shop as they do on a person's machine. What is in
+ * use comes from the listeners file the hub reads on a temporary home; what
+ * answers is real, so web, and db where nothing here holds 5432, are
+ * listeners of this tool's while a state wants them up.
+ */
+async function raiseMachine({ web = false, confirmed = false, fail = false }) {
+  const cs = await import('../checks/checkspace.mjs');
+  const first = await cs.freeRangeFirst();
+  const m = await cs.hubMachine({
+    first,
+    commands: { start: 'bin/dev', stop: 'bin/dev stop' },
+    confirmed,
+  });
+  if (fail) writeFileSync(join(m.shop, 'fail'), '');
+  const held = [];
+  const listen = (port) =>
+    new Promise((r) => {
+      const s = createServer((_, res) => res.end('the example machine'));
+      s.once('error', () => r(null));
+      s.listen(port, '127.0.0.1', () => r(s));
+    });
+  if (web) {
+    held.push(await listen(first));
+    // db answers as it does on the example machine: where nothing on this
+    // machine holds 5432, a stand-in does for as long as the state is drawn.
+    if (!(await cs.portAnswers(5432))) held.push(await listen(5432));
+  }
+  const dbUp = await cs.portAnswers(5432);
+  writeFileSync(
+    m.listeners,
+    JSON.stringify([
+      { port: HUB_PORT, program: 'node', pid: 1 },
+      ...(web ? [{ port: first, program: 'node', pid: 2 }] : []),
+      { port: first + 2, program: 'node', pid: 3 },
+      { port: first + 3, program: 'node', pid: 4 },
+      { port: first + 7, program: null, pid: null },
+      { port: 6379, program: 'redis', pid: 5 },
+      ...(dbUp ? [{ port: 5432, program: 'postgres', pid: 6 }] : []),
+    ]),
+  );
+  const served = await cs.serveMachine(m, { home: true, port: HUB_PORT });
+  if (served.port !== HUB_PORT) throw new Error(`the machine's serve took ${served.port}`);
+  return { cs, m, served, held, first };
+}
+
+async function lowerMachine({ cs, m, served, held }) {
+  for (const s of held.filter(Boolean)) {
+    s.closeAllConnections();
+    s.close();
+  }
+  const gone = new Promise((r) => served.child.once('exit', r));
+  cs.endMachine(m, served);
+  await gone;
+}
+
+/*
+ * A question the panel put to its own server, put to the machine's serve
+ * instead, as a page under review on that server asks it: from Node, because
+ * a browser keeps the Origin it gave the request.
+ */
+function askMachine(route) {
+  const req = route.request();
+  const u = new URL(req.url());
+  const body = req.postDataBuffer();
+  const headers = {
+    host: `localhost:${HUB_PORT}`,
+    origin: `http://localhost:${HUB_PORT}`,
+    accept: 'application/json',
+    ...(body ? { 'content-type': 'application/json', 'content-length': body.length } : {}),
+  };
+  return new Promise((resolveAsk) => {
+    const out = request(
+      {
+        host: '127.0.0.1',
+        port: HUB_PORT,
+        path: u.pathname + u.search,
+        method: req.method(),
+        headers,
+      },
+      (res) => {
+        const chunks = [];
+        res.on('data', (c) => chunks.push(c));
+        res.on('end', () =>
+          resolveAsk(
+            route.fulfill({
+              status: res.statusCode ?? 502,
+              contentType: 'application/json',
+              body: Buffer.concat(chunks),
+            }),
+          ),
+        );
+      },
+    );
+    out.on('error', () => resolveAsk(route.abort()));
+    out.end(body ?? undefined);
+  });
+}
+
+/* The example's payload, told that its local target is shop's web on the machine. */
+function withHub(data, first) {
+  if (!data) return data;
+  const base = `http://localhost:${first}`;
+  data.appBase = base;
+  data.appTargets = [{ name: 'local', base }];
+  data.appHub = { project: 'shop', app: 'web' };
+  return data;
+}
+
+/*
+ * What a capture over the machine says, said as the example's: its folder is
+ * the home folder (~), its first port 6100, its hub on 4700, and a time in
+ * the output is one fixed time.
+ */
+function steady(html, { m, first }) {
+  let out = html;
+  for (const dir of new Set([realpathSync(m.dir), m.dir])) out = out.split(dir).join('~');
+  out = out.replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z/g, '2026-10-19T09:14:02.000Z');
+  if (first !== 6100)
+    out = out.replace(/\b\d{4}\b/g, (n) => {
+      const k = Number(n) - first;
+      return k >= 0 && k < 200 ? String(6100 + k) : n;
+    });
+  return out
+    .replace(new RegExp(`\\b${HUB_PORT}\\b`, 'g'), '4700')
+    .replace(/Checked \d+s ago/g, 'Checked 2s ago');
+}
 
 /* ---- the capture, in the page --------------------------------------------- */
 
@@ -455,6 +627,13 @@ const STREAM_CSS = `(async () => {
   const r = [...document.querySelectorAll('[data-walkdown-chrome]')].find((e) => e.shadowRoot).shadowRoot;
   const sheet = [...r.querySelectorAll('style')].find((s) => s.textContent.startsWith(base.slice(0, 200)));
   return sheet ? sheet.textContent.slice(base.length) : '';
+})()`;
+
+/* The hub's page, which has no shadow root: its markup, with no script and no link. */
+const HUB_FLATTEN = `(() => {
+  const clone = document.documentElement.cloneNode(true);
+  for (const s of clone.querySelectorAll('script, noscript, link[rel=stylesheet]')) s.remove();
+  return clone.outerHTML;
 })()`;
 
 const inRoot = (fn) =>
@@ -558,6 +737,19 @@ const PLACEHOLDER = (
   <div>THE APP &mdash; the page under review, framed at the chosen viewport.<br>The as-built cannot frame a page: this box stands where the frame stands.</div>
 </div>`;
 
+/* The ring, the label and the Redlines note every as-built page carries, and the embed. */
+const marksOf = (n) => `
+  <div class="as-built-ring" aria-hidden="true"></div>
+  <div class="as-built-label" aria-hidden="true">as-built &mdash; a drawing of the build, redlined after the fact</div>
+  <details class="as-built-notes">
+    <summary>Redlines &mdash; where the build left the design</summary>
+    <ul>
+${n.redlines.map((x) => `      <li>${x}</li>`).join('\n')}
+    </ul>
+  </details>
+  <script src="/embed.js" data-walkdown></script>
+</body>`;
+
 function wrap(id, raw, streamCss) {
   const n = REDLINES[id];
   if (!n) throw new Error(`as-built/redlines.json has no entry for ${id}`);
@@ -575,7 +767,8 @@ function wrap(id, raw, streamCss) {
     .replace(/<body[^>]*>/, '<body>')
     // Whatever port this ran against, the drawing names the declared one. The
     // example app's own address is not this run's, and stays what it is.
-    .replace(/localhost:(?!4310\b)\d+/g, 'localhost:4700');
+    // The example machine's ports (6100 to 6299) are its own, and stay.
+    .replace(/localhost:(?!4310\b|6[12]\d\d\b)\d+/g, 'localhost:4700');
   // The frame: a box, not a page.
   const frame = html.match(/<iframe\b[^>]*style="([^"]*)"[^>]*>\s*<\/iframe>/);
   if (frame)
@@ -608,18 +801,7 @@ function wrap(id, raw, streamCss) {
     '<html lang="en" data-theme="redline">',
     `<html lang="en" data-theme="redline">\n${head}`,
   );
-  const marks = `
-  <div class="as-built-ring" aria-hidden="true"></div>
-  <div class="as-built-label" aria-hidden="true">as-built &mdash; a drawing of the build, redlined after the fact</div>
-  <details class="as-built-notes">
-    <summary>Redlines &mdash; where the build left the design</summary>
-    <ul>
-${n.redlines.map((x) => `      <li>${x}</li>`).join('\n')}
-    </ul>
-  </details>
-  <script src="/embed.js" data-walkdown></script>
-</body>`;
-  html = html.replace('</body>', marks);
+  html = html.replace('</body>', marksOf(n));
   const today = new Date().toISOString().slice(0, 10);
   return `<!doctype html>
 <!--
@@ -632,6 +814,44 @@ ${n.redlines.map((x) => `      <li>${x}</li>`).join('\n')}
   (the panel you are holding, which cannot frame itself). It exists so the
   App side of the fade has something true to show, and so the distance
   between what was designed and what was built is visible on the slider.
+
+  Nothing here is evidence. A verdict given against this page is a verdict
+  about a drawing of the build.
+-->
+${pretty(html)}
+`;
+}
+
+/*
+ * The hub's own page: its markup as captured, its stylesheet inlined (it is
+ * served on the hub's host, and this drawing is not), and the same marks.
+ */
+function wrapHub(id, raw, css) {
+  const n = REDLINES[id];
+  if (!n) throw new Error(`as-built/redlines.json has no entry for ${id}`);
+  const head = `<head>
+<meta charset="utf-8">
+<title>As-built &mdash; walkdown ${n.title}</title>
+<!-- The hub page's own stylesheet (lib/hub/page/hub.css), as it was served. -->
+<style>${css.trim()}</style>
+<style>${MARK_CSS}</style>
+</head>`;
+  const html = raw
+    .replace(/<head>[\s\S]*?<\/head>/, '')
+    .replace(/^<html[^>]*>/, (open) => `${open}\n${head}`)
+    .replace('</body>', marksOf(n));
+  const today = new Date().toISOString().slice(0, 10);
+  return `<!doctype html>
+<!--
+  AS-BUILT: ${n.title}
+
+  A drawing of the machine hub's own page as it was actually built - its
+  markup and stylesheet, captured from a serve over the example machine by
+  tools/as-built.mjs on ${today} and kept by hand since (ADR 0007). It is
+  neither the design (prototype/drafts/${id}.html, which stays as it was
+  drawn) nor the build (lib/hub/page/, served at
+  http://hub.walkdown.localhost:4700/hub/). It exists so the App side of the
+  fade has something true to show.
 
   Nothing here is evidence. A verdict given against this page is a verdict
   about a drawing of the build.
@@ -705,14 +925,19 @@ async function main() {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   page.on('pageerror', (e) => console.log('  page error:', e.message));
   let streamCss = '';
+  let machine = null;
   mkdirSync(OUT, { recursive: true });
   try {
     for (const [id, st] of Object.entries(STATES)) {
       if (only.length && !only.includes(id)) continue;
       process.stdout.write(`${id} `);
-      const url = st.host
-        ? `${hostAt}/?${new URLSearchParams(st.host)}`
-        : `${wd}/?bp=${encodeURIComponent(BP)}#${encodeURIComponent(st.frame ?? FRAME(wd))}`;
+      machine = st.machine ? await raiseMachine(st.machine) : null;
+      const frame = machine ? `http://localhost:${machine.first}/index.html` : st.frame;
+      const url = st.hubPage
+        ? `http://hub.walkdown.localhost:${HUB_PORT}${st.hubPage}`
+        : st.host
+          ? `${hostAt}/?${new URLSearchParams(st.host)}`
+          : `${wd}/?bp=${encodeURIComponent(BP)}#${encodeURIComponent(frame ?? FRAME(wd))}`;
       // Through blank first: the same address with a different hash is a
       // hash navigation, and the pruned panel from the last state would be
       // what this one captures.
@@ -729,7 +954,18 @@ async function main() {
         await page.route(`${APP}/**`, send(200));
         for (const [pattern, how] of st.app) await page.route(pattern, send(how));
       }
-      for (const [pattern, answer] of st.routes ?? [])
+      const routes = [...(st.routes ?? [])];
+      if (machine && !st.hubPage) {
+        const { first } = machine;
+        routes.push([/\/api\/blueprint(\?|$)/, (data) => withHub(data, first)]);
+        // Nothing answers at shop's web while the panel draws its line.
+        await page.route(`http://localhost:${first}/**`, (route) =>
+          route.abort('connectionrefused'),
+        );
+        // The panel asks the hub at its own server; the machine's serve answers.
+        await page.route(`${wd}/hub/api/**`, askMachine);
+      }
+      for (const [pattern, answer] of routes)
         await page.route(pattern, async (route) => {
           let json = null;
           try {
@@ -741,18 +977,34 @@ async function main() {
         });
       await page.goto(url);
       await page.waitForTimeout(2500);
+      if (st.hubPage) {
+        for (const [, v] of st.steps) await page.waitForTimeout(v);
+        const css = await page.evaluate(async () => (await fetch('/hub/hub.css')).text());
+        const raw = steady(await page.evaluate(HUB_FLATTEN), machine);
+        writeFileSync(join(OUT, `${id}.html`), wrapHub(id, raw, css));
+        await lowerMachine(machine);
+        machine = null;
+        console.log('written');
+        continue;
+      }
       for (const [k, v] of st.steps) {
         if (k === 'wait') await page.waitForTimeout(v);
         else if (k === 'fn') await page.waitForFunction(inRoot(v), null, { timeout: 15000 });
         else if (k === 'sr') await page.evaluate(inRoot(v));
       }
       if (!st.host) streamCss = (await page.evaluate(STREAM_CSS)) || streamCss;
-      const raw = await page.evaluate(FLATTEN);
+      let raw = await page.evaluate(FLATTEN);
+      if (machine) {
+        raw = steady(raw, machine);
+        await lowerMachine(machine);
+        machine = null;
+      }
       writeFileSync(join(OUT, `${id}.html`), wrap(id, raw, streamCss));
       console.log('written');
     }
   } finally {
     await browser.close();
+    if (machine) await lowerMachine(machine);
     host.close();
     app.closeAllConnections();
     app.close();

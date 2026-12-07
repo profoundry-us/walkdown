@@ -90,7 +90,7 @@ export function projectNamed(value, { hub, said, args }) {
     `\`walkdown hub ${said}\` changes one project's record on this machine.`,
     "It does not choose the project for you, even from inside that project's folder.",
     labels.length
-      ? `The projects registered here are ${listOf(labels)}.`
+      ? `The projects registered here are ${labels.join(', ')}.`
       : 'No project is registered on this machine yet.',
     'Name one with `--project <name>`, for example:',
     `  ${example}`,
@@ -114,8 +114,9 @@ export function projectToWrite(hub, label) {
     refuseWith([
       `No project is registered as ${label}.`,
       labels.length
-        ? `The projects registered here are ${listOf(labels)}.`
+        ? `The projects registered here are ${labels.join(', ')}.`
         : 'No project is registered on this machine yet.',
+      'Name one with `--project <name>`.',
       'Nothing was written.',
     ]);
     return null;
@@ -146,8 +147,15 @@ export const hubFileThere = () => existsSync(hubRecordFile());
  * @param {string} label
  * @param {(project: string) => any} write
  * @param {(error: any) => string[]} [after] lines under the refusal
+ * @param {(error: any) => string[]} [say] the lines that say what was refused, where the library's sentence is not the one drawn
  */
-export function writeFor(hub, label, write, after = () => ['Nothing was recorded.']) {
+export function writeFor(
+  hub,
+  label,
+  write,
+  after = () => ['Nothing was recorded.'],
+  say = (error) => [error.message],
+) {
   const existed = hubFileThere();
   const project = projectToWrite(hub, label);
   if (!project) return undefined;
@@ -156,7 +164,7 @@ export function writeFor(hub, label, write, after = () => ['Nothing was recorded
   } catch (error) {
     if (!error?.refused) throw error;
     undoAdd(hub, project, existed);
-    refuseWith([error.message, ...after(error)]);
+    refuseWith([...say(error), ...after(error)]);
     return undefined;
   }
 }

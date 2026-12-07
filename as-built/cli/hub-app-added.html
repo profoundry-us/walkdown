@@ -55,15 +55,14 @@
       <div class="ln">web is at 6100, place 0 of shop's range 6100 to 6199.</div>
       </div>
       <div class="ln">A blueprint of shop can now name it: `app: web` in its local target.</div>
-      <div class="ln">`walkdown hub ports` lists it.</div>
       <div class="ln exit">[exit 0]</div>
       <div class="ln prompt"><b>~/code/shop $</b> walkdown hub app add --project shop --name db --port 5432</div>
       <div class="ln">db is at 5432. That port is its own, outside shop's range 6100 to 6199.</div>
-      <div class="ln">5432 is a standard port (PostgreSQL). An app may declare one; walkdown still never hands it to a worktree.</div>
       <div data-testid="cli.hub.app.in-use">
-      <div class="ln">postgres is using 5432 now. That is not a warning: the app may simply be running.</div>
+      <div class="ln">postgres is using 5432 now. The app may simply be running, so this is not a warning.</div>
       </div>
       <div class="ln">`walkdown hub ports` lists it.</div>
+      <div class="ln">walkdown warns if another project declares the same port.</div>
     <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
   </div>
   <div class="as-built-ring"></div>
