@@ -9,17 +9,18 @@
  * WALKDOWN_TEST_TTY_ANSWER. All three are honoured only on a temporary home
  * (lib/machine-hub.js), which every scenario has.
  *
- * The fixtures that really start programs (hub-start-machine and its kin) use
- * real ports, 6100 and 6101 and 5432, because a start is "up" when a port
- * answers. They take a lock in the system's temp folder for the length of the
- * scenario, and stop what they started when the machine is deleted, so two
- * of them never want the same port at once.
+ * The fixtures that really start programs (hub-startable, hub-failing and
+ * hub-stuck) need real ports, because a start is "up" when a port answers. They
+ * take ports that are free at that moment, so no scenario depends on Postgres
+ * being stopped or a dev server not holding 6100, and what the commands print
+ * is steadied back to the example's numbers (6100, 6101, 5432 and 6200) before
+ * a scenario's expectations or its capture see it (`steadyPorts` below). A
+ * machine stops what it started when it is deleted.
  *
  * Named exports are for test/hub-cli.test.js, which builds the same machines.
  */
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /** Programs listening on the example machine, one each, by what they are. */
@@ -105,34 +106,60 @@ export const shopCommands = (m) =>
 
 /* ------------------------------------------------ programs that really run */
 
-const TAKEN = (name) => join(tmpdir(), `wd-hub-${name}.lock`);
 const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
-/**
- * Hold the ports a real start needs, for as long as the machine lasts, and
- * stop whatever a start left running when it is deleted. Where another
- * scenario holds them the wait is up to a minute, and a lock older than that
- * is taken as stale.
- */
-export function takePorts(m, name = 'ports') {
-  const lock = TAKEN(name);
-  const give_up = Date.now() + 90_000;
+/** A child that prints the first port of `count` in a row that are free now, from 20000 up, at random. */
+const FREE = `
+const net = require('node:net');
+const [count] = process.argv.slice(1).map(Number);
+const free = (port) => new Promise((resolve) => {
+  const s = net.createServer();
+  s.once('error', () => resolve(false));
+  s.listen(port, '127.0.0.1', () => s.close(() => resolve(true)));
+});
+(async () => {
   for (;;) {
-    try {
-      mkdirSync(lock);
-      break;
-    } catch (error) {
-      if (error.code !== 'EEXIST') throw error;
-      if (Date.now() - statSync(lock).mtimeMs > 60_000)
-        rmSync(lock, { recursive: true, force: true });
-      else if (Date.now() > give_up) throw new Error(`fixture: the ports are held by ${lock}`);
-      else pause(100);
-    }
+    const first = 20000 + Math.floor(Math.random() * 20000);
+    let ok = true;
+    for (let i = 0; i < count && ok; i++) ok = await free(first + i);
+    if (ok) return console.log(first);
   }
+})();
+`;
+
+/** The first of `count` ports in a row that are free at this moment. */
+export function freePorts(count = 1) {
+  const r = spawnSync(process.execPath, ['-e', FREE, String(count)], { encoding: 'utf8' });
+  const first = Number(r.stdout.trim());
+  if (!Number.isInteger(first) || first < 1024)
+    throw new Error(`fixture: no free port was found\n${r.stderr}`);
+  return first;
+}
+
+/**
+ * Say, in what this machine's commands print, the example's ports where the
+ * real ones are: `steady` maps a port this machine uses to the one the
+ * example names. A scenario reads 6100, 6101, 5432 and 6200 on any laptop.
+ */
+export function steadyPorts(m, steady) {
+  const put = (text) =>
+    text.replace(/\b\d{5}\b/g, (n) => (steady[n] === undefined ? n : String(steady[n])));
+  const wd = m.wd;
+  m.wd = (args, cwd, input) => {
+    const r = wd(args, cwd, input);
+    return { ...r, stdout: put(r.stdout ?? ''), stderr: put(r.stderr ?? '') };
+  };
+  return put;
+}
+
+/**
+ * Stop what a start left running when the machine is deleted. The ports of
+ * a machine are its own, so nothing else is waited for.
+ */
+export function takePorts(m) {
   const done = m.done;
   m.done = () => {
     stopStarted(m);
-    rmSync(lock, { recursive: true, force: true });
     done();
   };
 }
@@ -198,15 +225,19 @@ function script(dir, name, body) {
 /** Shop with web at 6100, api at 6101 and db at 5432, and a confirmed `bin/dev`, with no stop command, that brings them up after a second. */
 export function startable(m) {
   takePorts(m);
+  const first = freePorts(2);
+  const db = freePorts(1);
+  steadyPorts(m, { [first]: 6100, [first + 1]: 6101, [db]: 5432 });
+  m.ports = { web: first, api: first + 1, db };
   const shop = project(m, 'shop', 'checkout');
   rmSync(join(m.home, 'test-listeners.json'), { force: true });
   delete m.env.WALKDOWN_TEST_LISTENERS;
-  hub(m, 'range', 'set', '--project', 'shop', '--first', '6100');
+  hub(m, 'range', 'set', '--project', 'shop', '--first', String(first));
   hub(m, 'app', 'add', '--project', 'shop', '--name', 'web', '--place', '0');
   hub(m, 'app', 'add', '--project', 'shop', '--name', 'api', '--place', '1');
-  hub(m, 'app', 'add', '--project', 'shop', '--name', 'db', '--port', '5432');
+  hub(m, 'app', 'add', '--project', 'shop', '--name', 'db', '--port', String(db));
   writeFileSync(join(shop, 'bin-servers.cjs'), SERVERS);
-  script(shop, 'dev', `exec "${process.execPath}" bin-servers.cjs 6100 6101 5432`);
+  script(shop, 'dev', `exec "${process.execPath}" bin-servers.cjs ${first} ${first + 1} ${db}`);
   hub(m, 'command', 'set', '--project', 'shop', '--start', 'bin/dev');
   confirmed(m, 'shop');
 }
@@ -214,8 +245,10 @@ export function startable(m) {
 /** Shop whose `bin/dev` prints an error and exits before web answers at 6100. */
 export function failing(m) {
   takePorts(m);
+  const first = freePorts(1);
+  steadyPorts(m, { [first]: 6100 });
   const shop = project(m, 'shop', 'checkout');
-  hub(m, 'range', 'set', '--project', 'shop', '--first', '6100');
+  hub(m, 'range', 'set', '--project', 'shop', '--first', String(first));
   hub(m, 'app', 'add', '--project', 'shop', '--name', 'web', '--place', '0');
   script(
     shop,
@@ -236,8 +269,10 @@ export function failing(m) {
 /** Blog with web at 6200 and a confirmed `bin/dev` that keeps running and never opens it. */
 export function stuck(m, { stop = false } = {}) {
   takePorts(m);
+  const first = freePorts(1);
+  steadyPorts(m, { [first]: 6200 });
   const blog = project(m, 'blog', 'posts');
-  hub(m, 'range', 'set', '--project', 'blog', '--first', '6200');
+  hub(m, 'range', 'set', '--project', 'blog', '--first', String(first));
   hub(m, 'app', 'add', '--project', 'blog', '--name', 'web', '--place', '0');
   script(
     blog,
@@ -342,11 +377,11 @@ export default {
     confirmed(m, 'blog');
     listening(m, [{ port: 6200, program: 'node', pid: 4400 }]);
   },
-  /* Shop's confirmed bin/dev brings web, api and db up after a second. Uses real ports. */
+  /* Shop's confirmed bin/dev brings web, api and db up after a second. Uses ports free at the time, read as the example's. */
   'hub-startable': startable,
-  /* Shop's confirmed bin/dev prints an error and exits. Uses real ports. */
+  /* Shop's confirmed bin/dev prints an error and exits. Uses ports free at the time, read as the example's. */
   'hub-failing': failing,
-  /* Blog's confirmed bin/dev never opens web. Uses real ports. */
+  /* Blog's confirmed bin/dev never opens web. Uses ports free at the time, read as the example's. */
   'hub-stuck': stuck,
   /* A machine whose login items are in a folder of its own, and nothing is listening on 4700. */
   'hub-login'(m) {

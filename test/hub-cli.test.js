@@ -5,13 +5,14 @@
  * (test/cli/scenarios/hub-*.yml), checked by test/cli.test.js.
  *
  * Every machine here is a temporary home (tools/cli-scenarios.mjs), so nothing
- * below touches the real hub, the real login items or a real port - except
- * the one test that starts a program, which asks for ports 6100, 6101 and 5432
- * under the same lock the scenarios use, and skips when something else holds them.
+ * below touches the real hub, the real login items or a port that is not free:
+ * the tests that start a program take ports free at that moment
+ * (tools/cli-fixtures/hub-machine.mjs), and a hub that has to run takes one of
+ * 4720 to 4760.
  */
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import net from 'node:net';
 import { homedir } from 'node:os';
@@ -327,9 +328,7 @@ function spawnWith(env, cwd) {
   );
 }
 
-test('a start of a program already up says so and runs nothing, and a stop without a stop command signals only what walkdown ran @rule:hub.running.start-outlives-the-asker @rule:hub.running.stops-only-its-own', async (t) => {
-  if (await anyHeld([6100, 6101, 5432]))
-    return t.skip('ports 6100, 6101 or 5432 are in use on this machine');
+test('a start of a program already up says so and runs nothing, and a stop without a stop command signals only what walkdown ran @rule:hub.running.start-outlives-the-asker @rule:hub.running.stops-only-its-own', async () => {
   await on('hub-startable', (m, wd) => {
     const first = wd(['hub', 'start', '--project', 'shop']);
     assert.equal(first.status, 0, said(m, first));
@@ -345,8 +344,7 @@ test('a start of a program already up says so and runs nothing, and a stop witho
   });
 });
 
-test('a start that waits on an app that never opens ends with the output tail, and exits 1 @rule:hub.running.failed-start-shows-output', async (t) => {
-  if (await anyHeld([6200])) return t.skip('port 6200 is in use on this machine');
+test('a start that waits on an app that never opens ends with the output tail, and exits 1 @rule:hub.running.failed-start-shows-output', async () => {
   await on('hub-stuck', (m, wd) => {
     m.env.WALKDOWN_TEST_START_WAIT_MS = '2500';
     const r = wd(['hub', 'start', '--project', 'blog'], 'code/blog');
@@ -355,8 +353,7 @@ test('a start that waits on an app that never opens ends with the output tail, a
   });
 });
 
-test('a stop with a confirmed stop command runs it @rule:hub.running.stops-only-its-own', async (t) => {
-  if (await anyHeld([6200])) return t.skip('port 6200 is in use on this machine');
+test('a stop with a confirmed stop command runs it @rule:hub.running.stops-only-its-own', async () => {
   await on('hub-example', (m, wd) => {
     const dir = join(m.root, 'code', 'blog');
     const set = wd(
@@ -461,26 +458,57 @@ test('nothing here touches the real home: a hub write under a temporary home lea
   );
 });
 
+test('nothing starts a project on its own: a crash, and a hub that stops and starts again, leave it down until someone asks @rule:hub.running.nothing-restarts', async () => {
+  await on('hub-startable', async (m, wd) => {
+    const port = await freeHubPort();
+    m.env.WALKDOWN_HUB_PORT = String(port);
+    const running = join(m.home, 'hub', 'run');
+    let hub = await serveHub(m, port);
+    try {
+      // Shop is started through the hub, and is up.
+      const started = wd(['hub', 'start', '--project', 'shop']);
+      assert.equal(started.status, 0, said(m, started));
+      assert.match(said(m, started), /^shop is up after \d+s\.$/m);
+      const [record] = readdirSync(running).filter((f) => f.endsWith('.json'));
+      const first = readFileSync(join(running, record), 'utf8');
+      const web = m.ports.web;
+
+      // Its program crashes: everything the start ran is killed.
+      process.kill(-JSON.parse(first).pid, 'SIGKILL');
+      for (let i = 0; i < 50 && (await answers(web)); i++) await sleep(100);
+      assert.equal(await answers(web), false, 'the app is down');
+
+      // The hub stops and starts again, as it does at login.
+      await stopServe(hub);
+      hub = await serveHub(m, port);
+
+      // For a couple of seconds nothing opens the port, and nothing was started again.
+      await sleep(2500);
+      assert.equal(await answers(web), false, 'nothing started shop again');
+      assert.equal(
+        readFileSync(join(running, record), 'utf8'),
+        first,
+        'no second start is on record',
+      );
+      const listed = said(m, wd(['hub']));
+      assert.match(listed, /^ {2}web +6100 +not answering/m);
+
+      // Someone asks, and it comes back.
+      const again = wd(['hub', 'start', '--project', 'shop']);
+      assert.equal(again.status, 0, said(m, again));
+      assert.match(said(m, again), /^shop is up after \d+s\.$/m);
+      assert.equal(await answers(web), true);
+    } finally {
+      await stopServe(hub);
+    }
+  });
+});
+
 /* --------------------------------------------------------------- helpers */
 
 function writeJson(file, data) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, JSON.stringify(data));
-}
-
-/** Whether anything answers on any of these ports of this machine. */
-async function anyHeld(ports) {
-  const held = await Promise.all(
-    ports.map(
-      (port) =>
-        new Promise((resolve) => {
-          const c = net.connect({ port, host: '127.0.0.1' });
-          c.on('connect', () => (c.destroy(), resolve(true)));
-          c.on('error', () => resolve(false));
-        }),
-    ),
-  );
-  return held.some(Boolean);
 }
 
 /** Listen on the first free port from 4720 to 4760, and return it; 0 when none is. */
@@ -492,7 +520,49 @@ async function listen(server) {
     });
     if (ok) return port;
   }
-  return 0;
+  // Every one of them is taken: any free port will do for a hub of a test's own.
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  return server.address().port;
+}
+
+/** A port from 4720 to 4760 that is free now, or any free one. */
+async function freeHubPort() {
+  const server = createServer();
+  const port = await listen(server);
+  await new Promise((resolve) => server.close(resolve));
+  return port;
+}
+
+/** Whether something answers at a port of this machine. */
+const answers = (port) =>
+  new Promise((resolve) => {
+    const c = net.connect({ port, host: '127.0.0.1' });
+    c.on('connect', () => (c.destroy(), resolve(true)));
+    c.on('error', () => resolve(false));
+  });
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** A `walkdown serve` with no flags on the machine's own hub port, running once something answers there. */
+async function serveHub(m, port) {
+  const child = spawn(
+    process.execPath,
+    [new URL('../bin/walkdown.js', import.meta.url).pathname, 'serve'],
+    { cwd: m.shop, env: m.env, stdio: 'ignore' },
+  );
+  const exited = new Promise((resolve) => child.once('exit', resolve));
+  for (let i = 0; i < 100; i++) {
+    if (await answers(port)) return { child, exited };
+    await sleep(100);
+  }
+  child.kill();
+  throw new Error(`nothing answered on port ${port} after walkdown serve`);
+}
+
+/** Stop a serve by its handle, and wait until it has gone. */
+async function stopServe({ child, exited }) {
+  child.kill('SIGTERM');
+  await exited;
 }
 
 /** Run the CLI without blocking this process, so a server in it can answer. */

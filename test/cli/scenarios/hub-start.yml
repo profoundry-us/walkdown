@@ -1,4 +1,4 @@
-# shop's confirmed bin/dev brings web, api and db up. Uses ports 6100, 6101 and 5432 for a moment.
+# shop's confirmed bin/dev brings web, api and db up. Takes real ports that are free for a moment, and reads as 6100, 6101 and 5432.
 screen: hub-start
 title: walkdown hub start runs the confirmed command and says when each app is up
 rule: hub.running.start-outlives-the-asker
