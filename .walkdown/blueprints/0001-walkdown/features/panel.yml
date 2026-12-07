@@ -111,7 +111,12 @@ stories:
             - "`panel.fade` cannot be moved while the App side is out"
             - When the app starts answering, the App side comes back without a reload
             - A screen with no design and no answering app shows the line and nothing in the frame, and its design-side tooltip says a design request is how one gets drawn
-          statement_hash: sha256:709522460f2e
+            - Where this machine's hub keeps a start command for the app, the line and the tooltip offer that command instead, as the rules under panel.apps say
+          statement_hash: sha256:1a81d8c10fa3
+          changed:
+            - hash: sha256:709522460f2e
+              at: 2026-12-07T07:30:13Z
+              why: The hub (ADR 0019) can keep a start command for an app. Where it does, the not-answering line and the tooltip offer that command, so the rule names the case rather than contradicting the panel.apps rules.
 
       - id: panel.dock.screen-picker
         origin: thread:n-0334
