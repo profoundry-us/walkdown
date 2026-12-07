@@ -1,0 +1,306 @@
+{
+  "run_id": "2026-12-07T08-12-27Z-local-01",
+  "created": "2026-12-07T08:12:27Z",
+  "actor": "topher",
+  "kind": "checks",
+  "target": "local",
+  "git_sha": "a1a54d73-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.ports.claimed-for-a-worktree",
+      "status": "pass",
+      "statement_hash": "sha256:36a092e45676",
+      "duration_ms": 1837,
+      "checks": [
+        "test/hub-claims.test.js:47",
+        "test/hub-claims.test.js:59",
+        "test/hub-claims.test.js:71",
+        "test/hub-claims.test.js:90",
+        "test/hub-claims.test.js:99",
+        "test/hub-claims.test.js:109",
+        "test/hub-claims.test.js:119",
+        "test/hub-claims.test.js:127",
+        "test/hub-claims.test.js:148",
+        "test/hub-claims.test.js:159",
+        "test/hub-claims.test.js:174",
+        "test/hub-claims.test.js:205",
+        "test/hub-claims.test.js:220",
+        "test/hub-claims.test.js:246",
+        "test/hub-cli.test.js:194"
+      ]
+    },
+    {
+      "rule": "hub.ports.standard-ports-left-alone",
+      "status": "pass",
+      "statement_hash": "sha256:ce50ee243f19",
+      "duration_ms": 1366,
+      "checks": [
+        "test/hub-claims.test.js:99",
+        "test/hub-cli.test.js:168",
+        "test/hub-projects.test.js:242",
+        "test/hub-projects.test.js:272",
+        "test/hub-projects.test.js:319",
+        "test/hub-projects.test.js:351",
+        "test/hub-projects.test.js:479"
+      ]
+    },
+    {
+      "rule": "hub.machine.kept-on-the-machine",
+      "status": "pass",
+      "statement_hash": "sha256:686109199fe5",
+      "duration_ms": 1974,
+      "checks": [
+        "test/hub-cli.test.js:40",
+        "test/hub-cli.test.js:527",
+        "test/hub-machine.test.js:39",
+        "test/hub-projects.test.js:96",
+        "test/hub-store.test.js:96"
+      ]
+    },
+    {
+      "rule": "hub.ports.a-range-per-project",
+      "status": "pass",
+      "statement_hash": "sha256:eda6eaa843fa",
+      "duration_ms": 1744,
+      "checks": [
+        "test/hub-cli.test.js:65",
+        "test/hub-cli.test.js:90",
+        "test/hub-projects.test.js:47",
+        "test/hub-projects.test.js:118",
+        "test/hub-projects.test.js:223",
+        "test/hub-projects.test.js:242",
+        "test/hub-projects.test.js:333",
+        "test/hub-projects.test.js:351",
+        "test/hub-projects.test.js:386"
+      ]
+    },
+    {
+      "rule": "hub.ports.collisions-are-warned",
+      "status": "pass",
+      "statement_hash": "sha256:402922ad5c12",
+      "duration_ms": 2020,
+      "checks": [
+        "test/hub-cli.test.js:90",
+        "test/hub-cli.test.js:108",
+        "test/hub-projects.test.js:134",
+        "test/hub-projects.test.js:180",
+        "test/hub-projects.test.js:192",
+        "test/hub-projects.test.js:210",
+        "test/hub-projects.test.js:423",
+        "test/hub-projects.test.js:456",
+        "test/hub-targets.test.js:264"
+      ]
+    },
+    {
+      "rule": "hub.apps.declared-by-name",
+      "status": "pass",
+      "statement_hash": "sha256:2c80caa6a588",
+      "duration_ms": 2279,
+      "checks": [
+        "test/hub-cli.test.js:124",
+        "test/hub-cli.test.js:157",
+        "test/hub-projects.test.js:47",
+        "test/hub-projects.test.js:160",
+        "test/hub-projects.test.js:456"
+      ]
+    },
+    {
+      "rule": "hub.machine.listed",
+      "status": "pass",
+      "statement_hash": "sha256:d0761be338f6",
+      "duration_ms": 2097,
+      "checks": [
+        "test/hub-cli.test.js:217",
+        "test/hub-cli.test.js:235",
+        "test/hub-cli.test.js:245",
+        "test/hub-running.test.js:276"
+      ]
+    },
+    {
+      "rule": "hub.ports.one-list",
+      "status": "pass",
+      "statement_hash": "sha256:f1f772070089",
+      "duration_ms": 1115,
+      "checks": [
+        "test/hub-cli.test.js:217",
+        "test/hub-projects.test.js:512"
+      ]
+    },
+    {
+      "rule": "commands.shape.help-by-noun",
+      "status": "pass",
+      "statement_hash": "sha256:8442e1357d5d",
+      "duration_ms": 974,
+      "checks": [
+        "test/hub-cli.test.js:259"
+      ]
+    },
+    {
+      "rule": "hub.running.confirmed-by-a-person",
+      "status": "pass",
+      "statement_hash": "sha256:a7a8672f86f2",
+      "duration_ms": 6159,
+      "checks": [
+        "test/hub-cli.test.js:283",
+        "test/hub-cli.test.js:321",
+        "test/hub-cli.test.js:332",
+        "test/hub-cli.test.js:672",
+        "test/hub-commands.test.js:72",
+        "test/hub-commands.test.js:103",
+        "test/hub-commands.test.js:113",
+        "test/hub-commands.test.js:215",
+        "test/hub-commands.test.js:249",
+        "test/hub-running.test.js:137",
+        "test/hub-running.test.js:428",
+        "test/hub-running.test.js:548"
+      ]
+    },
+    {
+      "rule": "hub.running.start-outlives-the-asker",
+      "status": "pass",
+      "statement_hash": "sha256:3f8a3ced548f",
+      "duration_ms": 4656,
+      "checks": [
+        "test/hub-cli.test.js:365",
+        "test/hub-running.test.js:154",
+        "test/hub-running.test.js:191",
+        "test/hub-running.test.js:276",
+        "test/hub-running.test.js:342",
+        "test/hub-running.test.js:357",
+        "test/hub-running.test.js:470",
+        "test/hub-running.test.js:505"
+      ]
+    },
+    {
+      "rule": "hub.running.stops-only-its-own",
+      "status": "pass",
+      "statement_hash": "sha256:f7a9fea937ad",
+      "duration_ms": 6045,
+      "checks": [
+        "test/hub-cli.test.js:365",
+        "test/hub-cli.test.js:418",
+        "test/hub-cli.test.js:430",
+        "test/hub-running.test.js:154",
+        "test/hub-running.test.js:220",
+        "test/hub-running.test.js:239",
+        "test/hub-running.test.js:297",
+        "test/hub-running.test.js:317",
+        "test/hub-running.test.js:387",
+        "test/hub-running.test.js:405",
+        "test/hub-running.test.js:428",
+        "test/hub-running.test.js:451",
+        "test/hub-running.test.js:527",
+        "test/hub-running.test.js:579",
+        "test/hub-running.test.js:611",
+        "test/hub-running.test.js:628",
+        "test/serve-hub.test.js:372"
+      ]
+    },
+    {
+      "rule": "hub.running.failed-start-shows-output",
+      "status": "pass",
+      "statement_hash": "sha256:f1d2fed1a232",
+      "duration_ms": 5278,
+      "checks": [
+        "test/hub-cli.test.js:386",
+        "test/hub-cli.test.js:409",
+        "test/hub-running.test.js:257"
+      ]
+    },
+    {
+      "rule": "hub.login.installed-at-login",
+      "status": "pass",
+      "statement_hash": "sha256:0a7949a26509",
+      "duration_ms": 1334,
+      "checks": [
+        "test/hub-cli.test.js:457",
+        "test/hub-cli.test.js:473",
+        "test/hub-cli.test.js:506"
+      ]
+    },
+    {
+      "rule": "hub.running.nothing-restarts",
+      "status": "pass",
+      "statement_hash": "sha256:15f5b024f62e",
+      "duration_ms": 6628,
+      "checks": [
+        "test/hub-cli.test.js:540"
+      ]
+    },
+    {
+      "rule": "hub.running.one-command-per-project",
+      "status": "pass",
+      "statement_hash": "sha256:72d919f39a29",
+      "duration_ms": 31,
+      "checks": [
+        "test/hub-commands.test.js:38",
+        "test/hub-commands.test.js:65",
+        "test/hub-commands.test.js:127",
+        "test/hub-commands.test.js:146",
+        "test/hub-commands.test.js:168",
+        "test/hub-commands.test.js:183"
+      ]
+    },
+    {
+      "rule": "hub.running.only-trusted-askers",
+      "status": "pass",
+      "statement_hash": "sha256:90ee1953913e",
+      "duration_ms": 899,
+      "checks": [
+        "test/hub-http.test.js:229",
+        "test/hub-http.test.js:264",
+        "test/hub-http.test.js:284",
+        "test/hub-http.test.js:310",
+        "test/hub-http.test.js:332",
+        "test/hub-http.test.js:349",
+        "test/hub-http.test.js:361",
+        "test/hub-http.test.js:384",
+        "test/hub-http.test.js:398",
+        "test/hub-http.test.js:527",
+        "test/hub-http.test.js:591",
+        "test/hub-targets.test.js:174",
+        "test/hub-targets.test.js:293",
+        "test/serve-hub.test.js:216",
+        "test/serve-hub.test.js:253",
+        "test/serve-hub.test.js:327",
+        "test/serve-hub.test.js:410"
+      ]
+    },
+    {
+      "rule": "hub.separable.review-without-the-hub",
+      "status": "pass",
+      "statement_hash": "sha256:b0ea049b4bae",
+      "duration_ms": 10,
+      "checks": [
+        "test/hub-projects.test.js:34",
+        "test/hub-store.test.js:34",
+        "test/hub-targets.test.js:166"
+      ]
+    },
+    {
+      "rule": "hub.apps.target-names-an-app",
+      "status": "pass",
+      "statement_hash": "sha256:27d3da690337",
+      "duration_ms": 1222,
+      "checks": [
+        "test/hub-targets.test.js:104",
+        "test/hub-targets.test.js:133",
+        "test/hub-targets.test.js:166",
+        "test/hub-targets.test.js:174",
+        "test/hub-targets.test.js:203",
+        "test/hub-targets.test.js:230",
+        "test/hub-targets.test.js:323"
+      ]
+    },
+    {
+      "rule": "hub.hosts.prefers-no-blueprint",
+      "status": "pass",
+      "statement_hash": "sha256:e1717cc114eb",
+      "duration_ms": 6,
+      "checks": [
+        "test/serve-hub.test.js:361"
+      ]
+    }
+  ]
+}
