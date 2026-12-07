@@ -801,6 +801,17 @@ for (const withDesign of [true, false]) {
     await expect(page.getByTestId('panel.surface-build')).toBeEnabled();
     expect(await page.evaluate(() => window.__stillHere)).toBe(true);
     await expect.poll(() => page.frames().some((f) => f.url().startsWith(DOWN))).toBe(true);
+
+    if (withDesign) {
+      // With the app answering it is the same: the design of one screen is
+      // never left over the app of a screen that has none.
+      await page.getByTestId('panel.surface-design').click();
+      await expect(page.locator('[data-walkdown-ghost]')).toHaveCSS('opacity', '1');
+      await page.getByTestId('panel.screen-picker').click();
+      await page.locator('[data-screen="app-down-bare"]').first().click();
+      await expect(page.getByTestId('panel.surface-design')).toBeDisabled();
+      await expect(page.locator('[data-walkdown-ghost]')).toHaveCount(0);
+    }
   });
 }
 
