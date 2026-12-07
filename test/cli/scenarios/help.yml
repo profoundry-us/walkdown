@@ -14,7 +14,7 @@ expect:
   - '^The hub$'
   - '^  walkdown hub \[list\] \[--json\]$'
   - '^  walkdown hub standard \[list\] \| add <port> --use <text> \| remove <port>$'
-  - '^  walkdown hub install$'
+  - '^  walkdown hub install \| uninstall$'
   - '^  walkdown blueprints rename <id> <new-name> \[--folder <folder>\]$'
   - '^  walkdown upgrade \[--dry-run\] \[--layout-only\] \[--code <pc>\]$'
 anchors:

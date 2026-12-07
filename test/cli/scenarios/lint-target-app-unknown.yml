@@ -8,7 +8,7 @@ command: [lint]
 exit: 0
 expect:
   - '^WARNINGS$'
-  - 'runner\.targets\.local.*this machine has no app named web for shop\. Run `walkdown hub app add --project shop --name web --place 0`'
+  - '⚠ \[hub\] .*runner\.targets\.local: the target names the app `web`, and this machine has no app named web for shop — declare it with `walkdown hub app add --project shop --name web --place 0`$'
 anchors:
   - { id: cli.lint.warnings, match: '^  ⚠ ' }
   - { id: cli.lint.summary, match: ' errors?, \d+ warning' }

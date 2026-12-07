@@ -258,7 +258,7 @@ test('a serve given --blueprint and no --port takes the hub port when it is free
   }
 });
 
-test('a serve with no flags and a port held by something that is not a walkdown is left to say so, as it always was @rule:hub.hosts.prefers-no-blueprint', async () => {
+test('a serve with no flags and a port held by something that is not a walkdown says so in a sentence, and starts nothing @rule:hub.hosts.prefers-no-blueprint', async () => {
   const port = 4780;
   const m = example(port);
   const other = createServer((_, res) => res.end('not walkdown'));
@@ -266,8 +266,10 @@ test('a serve with no flags and a port held by something that is not a walkdown 
   try {
     const hub = serve(m, []);
     const ended = await hub.done;
-    assert.notEqual(ended.code, 0);
-    assert.match(hub.out(), /EADDRINUSE/);
+    assert.equal(ended.code, 1);
+    assert.match(hub.out(), /^Port 4780 is in use by another program\.$/m);
+    assert.match(hub.out(), /run `walkdown serve` again to start the hub/);
+    assert.doesNotMatch(hub.out(), /EADDRINUSE|\bat .*\.js:\d+/);
     assert.doesNotMatch(hub.out(), /hub already answers|is held by a walkdown serve/);
   } finally {
     other.closeAllConnections();

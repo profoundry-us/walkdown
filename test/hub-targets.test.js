@@ -59,7 +59,10 @@ const fixture = (dir, name, targets) => {
 const load = (dir) => loadBlueprint(dir, { cwd: root });
 const findings = (dir, level) =>
   lint(load(dir), { checks: false })
-    .findings.filter((f) => f.level === level && /\.(app|base_url)$/.test(String(f.subject)))
+    .findings.filter(
+      (f) =>
+        f.level === level && /(\.(app|base_url)|runner\.targets\.\w+)$/.test(String(f.subject)),
+    )
     .map((f) => f.message);
 
 /** What this machine knows of its projects: the hub's own library, in this suite's home. */
@@ -240,7 +243,7 @@ test('lint warns where this machine has no such app, and says what to run: machi
     assert.ok(set);
     const d = findings(SHOP, 'warn');
     assert.equal(d.length, 1);
-    assert.match(d[0], /no app named web for shop, and shop has no port range yet/);
+    assert.match(d[0], /no app named web for shop\. shop has no range yet/);
     const range = d[0].indexOf('walkdown hub range set --project shop --first ');
     const app = d[0].indexOf('walkdown hub app add --project shop --name web --place 0');
     assert.ok(range > 0 && app > range, 'the range command comes first, the app command after it');

@@ -121,10 +121,25 @@ export async function run(args) {
   const standing = here?.spec?.path && existsSync(join(here.spec.path, SPEC_FILE));
   const blueprint = !hub && (values.blueprint || standing) ? loadOrExit(values.blueprint) : null;
   const { startServe } = await import('../../lib/serve.js');
-  const { port } = await startServe(blueprint?.dir ?? null, {
+  const started = await startServe(blueprint?.dir ?? null, {
     port: wanted,
     defaultPort: hubPort(),
+  }).catch((error) => {
+    if (error?.code !== 'EADDRINUSE') throw error;
+    // Not a walkdown serve, or askWho would have named it above.
+    console.error('Nothing was started.');
+    console.error(`Port ${error.port} is in use by another program.`);
+    console.error('`walkdown hub ports` names what is on each port.');
+    console.error(
+      hub
+        ? 'Stop that program, then run `walkdown serve` again to start the hub.'
+        : 'Stop that program, or give this serve another port with `--port <n>`.',
+    );
+    process.exitCode = 1;
+    return null;
   });
+  if (!started) return;
+  const { port } = started;
   /*
    * Every blueprint by id, with its project and its address, not a count: the
    * id is what a page or `--blueprint` names, and a count left the person

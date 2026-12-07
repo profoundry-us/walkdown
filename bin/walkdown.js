@@ -65,10 +65,8 @@ The hub
   walkdown hub release --for <folder>
   walkdown hub command [list] | set --project <label> [--start <cmd>] [--stop <cmd>] [--in <folder>]
   walkdown hub confirm --project <label>
-  walkdown hub start --project <label>
-  walkdown hub stop --project <label>
-  walkdown hub install
-  walkdown hub uninstall
+  walkdown hub start|stop --project <label>
+  walkdown hub install | uninstall
 
 --blueprint <id> names a blueprint. Reads cover every blueprint in the project
 without it; anything that writes into one needs it, wherever it is run from.
@@ -95,7 +93,7 @@ const ABOUT = {
   skills:
     "Install the agent procedures walkdown ships - formulate, judge, incorporate,\nbacklog, setup. With no flags it shows every place they can go and what is\nalready in each, then ASKS - it never picks for you, and with no terminal to\nask it writes nothing and says so. --into <dir> names a directory outright;\n--project is the repository's one copy, at the root's .claude/skills wherever\nin the tree you run it, to be committed and shared. Your own directory\n(~/.claude/skills) works in every project and touches no repository. A copy\nyou have edited is kept, not overwritten, unless --force.",
   serve:
-    'Start the local viewer: status board, side-by-side prototype/app with the\nembed (pinning), and human walkdown recording. Also serves /embed.js and the\npin/walkdown API.',
+    "Start the local viewer: status board, side-by-side prototype/app with the\nembed (pinning), and human walkdown recording. Also serves /embed.js and the\npin/walkdown API.\n\nWith neither --blueprint nor --port it is this machine's hub on 4700, wherever\nit is started: it serves every registered blueprint and prefers none.",
 };
 
 /* The nouns, each a table of verbs (bin/commands/noun.js). */
