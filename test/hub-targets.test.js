@@ -32,6 +32,8 @@ const root = mkdtempSync(join(tmpdir(), 'walkdown-hub-targets-'));
 const SHOP = join(root, 'shop');
 const BLOG = join(root, 'blog');
 let home;
+let shopId;
+let blogId;
 
 /** A blueprint home whose targets are written as given, one line each under `local:`. */
 const fixture = (dir, name, targets) => {
@@ -91,8 +93,8 @@ before(() => {
     'review: { base_url: https://review.example.test }',
   ]);
   fixture(BLOG, 'blog-bp', ['local: { base_url: "http://localhost:6120" }']);
-  register({ id: 'shop-bp', project: SHOP, homeDir: SHOP, label: 'shop' });
-  register({ id: 'blog-bp', project: BLOG, homeDir: BLOG, label: 'blog' });
+  shopId = register({ id: 'shop-bp', project: SHOP, homeDir: SHOP, label: 'shop' });
+  blogId = register({ id: 'blog-bp', project: BLOG, homeDir: BLOG, label: 'blog' });
 });
 after(() => {
   forget();
@@ -286,4 +288,43 @@ test("lint warns that a written address lies in another project's range, and not
     first: 6100,
     last: 6199,
   });
+});
+
+test("a page under review is a page of its own blueprint's project, and the server's own origins and extensions are pages of every project @rule:hub.running.only-trusted-askers", async () => {
+  const trust = hubTrust({ cwd: root });
+  machine({ shop: { first: 6100, apps: { web: 0 } } });
+  const scope = (origin) => trust.reviewScope(origin, 4700);
+  // A blueprint's own host, by its id and by its name, and the address of its app.
+  assert.deepEqual(scope(`http://${shopId}.walkdown.localhost:4700`), { projects: ['shop'] });
+  assert.deepEqual(scope('http://shop-bp.walkdown.localhost:4700'), { projects: ['shop'] });
+  assert.deepEqual(scope('http://localhost:6100'), { projects: ['shop'] });
+  // A target's written address belongs to its blueprint's project.
+  assert.deepEqual(scope(`http://${blogId}.walkdown.localhost:4700`), { projects: ['blog'] });
+  assert.deepEqual(scope('http://localhost:6120'), { projects: ['blog'] });
+  // The server's own origins, where the panel is served, and an extension: every project.
+  for (const origin of [
+    'http://localhost:4700',
+    'http://127.0.0.1:4700',
+    'http://[::1]:4700',
+    `chrome-extension://${'a'.repeat(32)}`,
+  ])
+    assert.deepEqual(scope(origin), { every: true }, origin);
+  // Not a page under review at all.
+  assert.equal(scope('http://localhost:7200'), null);
+  assert.equal(scope('https://review.example.test'), null);
+  assert.equal(scope('http://hub.walkdown.localhost:4700'), null);
+
+  // Two blueprints whose targets share an address: a page of both projects.
+  await sleep(10);
+  machine({ shop: { first: 6100, apps: { web: 20 } } });
+  assert.deepEqual(scope('http://localhost:6120').projects.sort(), ['blog', 'shop']);
+});
+
+test('a suggested command quotes a name for a shell, with single quotes, and only when it needs them @rule:hub.apps.target-names-an-app', () => {
+  machine({});
+  const said = missingApp("Bob's $HOME shop", 'web app');
+  assert.match(said, /--project 'Bob'\\''s \$HOME shop' --first \d+/);
+  assert.match(said, /--name 'web app' --place 0/);
+  assert.doesNotMatch(said, /"Bob/);
+  assert.match(missingApp('shop', 'web'), /--project shop --first \d+/);
 });

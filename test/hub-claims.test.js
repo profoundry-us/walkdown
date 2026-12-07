@@ -3,10 +3,12 @@
  * Each test names the rule it checks with an @rule: tag, where one fits.
  */
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
+import { pathToFileURL } from 'node:url';
 import { createHub } from '../lib/hub/index.js';
 import { STANDARD_PORTS } from '../lib/hub/standard-ports.js';
 
@@ -232,4 +234,61 @@ test("a claim of a folder that is not there yet is still its asker's, and a gone
     hub.claims().map((c) => c.holder),
     ['/work/other'],
   );
+});
+
+/*
+ * Several worktrees ask at once, each in a process of its own, as agents in
+ * several worktrees do. What the system says is listening takes a while to
+ * read (300ms here, as lsof can), so without a lock each process reads the
+ * claims, waits, and writes over the others: two are given the same port and
+ * one claim is lost.
+ */
+test('claims asked for at once, in separate processes, give every port once and record every claim @rule:hub.ports.claimed-for-a-worktree', async () => {
+  const { home, hub } = fresh();
+  shop(hub);
+  hub.setApp('shop', 'web', { place: 0 });
+  const hubModule = pathToFileURL(join(import.meta.dirname, '..', 'lib', 'hub', 'index.js')).href;
+  const script = `
+    import { createHub } from ${JSON.stringify(hubModule)};
+    const [home, holder] = process.argv.slice(1);
+    const slow = () => { const t = Date.now(); while (Date.now() - t < 300); return []; };
+    const hub = createHub({ home, probe: { listening: slow, folderExists: () => true } });
+    process.stdout.write(JSON.stringify(hub.claim('shop', holder).ports));
+  `;
+  const holders = Array.from({ length: 6 }, (_, i) => `/work/wt-${i}`);
+  const results = await Promise.all(
+    holders.map(
+      (holder) =>
+        new Promise((resolve, reject) => {
+          const child = spawn(
+            process.execPath,
+            ['--input-type=module', '-e', script, home, holder],
+            { stdio: ['ignore', 'pipe', 'pipe'] },
+          );
+          let out = '';
+          let err = '';
+          child.stdout.on('data', (c) => {
+            out += c;
+          });
+          child.stderr.on('data', (c) => {
+            err += c;
+          });
+          child.on('error', reject);
+          child.on('exit', (code) =>
+            code === 0 ? resolve(JSON.parse(out)) : reject(new Error(`${holder}: ${err}`)),
+          );
+        }),
+    ),
+  );
+  const given = results.map((r) => r.web);
+  assert.equal(new Set(given).size, holders.length, `each port once: ${given.join(', ')}`);
+  assert.ok(!given.includes(10000), "never the app's own port");
+  const recorded = hub.claims();
+  assert.deepEqual(recorded.map((c) => c.holder).sort(), [...holders].sort(), 'every claim kept');
+  assert.deepEqual(
+    holders.map((h) => recorded.find((c) => c.holder === h).ports.web),
+    given,
+    'each claim recorded with the port it was given',
+  );
+  assert.equal(existsSync(join(home, 'hub.yml.lock')), false, 'the lock is let go');
 });

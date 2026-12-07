@@ -6,6 +6,7 @@ import {
   machineHubWith,
   projectFolder,
   registeredProjects,
+  shellWord,
 } from '../../lib/machine-hub.js';
 import { end } from './context.js';
 import { hubPort } from './hub-env.js';
@@ -41,8 +42,8 @@ export function folderTyped(text) {
   return isAbsolute(text) ? text : resolve(process.cwd(), text);
 }
 
-/** A name as it is typed in a command: bare when it is a plain word. */
-export const word = (name) => (/^[\w.-]+$/.test(name) ? name : JSON.stringify(name));
+/** A name as it is typed in a command: bare when it is a plain word, else in single quotes. */
+export const word = (name) => shellWord(name);
 
 /** `a`, `a and b`, `a, b and c`. */
 export const listOf = (words) =>
@@ -72,7 +73,7 @@ export function knownProjects(hub) {
   return labels;
 }
 
-const shell = (w) => (/^[\w./:@=+~-]+$/.test(w) ? w : JSON.stringify(w));
+const shell = (w) => (/^~[\w./:@=+-]*$/.test(w) ? w : shellWord(w));
 
 /**
  * A write names its project (hub.machine.kept-on-the-machine). Without

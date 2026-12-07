@@ -1,6 +1,6 @@
 import { homedir } from 'node:os';
 import { parseArgs } from 'node:util';
-import { projectFolder, registeredProjects } from '../../lib/machine-hub.js';
+import { projectFolder, registeredProjects, shownCommand } from '../../lib/machine-hub.js';
 import { dim } from '../../lib/report/tty.js';
 import { end } from './context.js';
 import { hubPort } from './hub-env.js';
@@ -37,7 +37,18 @@ const NOT_BY_US = 'not started by walkdown';
 /** Text with the person's own home shortened to `~`, wherever it appears. */
 const tildeText = (s) => String(s).replaceAll(`${homedir()}/`, '~/');
 
-const json = (data) => console.log(JSON.stringify(data, null, 2));
+/*
+ * The data as JSON. JSON escapes the control characters itself, and leaves the
+ * characters that turn text around as they are, so those are written as their
+ * \u escapes too: the same JSON to a program, and nothing a terminal turns.
+ */
+const json = (data) =>
+  console.log(
+    JSON.stringify(data, null, 2).replace(
+      /[\u202a-\u202e\u2066-\u2069]/g,
+      (ch) => `\\u${ch.charCodeAt(0).toString(16).padStart(4, '0')}`,
+    ),
+  );
 
 /** A table row: the name, the port, whether it answers, the program and the rest. */
 function row(indent, name, port, now, program, detail) {
@@ -149,7 +160,7 @@ async function list(args) {
       );
     } else {
       console.log(
-        `  start       ${c.start}, in ${tilde(c.in)}. ${c.confirmed ? 'Confirmed.' : `Waits for a person to confirm it: walkdown hub confirm --project ${word(p.name)}`}`,
+        `  start       ${shownCommand(c.start)}, in ${shownCommand(tilde(c.in))}. ${c.confirmed ? 'Confirmed.' : `Waits for a person to confirm it: walkdown hub confirm --project ${word(p.name)}`}`,
       );
     }
   }

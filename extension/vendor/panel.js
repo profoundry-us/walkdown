@@ -4608,6 +4608,10 @@ Please report this to https://github.com/markedjs/marked.`,e){let i="<p>An error
    *    it a confirm anyway (lib/hub/http.js); an unconfirmed command is shown
    *    with a link to the hub's own page, and no Start.
    *  - Cut a command short. The command and its folder wrap, at any width.
+   *  - Draw a command raw. A carriage return, an escape or a character that
+   *    turns the text after it around changes what the line shows, so each is
+   *    drawn as its escape (`\r`, `\x1b`, a `\u` escape); Start still sends the
+   *    recorded text, which the hub refuses to run.
    *  - Start text the person was not shown. Start sends the text on its
    *    button, and the hub refuses it (409 `changed`) if the recorded command
    *    is no longer that text; the line is then drawn again from the new one.
@@ -4640,6 +4644,31 @@ Please report this to https://github.com/markedjs/marked.`,e){let i="<p>An error
     const a = S.data?.appHub;
     if (!a?.project || !a?.app || !origin) return null;
     return originOf$1(S.data?.appBase) === origin ? a : null;
+  }
+
+  /** Whether a character, by its code, changes what is drawn rather than being drawn. */
+  const unshowable = (code) =>
+    code <= 0x1f ||
+    (code >= 0x7f && code <= 0x9f) ||
+    (code >= 0x202a && code <= 0x202e) ||
+    (code >= 0x2066 && code <= 0x2069);
+  const NAMED = { 9: '\\t', 10: '\\n', 13: '\\r' };
+
+  /** A command or folder as the line draws it: each character that cannot be shown as its escape. */
+  function showText(text) {
+    if (typeof text !== 'string') return text;
+    let out = '';
+    for (const ch of text) {
+      const n = ch.codePointAt(0) ?? 0;
+      if (!unshowable(n)) out += ch;
+      else if (NAMED[n]) out += NAMED[n];
+      else
+        out +=
+          n <= 0xff
+            ? `\\x${n.toString(16).padStart(2, '0')}`
+            : `\\u${n.toString(16).padStart(4, '0')}`;
+    }
+    return out;
   }
 
   const hubApi = (path) => `${S.SERVER}/hub/api${path}`;
@@ -4815,12 +4844,12 @@ Please report this to https://github.com/markedjs/marked.`,e){let i="<p>An error
     const project = hub.view.name;
     const app = S.data.appHub.app;
     const c = hub.view.commands;
-    const cmd = b`<code style=${CODE}>${c.start}</code>`;
+    const cmd = b`<code style=${CODE}>${showText(c.start)}</code>`;
     // The folder as a person reads it (`~/code/shop`), worked out by the hub;
     // the whole path is its title, and what Start sends is the path itself.
     const path = c.in ?? hub.view.folder ?? '';
     const shownDir = (c.in ? c.inShown : hub.view.folderShown) ?? path;
-    const dir = b`<code style=${CODE} title=${shownDir === path ? A : path}>${shownDir}</code>`;
+    const dir = b`<code style=${CODE} title=${shownDir === path ? A : showText(path)}>${showText(shownDir)}</code>`;
     const down = b`<span class="badge badge-warning badge-sm gap-1.5 font-medium"
     data-testid="panel.app-down" role="status">
     ${app} is not answering at <code>${host}</code>.</span>`;

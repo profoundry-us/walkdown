@@ -142,7 +142,7 @@ before(async () => {
   const NAMED_HUB = join(root, 'bp-hub');
   fixture(BP, 'shop-fixture', 'http://localhost:6123');
   fixture(NAMED_HUB, 'hub-fixture', 'http://localhost:6124');
-  shopId = register({ id: 'shop', project: BP, homeDir: BP });
+  shopId = register({ id: 'shop', project: BP, homeDir: BP, label: 'shop' });
   // A blueprint whose name is `hub`: it must never be reached at the hub's host.
   hubNamedId = register({ id: 'hub', project: NAMED_HUB, homeDir: NAMED_HUB });
 
@@ -262,24 +262,46 @@ test(`the registry says who asks: the hub's page confirms, pages under review st
       .find((p) => p.name === 'blog').commands;
     return { start, stop, in: folder };
   };
-  const review = [
-    `http://localhost:${port}`,
+  // The server's own origin and an extension are pages of every project; a
+  // blueprint's host and its target's address are pages of its project only.
+  const everyProject = [`http://localhost:${port}`, `chrome-extension://${'a'.repeat(32)}`];
+  const shopPages = [
     `http://${shopId}.walkdown.localhost:${port}`,
     `http://shop.walkdown.localhost:${port}`,
-    `http://${hubNamedId}.walkdown.localhost:${port}`,
     'http://localhost:6123',
-    `chrome-extension://${'a'.repeat(32)}`,
   ];
-  for (const origin of review) {
+  // The blueprint named hub is the only one of its project, bp-hub, which the hub keeps nothing for.
+  const otherProject = [`http://${hubNamedId}.walkdown.localhost:${port}`, 'http://localhost:6124'];
+  for (const origin of [...everyProject, ...shopPages, ...otherProject]) {
     const confirm = await ask('POST', '/hub/api/projects/blog/confirm', {
       origin,
       body: { shown: blogShown() },
     });
     assert.equal(confirm.status, 403, origin);
-    // Past the door: an unconfirmed command waits, rather than a refusal of who asked.
     const start = await ask('POST', '/hub/api/projects/blog/start', { origin });
-    assert.equal(start.status, 409, origin);
-    assert.equal(start.body.unconfirmed, true, origin);
+    if (everyProject.includes(origin)) {
+      // Past the door: an unconfirmed command waits, rather than a refusal of who asked.
+      assert.equal(start.status, 409, origin);
+      assert.equal(start.body.unconfirmed, true, origin);
+    } else {
+      assert.equal(start.status, 403, origin);
+      assert.match(start.body.error, /not of blog, so it may not start blog/, origin);
+    }
+    // Every one of them reads the lists.
+    assert.equal((await ask('GET', '/hub/api/projects', { origin })).status, 200, origin);
+  }
+  for (const origin of shopPages) {
+    const output = await ask('GET', '/hub/api/projects/shop/output', { origin });
+    assert.equal(output.status, 200, origin);
+  }
+  for (const origin of otherProject) {
+    const output = await ask('GET', '/hub/api/projects/shop/output', { origin });
+    assert.equal(output.status, 403, origin);
+    assert.match(
+      output.body.error,
+      /is a page of bp-hub, not of shop, so it may not read shop's output/,
+      origin,
+    );
   }
   for (const origin of [
     'http://evil.example',
@@ -371,4 +393,74 @@ test('askHub answers null where no hub listens, so the command line can do the w
   await new Promise((r) => notAHub.listen(0, '127.0.0.1', () => r(undefined)));
   const at = /** @type {any} */ (notAHub.address()).port;
   assert.equal(await askHub('/hub/api/ports', { port: at }), null);
+});
+
+/** A server on a port the system picks that writes down every request's path and headers. */
+async function recorder(answer) {
+  const seen = [];
+  const server = createServer((req, res) => {
+    seen.push({ method: req.method, path: req.url, headers: { ...req.headers } });
+    answer(req, res);
+  });
+  others.push(server);
+  await new Promise((r) => server.listen(0, '127.0.0.1', () => r(undefined)));
+  return { seen, port: /** @type {any} */ (server.address()).port };
+}
+
+test(`the command line sends its token only to a server that has said it is a hub ${RULE}`, async () => {
+  // Not a hub: whatever holds the port never sees the token, and askHub answers as if none were there.
+  for (const answer of [
+    (req, res) => {
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end('{}');
+    },
+    (req, res) => {
+      res.writeHead(404);
+      res.end('no');
+    },
+  ]) {
+    const stranger = await recorder(answer);
+    assert.equal(
+      await askHub('/hub/api/projects/shop/start', {
+        method: 'POST',
+        body: {},
+        port: stranger.port,
+      }),
+      null,
+    );
+    assert.equal(await askHub('/hub/api/hub', { port: stranger.port }), null);
+    assert.ok(stranger.seen.length > 0, 'it was asked');
+    for (const r of stranger.seen) {
+      assert.equal(r.headers['x-walkdown-hub-token'], undefined, `${r.method} ${r.path}`);
+      assert.equal(r.method, 'GET', 'nothing but the plain question was sent');
+      assert.equal(r.path, '/hub/api/hub');
+    }
+  }
+
+  // A server that says it is a hub is asked the plain question first, with no
+  // token, and only then the request that carries it.
+  const hubLike = await recorder((req, res) => {
+    res.writeHead(200, { 'content-type': 'application/json', 'x-walkdown-hub': '1' });
+    res.end('{"ok":true}');
+  });
+  const answered = await askHub('/hub/api/projects/shop/start', {
+    method: 'POST',
+    body: {},
+    port: hubLike.port,
+  });
+  assert.equal(answered?.status, 200);
+  assert.deepEqual(
+    hubLike.seen.map((r) => [r.method, r.path, r.headers['x-walkdown-hub-token'] !== undefined]),
+    [
+      ['GET', '/hub/api/hub', false],
+      ['POST', '/hub/api/projects/shop/start', true],
+    ],
+  );
+  hubLike.seen.length = 0;
+  assert.equal((await askHub('/hub/api/hub', { port: hubLike.port }))?.status, 200);
+  assert.deepEqual(
+    hubLike.seen.map((r) => [r.method, r.path, r.headers['x-walkdown-hub-token'] !== undefined]),
+    [['GET', '/hub/api/hub', false]],
+    'the question of which server this is never carries the token',
+  );
 });

@@ -21,12 +21,13 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { createServer } from 'node:net';
-import { tmpdir } from 'node:os';
+import { tmpdir, uptime } from 'node:os';
 import { join, resolve } from 'node:path';
 import { after, test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import { createHub } from '../lib/hub/index.js';
+import { commandsHash } from '../lib/hub/model.js';
 import { updateHub } from '../lib/hub/store.js';
 
 const SHELL = ['/bin/sh', '-c'];
@@ -542,4 +543,98 @@ test('nothing a start or a stop says uses down or listening @rule:hub.running.st
   const spoken = said.filter(Boolean).join('\n');
   assert.ok(spoken.length > 0);
   assert.doesNotMatch(spoken, /\bdown\b|listening/i);
+});
+
+test('a command written into hub.yml by hand with a character that cannot be shown is never run, even with a hash that matches @rule:hub.running.confirmed-by-a-person', async () => {
+  const { home, hub } = await fresh();
+  const hidden = 'echo ran > ran.txt\r\x1b[2K';
+  const commands = { start: hidden, stop: `${hidden} stop` };
+  updateHub(home, (d) => {
+    const folder = d.projects.shop.folder;
+    d.projects.shop.commands = {
+      ...commands,
+      confirmed: { hash: commandsHash({ ...commands, in: folder }), at: 'by hand' },
+    };
+  });
+  assert.equal(hub.projects()[0].commands.confirmed, true, 'the hand-made hash matches');
+  await rejectsRefused(
+    hub.start('shop', { wait: 300 }),
+    /start command holds a character that cannot be shown.*\\r\\x1b\[2K/,
+  );
+  await rejectsRefused(
+    hub.stop('shop', { wait: 300 }),
+    /stop command holds a character that cannot be shown/,
+  );
+  await sleep(200);
+  assert.equal(existsSync(runRecord(home)), false, 'nothing was started');
+  assert.equal(existsSync(join(home, 'hub', 'logs', 'shop.log')), false, 'nothing was run');
+});
+
+/*
+ * A run record outlives its process when the start command exits and leaves
+ * its apps running, and the system may give the number to something else. A
+ * group is signalled only while its leader's start time is the one the record
+ * kept, and where that time cannot be read, nothing is signalled.
+ */
+test('a stop signals nothing whose start time is not the one recorded, or cannot be read @rule:hub.running.stops-only-its-own', async () => {
+  const { home, hub } = await fresh({ apps: 0 });
+  hub.setCommands('shop', { start: 'true' });
+  hub.confirm('shop');
+  const stranger = spawn('sleep', ['30'], { detached: true, stdio: 'ignore' });
+  strangers.push(stranger.pid);
+  mkdirSync(join(home, 'hub', 'run'), { recursive: true });
+  const boot = Date.now() - uptime() * 1000;
+  try {
+    // The number is the stranger's now, and it started at another time than the one kept.
+    writeFileSync(
+      runRecord(home),
+      JSON.stringify({ pid: stranger.pid, at: 'x', boot, started: 'Thu Jan  1 00:00:00 2026' }),
+    );
+    const reused = await hub.stop('shop', { wait: 300 });
+    assert.equal(reused.how, null);
+    assert.equal(existsSync(runRecord(home)), false, 'the record names another process: cleared');
+    assert.equal(groupAlive(stranger.pid), true, 'the stranger was left alone');
+    assert.equal((await hub.status('shop')).pid, null);
+
+    // A record that kept no start time: walkdown cannot tell, so it signals nothing and says so.
+    writeFileSync(runRecord(home), JSON.stringify({ pid: stranger.pid, at: 'x', boot }));
+    await rejectsRefused(
+      hub.stop('shop', { wait: 300 }),
+      new RegExp(`cannot read when process ${stranger.pid} started.*nothing was signalled`, 's'),
+    );
+    assert.equal(groupAlive(stranger.pid), true, 'the stranger was left alone');
+  } finally {
+    killGroup(stranger.pid);
+  }
+});
+
+test('a start keeps its leader start time as the system reports it, and a stop by signal still works @rule:hub.running.stops-only-its-own', async () => {
+  const { home, hub, serve } = await fresh();
+  hub.setCommands('shop', { start: serve });
+  hub.confirm('shop');
+  const started = await hub.start('shop', { wait: 5000 });
+  assert.equal(started.up, true);
+  const record = JSON.parse(readFileSync(runRecord(home), 'utf8'));
+  const lstart = execFileSync('ps', ['-o', 'lstart=', '-p', String(record.pid)], {
+    encoding: 'utf8',
+    env: { ...process.env, LC_ALL: 'C', LANG: 'C', TZ: 'UTC' },
+  }).trim();
+  assert.equal(record.started, lstart);
+  const stopped = await hub.stop('shop', { wait: 5000 });
+  assert.equal(stopped.stopped, true);
+  assert.equal(stopped.how, 'signal');
+});
+
+test('the commands a refused stop offers quote the name for a shell @rule:hub.running.stops-only-its-own', async () => {
+  const { home, folder } = await fresh({ apps: 0 });
+  const hub = createHub({ home, shell: SHELL, probe: { listening: () => [] } });
+  hub.setProject('my "shop" $x', { folder });
+  hub.setCommands('my "shop" $x', { start: 'true' });
+  hub.confirm('my "shop" $x');
+  await assert.rejects(hub.stop('my "shop" $x', { wait: 200 }), (e) => {
+    assert.equal(e.notStarted, true);
+    assert.equal(e.offer.confirm, `walkdown hub confirm --project 'my "shop" $x'`);
+    assert.match(e.offer.set, /--project 'my "shop" \$x' --stop/);
+    return true;
+  });
 });

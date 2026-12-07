@@ -1,6 +1,6 @@
 import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
-import { askHub } from '../../lib/machine-hub.js';
+import { askHub, shownCommand, unshowableIn } from '../../lib/machine-hub.js';
 import { dim } from '../../lib/report/tty.js';
 import { fakeAnswer, hubMayBeAsked, hubPort, startWait } from './hub-env.js';
 import {
@@ -43,11 +43,15 @@ const after = (ms) => (ms < 1000 ? 'less than a second' : `${Math.round(ms / 100
 
 const findProject = (hub, label) => hub.projects().find((p) => p.name === label);
 
-/** The start, stop and folder, one to a line. */
+/**
+ * The start, stop and folder, one to a line, each with any character that
+ * cannot be shown escaped: a carriage return or an escape printed raw would
+ * change what the terminal shows of the line a person reads before a yes.
+ */
 const commandLines = (c, indent = '  ') => [
-  `${indent}${'start'.padEnd(12)}${c.start}`,
-  ...(c.stop ? [`${indent}${'stop'.padEnd(12)}${c.stop}`] : []),
-  `${indent}${'in'.padEnd(12)}${tilde(c.in)}`,
+  `${indent}${'start'.padEnd(12)}${shownCommand(c.start)}`,
+  ...(c.stop ? [`${indent}${'stop'.padEnd(12)}${shownCommand(c.stop)}`] : []),
+  `${indent}${'in'.padEnd(12)}${shownCommand(tilde(c.in))}`,
 ];
 
 /** Where a person confirms, other than at a terminal. */
@@ -140,7 +144,7 @@ function commandSet(args) {
     // Commands that were there before: say what went with the change, and that a person confirms again.
     if (done.stopRemoved)
       console.log(
-        `The stop command ${done.stopRemoved} was removed, because it went with the old start command.`,
+        `The stop command ${shownCommand(done.stopRemoved)} was removed, because it went with the old start command.`,
       );
     console.log(
       `${done.commands.stop ? 'The commands wait' : 'The start command waits'} to be confirmed again: walkdown hub confirm --project ${word(label)}`,
@@ -196,6 +200,16 @@ async function confirm(args) {
   const project = projectWithCommands(hub, label, 'confirm');
   if (!project) return;
   const c = project.commands;
+  // Written into hub.yml by hand past the door: shown escaped, and not asked about.
+  const bad = unshowableIn(c);
+  if (bad) {
+    return refuseWith([
+      `${label}'s ${bad.what} holds a character that cannot be shown, so it cannot be confirmed:`,
+      ...commandLines(c),
+      `Set it again: walkdown hub command set --project ${word(label)} --start "<command>"`,
+      'Nothing was recorded.',
+    ]);
+  }
   if (c.confirmed) {
     console.log(`${label}'s commands are already confirmed, exactly as they are. Nothing changed.`);
     return;
@@ -260,9 +274,9 @@ function unconfirmed(hub, label, doing, which) {
     `Nothing was ${doing}, because no person has confirmed ${label}'s ${which} command.`,
   ];
   if (c) {
-    lines.push(`  ${'start'.padEnd(12)}${c.start}`);
-    if (which === 'stop' && c.stop) lines.push(`  ${'stop'.padEnd(12)}${c.stop}`);
-    lines.push(`  ${'in'.padEnd(12)}${tilde(c.in)}`);
+    lines.push(`  ${'start'.padEnd(12)}${shownCommand(c.start)}`);
+    if (which === 'stop' && c.stop) lines.push(`  ${'stop'.padEnd(12)}${shownCommand(c.stop)}`);
+    lines.push(`  ${'in'.padEnd(12)}${shownCommand(tilde(c.in))}`);
   }
   lines.push(
     `A person confirms it at a terminal with \`walkdown hub confirm --project ${word(label)}\`, or on the hub's page:`,
@@ -297,7 +311,7 @@ async function start(args) {
     return;
   }
   console.log(
-    `Running \`${r.command}\` in ${tilde(r.in)}, in your login shell and apart from this terminal.`,
+    `Running \`${shownCommand(r.command)}\` in ${shownCommand(tilde(r.in))}, in your login shell and apart from this terminal.`,
   );
   // A start that has already exited keeps nothing running.
   if (!r.exited) console.log('It keeps running if this terminal closes or the hub restarts.');
@@ -378,7 +392,7 @@ async function stop(args) {
   if (r.stopped) {
     console.log(
       r.how === 'command'
-        ? `Ran ${label}'s stop command \`${r.command}\`.`
+        ? `Ran ${label}'s stop command \`${shownCommand(r.command)}\`.`
         : `Stopped what ${label}'s start ran, with everything it started.`,
     );
     console.log(

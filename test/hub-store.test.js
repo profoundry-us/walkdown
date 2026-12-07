@@ -3,12 +3,21 @@
  * (ADR 0019 §3). Each test names the rule it checks with an @rule: tag, where one fits.
  */
 import assert from 'node:assert/strict';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawn } from 'node:child_process';
+import {
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  utimesSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { createHub } from '../lib/hub/index.js';
-import { readHub, writeHub } from '../lib/hub/store.js';
+import { LOCK_STALE_MS, lockFile, readHub, writeHub } from '../lib/hub/store.js';
 
 const homes = [];
 after(() => {
@@ -90,4 +99,42 @@ test('a hub writes only inside the home it was given @rule:hub.machine.kept-on-t
   hubAt(a).setProject('shop', { folder: '/work/shop' });
   assert.deepEqual(readdirSync(b), []);
   assert.deepEqual(hubAt(b).projects(), []);
+});
+
+test('a lock left by a process that is gone, or one far older than any change takes, is taken over; a live one is waited on and then refused', () => {
+  const h = home();
+  const hub = hubAt(h);
+  hub.setProject('shop', { folder: '/work/shop' });
+  const lock = lockFile(h);
+  const gone = Number(
+    execFileSync(process.execPath, ['-e', 'process.stdout.write(String(process.pid))'], {
+      encoding: 'utf8',
+    }),
+  );
+  writeFileSync(lock, `${gone} 2026-12-07T00:00:00.000Z\n`);
+  hub.setProject('blog', { folder: '/work/blog' });
+  assert.equal(existsSync(lock), false, 'taken over, and let go after');
+
+  // A live process that holds the lock is waited on.
+  const holder = spawn('sleep', ['30'], { stdio: 'ignore' });
+  try {
+    writeFileSync(lock, `${holder.pid} now\n`);
+    const old = (Date.now() - LOCK_STALE_MS - 5000) / 1000;
+    utimesSync(lock, old, old);
+    hub.setProject('old', { folder: '/work/old' });
+    assert.equal(existsSync(lock), false, 'older than any change takes: taken over');
+
+    writeFileSync(lock, `${holder.pid} now\n`);
+    const before = readFileSync(join(h, 'hub.yml'), 'utf8');
+    const began = Date.now();
+    assert.throws(
+      () => hub.setProject('late', { folder: '/work/late' }),
+      (e) => e.refused && /Another walkdown is changing .*hub\.yml/.test(e.message),
+    );
+    assert.ok(Date.now() - began >= 4000, 'it waited first');
+    assert.equal(readFileSync(join(h, 'hub.yml'), 'utf8'), before, 'nothing was changed');
+    assert.equal(existsSync(lock), true, "another's lock is left as it is");
+  } finally {
+    holder.kill('SIGKILL');
+  }
 });

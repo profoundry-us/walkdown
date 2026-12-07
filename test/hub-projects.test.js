@@ -540,3 +540,30 @@ test('what the hub says of an app is up or not answering, and of any other port 
   assert.ok(said.length > 300);
   assert.doesNotMatch(said, /\bdown\b|listening|listens/i);
 });
+
+test('a project or an app named __proto__, constructor or prototype is refused by name, and records nothing', () => {
+  for (const name of ['__proto__', 'constructor', 'prototype']) {
+    const { hub, home } = fresh();
+    assert.throws(
+      () => hub.setProject(name, { folder: '/work/x' }),
+      (e) => e.refused && e.message.includes(`"${name}"`) && /cannot be called/.test(e.message),
+      name,
+    );
+    assert.deepEqual(hub.projects(), [], name);
+    hub.setProject('shop', { folder: '/work/shop' });
+    hub.setRange('shop', 10000);
+    assert.throws(
+      () => hub.setApp('shop', name, { place: 0 }),
+      (e) => e.refused && e.message.includes(`"${name}"`) && /cannot be called/.test(e.message),
+      name,
+    );
+    assert.deepEqual(hub.projects()[0].apps, [], name);
+    assert.throws(
+      () => hub.claim('shop', '/work/wt', [name]),
+      (e) => e.refused && e.message.includes(`"${name}"`),
+      name,
+    );
+    assert.deepEqual(hub.claims(), [], name);
+    assert.doesNotMatch(readFileSync(join(home, 'hub.yml'), 'utf8'), new RegExp(name));
+  }
+});

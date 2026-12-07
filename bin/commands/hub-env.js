@@ -11,10 +11,11 @@ import { inTestHome, testSeam } from '../../lib/machine-hub.js';
  *   WALKDOWN_TEST_START_WAIT_MS  how long a start waits for its ports, in place of 20s
  *
  * Like the others, each is honoured ONLY WHEN WALKDOWN_HOME IS A TEMPORARY
- * FOLDER (under the system's temp folder or this repository's tmp/) and is
- * ignored on any other home. WALKDOWN_TEST_TTY_ANSWER is the one to be most
- * careful of, because it stands in for a person reading a command before it
- * runs with their account: it can never confirm anything on a real machine.
+ * FOLDER (under one of the fixed temporary roots lib/machine-hub.js names, or
+ * this repository's tmp/, never a root read from TMPDIR) and is ignored on any
+ * other home. WALKDOWN_TEST_TTY_ANSWER is the one to be most careful of,
+ * because it stands in for a person reading a command before it runs with
+ * their account: it can never confirm anything on a real machine.
  */
 
 export { inTestHome };
