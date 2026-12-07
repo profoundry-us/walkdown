@@ -1,0 +1,555 @@
+{
+  "run_id": "2026-12-07T07-26-38Z-local-01",
+  "created": "2026-12-07T07:26:38Z",
+  "actor": "topher",
+  "kind": "checks",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "47ffc0e2-dirty",
+  "spec_hash": "sha256:72560ded1ef5",
+  "results": [
+    {
+      "rule": "panel.apps.offer-to-start",
+      "status": "pass",
+      "statement_hash": "sha256:3c233b812ca9",
+      "duration_ms": 2220,
+      "checks": [
+        "checks/app-start.spec.js:47"
+      ]
+    },
+    {
+      "rule": "panel.apps.unconfirmed-sends-to-the-hub",
+      "status": "pass",
+      "statement_hash": "sha256:4fc2af892ff4",
+      "duration_ms": 3479,
+      "checks": [
+        "checks/app-start.spec.js:110"
+      ]
+    },
+    {
+      "rule": "panel.apps.failed-start-shows-output",
+      "status": "pass",
+      "statement_hash": "sha256:9c6186d039be",
+      "duration_ms": 4155,
+      "checks": [
+        "checks/app-start.spec.js:176"
+      ]
+    },
+    {
+      "rule": "hubpage.list.one-page",
+      "status": "pass",
+      "statement_hash": "sha256:bfff7d469985",
+      "duration_ms": 6435,
+      "checks": [
+        "checks/hub-page.spec.js:49"
+      ]
+    },
+    {
+      "rule": "hubpage.commands.confirm-start-stop",
+      "status": "pass",
+      "statement_hash": "sha256:8c531368f885",
+      "duration_ms": 12285,
+      "checks": [
+        "checks/hub-page.spec.js:194"
+      ]
+    },
+    {
+      "rule": "panel.identity.default-actor",
+      "status": "pass",
+      "statement_hash": "sha256:3645bdcb734b",
+      "duration_ms": 3174,
+      "checks": [
+        "checks/panel.spec.js:82",
+        "checks/panel.spec.js:2073"
+      ]
+    },
+    {
+      "rule": "panel.walkdown.fail-requires-why",
+      "status": "pass",
+      "statement_hash": "sha256:9d81f874218f",
+      "duration_ms": 2632,
+      "checks": [
+        "checks/panel.spec.js:158"
+      ]
+    },
+    {
+      "rule": "panel.walkdown.draft-on-disk",
+      "status": "pass",
+      "statement_hash": "sha256:8517d3ecb2c9",
+      "duration_ms": 13084,
+      "checks": [
+        "checks/panel.spec.js:195",
+        "checks/panel.spec.js:2681",
+        "checks/panel.spec.js:4199"
+      ]
+    },
+    {
+      "rule": "panel.signoff.spec-pair-derived",
+      "status": "pass",
+      "statement_hash": "sha256:f5c753ec1d9b",
+      "duration_ms": 2184,
+      "checks": [
+        "checks/panel.spec.js:254"
+      ]
+    },
+    {
+      "rule": "panel.walkdown.records-to-ledger",
+      "status": "pass",
+      "statement_hash": "sha256:c38684308429",
+      "duration_ms": 11607,
+      "checks": [
+        "checks/panel.spec.js:337",
+        "checks/panel.spec.js:4334",
+        "checks/panel.spec.js:4366"
+      ]
+    },
+    {
+      "rule": "panel.delivery.stale-copy-says-so",
+      "status": "pass",
+      "statement_hash": "sha256:5ba123b01d1c",
+      "duration_ms": 1691,
+      "checks": [
+        "checks/panel.spec.js:374"
+      ]
+    },
+    {
+      "rule": "panel.threads.claim-never-accept",
+      "status": "pass",
+      "statement_hash": "sha256:bed712993db3",
+      "duration_ms": 10927,
+      "checks": [
+        "checks/panel.spec.js:403",
+        "checks/panel.spec.js:875"
+      ]
+    },
+    {
+      "rule": "panel.rules.takes-you-there",
+      "status": "pass",
+      "statement_hash": "sha256:491cff276765",
+      "duration_ms": 10858,
+      "checks": [
+        "checks/panel.spec.js:489",
+        "checks/panel.spec.js:519",
+        "checks/panel.spec.js:551",
+        "checks/panel.spec.js:595",
+        "checks/panel.spec.js:641"
+      ]
+    },
+    {
+      "rule": "panel.dock.app-not-answering",
+      "status": "pass",
+      "statement_hash": "sha256:709522460f2e",
+      "duration_ms": 6839,
+      "checks": [
+        "checks/panel.spec.js:706"
+      ]
+    },
+    {
+      "rule": "panel.dock.toolbar",
+      "status": "pass",
+      "statement_hash": "sha256:442274aaaa51",
+      "duration_ms": 2396,
+      "checks": [
+        "checks/panel.spec.js:789",
+        "checks/panel.spec.js:3033"
+      ]
+    },
+    {
+      "rule": "panel.rules.setup-says-how-to-arrive",
+      "status": "pass",
+      "statement_hash": "sha256:ab0ab2469263",
+      "duration_ms": 1861,
+      "checks": [
+        "checks/panel.spec.js:946"
+      ]
+    },
+    {
+      "rule": "panel.threads.own-view",
+      "status": "pass",
+      "statement_hash": "sha256:c7308a0fa227",
+      "duration_ms": 1813,
+      "checks": [
+        "checks/panel.spec.js:1005"
+      ]
+    },
+    {
+      "rule": "threads.conversation.written-in-markdown",
+      "status": "pass",
+      "statement_hash": "sha256:de2e900e6c17",
+      "duration_ms": 1928,
+      "checks": [
+        "checks/panel.spec.js:1142"
+      ]
+    },
+    {
+      "rule": "panel.dock.screen-picker",
+      "status": "pass",
+      "statement_hash": "sha256:b515f58c3a54",
+      "duration_ms": 4598,
+      "checks": [
+        "checks/panel.spec.js:1208",
+        "checks/panel.spec.js:1351",
+        "checks/panel.spec.js:2020"
+      ]
+    },
+    {
+      "rule": "panel.dock.surfaces-say-what-they-show",
+      "status": "pass",
+      "statement_hash": "sha256:282502d9f880",
+      "duration_ms": 3193,
+      "checks": [
+        "checks/panel.spec.js:1248",
+        "checks/panel.spec.js:1327"
+      ]
+    },
+    {
+      "rule": "panel.dock.chrome-not-a-pin-target",
+      "status": "pass",
+      "statement_hash": "sha256:081fc3d92080",
+      "duration_ms": 1058,
+      "checks": [
+        "checks/panel.spec.js:1385"
+      ]
+    },
+    {
+      "rule": "panel.rules.evidence-visible",
+      "status": "pass",
+      "statement_hash": "sha256:79686951989e",
+      "duration_ms": 6606,
+      "checks": [
+        "checks/panel.spec.js:1435",
+        "checks/panel.spec.js:1486",
+        "checks/panel.spec.js:4526"
+      ]
+    },
+    {
+      "rule": "panel.rules.steps-not-an-appendix",
+      "status": "pass",
+      "statement_hash": "sha256:64152f558d3f",
+      "duration_ms": 4099,
+      "checks": [
+        "checks/panel.spec.js:1518",
+        "checks/panel.spec.js:1718"
+      ]
+    },
+    {
+      "rule": "panel.rules.opens-at-its-focus",
+      "status": "pass",
+      "statement_hash": "sha256:f04a715ca5ed",
+      "duration_ms": 3889,
+      "checks": [
+        "checks/panel.spec.js:1617"
+      ]
+    },
+    {
+      "rule": "panel.rules.claim-then-reason",
+      "status": "pass",
+      "statement_hash": "sha256:0736d9aa5027",
+      "duration_ms": 2999,
+      "checks": [
+        "checks/panel.spec.js:1747"
+      ]
+    },
+    {
+      "rule": "panel.rules.search-the-list",
+      "status": "pass",
+      "statement_hash": "sha256:045a4998ef7a",
+      "duration_ms": 1489,
+      "checks": [
+        "checks/panel.spec.js:1778"
+      ]
+    },
+    {
+      "rule": "panel.rules.tiers-at-a-glance",
+      "status": "pass",
+      "statement_hash": "sha256:363df4d92820",
+      "duration_ms": 4803,
+      "checks": [
+        "checks/panel.spec.js:1867",
+        "checks/panel.spec.js:2379",
+        "checks/panel.spec.js:4034",
+        "checks/panel.spec.js:4073"
+      ]
+    },
+    {
+      "rule": "panel.rules.one-conversation",
+      "status": "pass",
+      "statement_hash": "sha256:72d801697bb2",
+      "duration_ms": 10276,
+      "checks": [
+        "checks/panel.spec.js:2177",
+        "checks/panel.spec.js:4249",
+        "checks/panel.spec.js:4572"
+      ]
+    },
+    {
+      "rule": "panel.rules.grouped-by-screen",
+      "status": "pass",
+      "statement_hash": "sha256:1634141c7864",
+      "duration_ms": 1292,
+      "checks": [
+        "checks/panel.spec.js:2481"
+      ]
+    },
+    {
+      "rule": "panel.dock.no-pin-mid-fade",
+      "status": "pass",
+      "statement_hash": "sha256:014e0ac5f915",
+      "duration_ms": 2687,
+      "checks": [
+        "checks/panel.spec.js:2630",
+        "checks/panel.spec.js:2721"
+      ]
+    },
+    {
+      "rule": "panel.start.open-a-folder",
+      "status": "pass",
+      "statement_hash": "sha256:5ace895ac628",
+      "duration_ms": 1851,
+      "checks": [
+        "checks/panel.spec.js:2761",
+        "checks/panel.spec.js:3012"
+      ]
+    },
+    {
+      "rule": "panel.start.which-project",
+      "status": "pass",
+      "statement_hash": "sha256:7241796d7522",
+      "duration_ms": 12368,
+      "checks": [
+        "checks/panel.spec.js:2798",
+        "checks/panel.spec.js:2839",
+        "checks/panel.spec.js:2904",
+        "checks/panel.spec.js:2931",
+        "checks/panel.spec.js:2962",
+        "checks/panel.spec.js:2993",
+        "checks/panel.spec.js:3059",
+        "checks/panel.spec.js:3081",
+        "checks/panel.spec.js:3134"
+      ]
+    },
+    {
+      "rule": "panel.start.choose-a-blueprint",
+      "status": "pass",
+      "statement_hash": "sha256:f89c8ffc710e",
+      "duration_ms": 3370,
+      "checks": [
+        "checks/panel.spec.js:2867",
+        "checks/panel.spec.js:3134",
+        "checks/panel.spec.js:3421"
+      ]
+    },
+    {
+      "rule": "time.records.read-in-your-zone",
+      "status": "pass",
+      "statement_hash": "sha256:d7979f516afd",
+      "duration_ms": 3048,
+      "checks": [
+        "checks/panel.spec.js:3214"
+      ]
+    },
+    {
+      "rule": "panel.walkdown.pass-verifies-feedback",
+      "status": "pass",
+      "statement_hash": "sha256:b8cae5781199",
+      "duration_ms": 5028,
+      "checks": [
+        "checks/panel.spec.js:3277"
+      ]
+    },
+    {
+      "rule": "panel.start.address-opens-what-it-names",
+      "status": "pass",
+      "statement_hash": "sha256:682e1f446062",
+      "duration_ms": 4110,
+      "checks": [
+        "checks/panel.spec.js:3466"
+      ]
+    },
+    {
+      "rule": "panel.start.address-keeps-the-pick",
+      "status": "pass",
+      "statement_hash": "sha256:f81b1c70e65f",
+      "duration_ms": 7112,
+      "checks": [
+        "checks/panel.spec.js:3507"
+      ]
+    },
+    {
+      "rule": "threads.conversation.question-leads-with-the-question",
+      "status": "pass",
+      "statement_hash": "sha256:68c8184ae5c9",
+      "duration_ms": 1831,
+      "checks": [
+        "checks/panel.spec.js:3592"
+      ]
+    },
+    {
+      "rule": "threads.conversation.one-stream",
+      "status": "pass",
+      "statement_hash": "sha256:d3d0b129a2e7",
+      "duration_ms": 2347,
+      "checks": [
+        "checks/panel.spec.js:3676"
+      ]
+    },
+    {
+      "rule": "threads.conversation.says-whose-move",
+      "status": "pass",
+      "statement_hash": "sha256:3e30a750e842",
+      "duration_ms": 10426,
+      "checks": [
+        "checks/panel.spec.js:3761"
+      ]
+    },
+    {
+      "rule": "embed.pin.tooltip-says-what-it-is",
+      "status": "pass",
+      "statement_hash": "sha256:9ed8ebb2af0a",
+      "duration_ms": 963,
+      "checks": [
+        "checks/panel.spec.js:3991"
+      ]
+    },
+    {
+      "rule": "panel.rules.legend-on-demand",
+      "status": "pass",
+      "statement_hash": "sha256:3a489f113413",
+      "duration_ms": 1102,
+      "checks": [
+        "checks/panel.spec.js:4095"
+      ]
+    },
+    {
+      "rule": "panel.walkdown.one-control-owns-the-sitting",
+      "status": "pass",
+      "statement_hash": "sha256:3c61387a8bd2",
+      "duration_ms": 12490,
+      "checks": [
+        "checks/panel.spec.js:4134",
+        "checks/panel.spec.js:4165",
+        "checks/panel.spec.js:4199"
+      ]
+    },
+    {
+      "rule": "panel.walkdown.who-signs-is-declared",
+      "status": "pass",
+      "statement_hash": "sha256:51cedbcf1de4",
+      "duration_ms": 1199,
+      "checks": [
+        "checks/panel.spec.js:4290"
+      ]
+    },
+    {
+      "rule": "screens.anchors.renames-are-recorded",
+      "status": "pass",
+      "statement_hash": "sha256:a0495cc39a56",
+      "duration_ms": 2582,
+      "checks": [
+        "checks/panel.spec.js:4411"
+      ]
+    },
+    {
+      "rule": "panel.rules.detail-slide",
+      "status": "pass",
+      "statement_hash": "sha256:bd567f0289e2",
+      "duration_ms": 1477,
+      "checks": [
+        "checks/panel.spec.js:4476"
+      ]
+    },
+    {
+      "rule": "panel.dock.own-skin",
+      "status": "pass",
+      "statement_hash": "sha256:4e48a84dd51a",
+      "duration_ms": 1477,
+      "checks": [
+        "checks/panel.spec.js:4476"
+      ]
+    },
+    {
+      "rule": "panel.rules.headless-says-so",
+      "status": "pass",
+      "statement_hash": "sha256:4f4c746e2d71",
+      "duration_ms": 1560,
+      "checks": [
+        "checks/panel.spec.js:4509"
+      ]
+    },
+    {
+      "rule": "threads.question.one-ask",
+      "status": "pass",
+      "statement_hash": "sha256:9876aeacfd14",
+      "duration_ms": 4328,
+      "checks": [
+        "checks/panel.spec.js:4572"
+      ]
+    },
+    {
+      "rule": "threads.conversation.composer-stays",
+      "status": "pass",
+      "statement_hash": "sha256:bce50665dcd2",
+      "duration_ms": 5772,
+      "checks": [
+        "checks/panel.spec.js:4634",
+        "checks/panel.spec.js:4685"
+      ]
+    },
+    {
+      "rule": "embed.threads.picture-on-a-pin",
+      "status": "pass",
+      "statement_hash": "sha256:2f187f8ad2f5",
+      "duration_ms": 3586,
+      "checks": [
+        "checks/panel.spec.js:4728"
+      ]
+    },
+    {
+      "rule": "panel.dock.storyboard",
+      "status": "pass",
+      "statement_hash": "sha256:e5686fd9f31b",
+      "duration_ms": 4011,
+      "checks": [
+        "checks/panel.spec.js:4834"
+      ]
+    },
+    {
+      "rule": "screens.surfaces.proposed-beside-accepted",
+      "status": "pass",
+      "statement_hash": "sha256:0842937f10e9",
+      "duration_ms": 5384,
+      "checks": [
+        "checks/panel.spec.js:4983",
+        "checks/panel.spec.js:5071",
+        "checks/panel.spec.js:5090"
+      ]
+    },
+    {
+      "rule": "panel.threads.open-shows-the-proposal",
+      "status": "pass",
+      "statement_hash": "sha256:6757e4825062",
+      "duration_ms": 3142,
+      "checks": [
+        "checks/panel.spec.js:5039"
+      ]
+    },
+    {
+      "rule": "screens.surfaces.proposed-is-yours",
+      "status": "pass",
+      "statement_hash": "sha256:0c8d5e77db4b",
+      "duration_ms": 941,
+      "checks": [
+        "checks/panel.spec.js:5105"
+      ]
+    },
+    {
+      "rule": "panel.walkdown.what-changed-since-you-signed",
+      "status": "pass",
+      "statement_hash": "sha256:5b7eeb8157b0",
+      "duration_ms": 4124,
+      "checks": [
+        "checks/panel.spec.js:5140"
+      ]
+    }
+  ]
+}

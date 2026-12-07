@@ -1,0 +1,1451 @@
+{
+  "run_id": "2026-12-07T07-22-12Z-local-01",
+  "created": "2026-12-07T07:22:12Z",
+  "actor": "topher",
+  "kind": "checks",
+  "target": "local",
+  "git_sha": "47ffc0e2-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "commands.blueprints.forget-keeps-the-files",
+      "status": "pass",
+      "statement_hash": "sha256:4d5b1cc69a64",
+      "duration_ms": 2197,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "commands.blueprints.runner-is-what-the-project-declares",
+      "status": "pass",
+      "statement_hash": "sha256:fcd35510a48e",
+      "duration_ms": 820,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "commands.blueprints.rename",
+      "status": "pass",
+      "statement_hash": "sha256:8877c6d6eba1",
+      "duration_ms": 1538,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "delivery.install.clone-is-the-install",
+      "status": "pass",
+      "statement_hash": "sha256:e4a3f1cc31d5",
+      "duration_ms": 189,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.default.in-repo-on-request",
+      "status": "pass",
+      "statement_hash": "sha256:b55ca34f14f7",
+      "duration_ms": 440,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "commands.shape.help-by-noun",
+      "status": "pass",
+      "statement_hash": "sha256:8442e1357d5d",
+      "duration_ms": 1371,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/hub-cli.test.js:259"
+      ]
+    },
+    {
+      "rule": "hub.running.one-command-per-project",
+      "status": "pass",
+      "statement_hash": "sha256:72d919f39a29",
+      "duration_ms": 1729,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/hub-commands.test.js:36",
+        "test/hub-commands.test.js:63",
+        "test/hub-commands.test.js:125",
+        "test/hub-commands.test.js:144",
+        "test/hub-commands.test.js:166",
+        "test/hub-commands.test.js:181"
+      ]
+    },
+    {
+      "rule": "hub.login.installed-at-login",
+      "status": "pass",
+      "statement_hash": "sha256:0a7949a26509",
+      "duration_ms": 1738,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/hub-cli.test.js:457",
+        "test/hub-cli.test.js:473",
+        "test/hub-cli.test.js:506",
+        "test/hub-login.test.js:64",
+        "test/hub-login.test.js:105",
+        "test/hub-login.test.js:147",
+        "test/hub-login.test.js:170",
+        "test/hub-login.test.js:183",
+        "test/hub-login.test.js:208",
+        "test/hub-login.test.js:228",
+        "test/hub-login.test.js:237"
+      ]
+    },
+    {
+      "rule": "hub.ports.a-range-per-project",
+      "status": "pass",
+      "statement_hash": "sha256:eda6eaa843fa",
+      "duration_ms": 3210,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/hub-cli.test.js:65",
+        "test/hub-cli.test.js:90",
+        "test/hub-projects.test.js:47",
+        "test/hub-projects.test.js:118",
+        "test/hub-projects.test.js:223",
+        "test/hub-projects.test.js:242",
+        "test/hub-projects.test.js:333",
+        "test/hub-projects.test.js:351",
+        "test/hub-projects.test.js:386"
+      ]
+    },
+    {
+      "rule": "hub.running.start-outlives-the-asker",
+      "status": "pass",
+      "statement_hash": "sha256:3f8a3ced548f",
+      "duration_ms": 7531,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/hub-cli.test.js:365",
+        "test/hub-running.test.js:153",
+        "test/hub-running.test.js:190",
+        "test/hub-running.test.js:275",
+        "test/hub-running.test.js:341",
+        "test/hub-running.test.js:356",
+        "test/hub-running.test.js:469",
+        "test/hub-running.test.js:504"
+      ]
+    },
+    {
+      "rule": "locations.registry.ids-stay-here",
+      "status": "pass",
+      "statement_hash": "sha256:753e695e15c0",
+      "duration_ms": 1098,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "commands.init.names-what-is-missing",
+      "status": "pass",
+      "statement_hash": "sha256:cd70779d9a55",
+      "duration_ms": 105,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "ownership.drift.design-requests-required",
+      "status": "pass",
+      "statement_hash": "sha256:8de33a8e97f5",
+      "duration_ms": 1016,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "personas.declared.unused-is-warned",
+      "status": "pass",
+      "statement_hash": "sha256:18cef79cedca",
+      "duration_ms": 535,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "ownership.design.proposed-version-exists",
+      "status": "pass",
+      "statement_hash": "sha256:3457d3988f00",
+      "duration_ms": 3026,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "screens.setup.as-names-a-user",
+      "status": "pass",
+      "statement_hash": "sha256:fd1cd59bd694",
+      "duration_ms": 554,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "ownership.authoring.steps-are-required",
+      "status": "pass",
+      "statement_hash": "sha256:3227ee91ac45",
+      "duration_ms": 1046,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "screens.identity.user-is-identity",
+      "status": "pass",
+      "statement_hash": "sha256:9c55208de58b",
+      "duration_ms": 535,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.pointer.owns-only-its-block",
+      "status": "pass",
+      "statement_hash": "sha256:fd33259c4a4e",
+      "duration_ms": 644,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.keeping.moving-is-a-decision",
+      "status": "pass",
+      "statement_hash": "sha256:1422c8dcbeae",
+      "duration_ms": 294,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "ownership.authoring.machine-words-pass-the-voice",
+      "status": "pass",
+      "statement_hash": "sha256:4c46fabe7d48",
+      "duration_ms": 1023,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.answer.adapters-file-where-walkdown-says",
+      "status": "pass",
+      "statement_hash": "sha256:7e1aecb8560b",
+      "duration_ms": 1028,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.attribution.username-is-the-record",
+      "status": "pass",
+      "statement_hash": "sha256:be08ebbb3f59",
+      "duration_ms": 978,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/serve.test.js:439",
+        "test/serve.test.js:1165"
+      ]
+    },
+    {
+      "rule": "delivery.plugin.one-link",
+      "status": "pass",
+      "statement_hash": "sha256:d5fa92fb8b72",
+      "duration_ms": 174,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "delivery.plugin.never-through-a-link",
+      "status": "pass",
+      "statement_hash": "sha256:a8b1fc5a9e59",
+      "duration_ms": 248,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.evidence.agent-assumed",
+      "status": "pass",
+      "statement_hash": "sha256:a4faaa41b234",
+      "duration_ms": 722,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.acceptance.approval-covers-only-the-unbuilt",
+      "status": "pass",
+      "statement_hash": "sha256:7578ef132c6b",
+      "duration_ms": 824,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.derived.human-tier-distinct",
+      "status": "pass",
+      "statement_hash": "sha256:511948134e22",
+      "duration_ms": 834,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.derived.verdict-belongs-to-a-place",
+      "status": "pass",
+      "statement_hash": "sha256:994ece7e6ab2",
+      "duration_ms": 874,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.attention.person-queue",
+      "status": "pass",
+      "statement_hash": "sha256:f147930f6564",
+      "duration_ms": 920,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.acceptance.signature-names-its-signer",
+      "status": "pass",
+      "statement_hash": "sha256:7bcd0cdfbe9f",
+      "duration_ms": 789,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.sweep.deliberate",
+      "status": "pass",
+      "statement_hash": "sha256:bd83ebeb2a0e",
+      "duration_ms": 262,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "time.records.stored-as-utc",
+      "status": "pass",
+      "statement_hash": "sha256:5040dfedc0c3",
+      "duration_ms": 976,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "ownership.design.request-on-a-screen",
+      "status": "pass",
+      "statement_hash": "sha256:d92cdf580877",
+      "duration_ms": 1830,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "commands.threads.one-verb-per-change",
+      "status": "pass",
+      "statement_hash": "sha256:687a1c86cfdf",
+      "duration_ms": 3793,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.keeping.upgrade-records-excuses",
+      "status": "pass",
+      "statement_hash": "sha256:429c87ffe89d",
+      "duration_ms": 428,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.answer.registry-is-the-only-door",
+      "status": "pass",
+      "statement_hash": "sha256:646e9430df33",
+      "duration_ms": 86,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.answer.says-why",
+      "status": "pass",
+      "statement_hash": "sha256:b31372ab894d",
+      "duration_ms": 493,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.default.nothing-in-the-tree",
+      "status": "pass",
+      "statement_hash": "sha256:f06360e3e6e5",
+      "duration_ms": 402,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "screens.setup.fixtures-set-keeps-this-machines-values",
+      "status": "pass",
+      "statement_hash": "sha256:6e0afbf92524",
+      "duration_ms": 1899,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.derived.a-change-says-why",
+      "status": "pass",
+      "statement_hash": "sha256:c749ded84ce8",
+      "duration_ms": 1003,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.default.home-is-one-folder",
+      "status": "pass",
+      "statement_hash": "sha256:2eadd5cdafaf",
+      "duration_ms": 1214,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "hub.running.confirmed-by-a-person",
+      "status": "pass",
+      "statement_hash": "sha256:a7a8672f86f2",
+      "duration_ms": 7831,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/hub-cli.test.js:283",
+        "test/hub-cli.test.js:321",
+        "test/hub-cli.test.js:332",
+        "test/hub-commands.test.js:70",
+        "test/hub-commands.test.js:101",
+        "test/hub-commands.test.js:111",
+        "test/hub-running.test.js:136",
+        "test/hub-running.test.js:427"
+      ]
+    },
+    {
+      "rule": "hub.machine.listed",
+      "status": "pass",
+      "statement_hash": "sha256:d0761be338f6",
+      "duration_ms": 4113,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/hub-cli.test.js:217",
+        "test/hub-cli.test.js:235",
+        "test/hub-cli.test.js:245",
+        "test/hub-ports.test.js:176",
+        "test/hub-running.test.js:275"
+      ]
+    },
+    {
+      "rule": "hub.ports.standard-ports-left-alone",
+      "status": "pass",
+      "statement_hash": "sha256:ce50ee243f19",
+      "duration_ms": 2895,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/hub-claims.test.js:97",
+        "test/hub-cli.test.js:168",
+        "test/hub-ports.test.js:114",
+        "test/hub-ports.test.js:228",
+        "test/hub-projects.test.js:242",
+        "test/hub-projects.test.js:272",
+        "test/hub-projects.test.js:319",
+        "test/hub-projects.test.js:351",
+        "test/hub-projects.test.js:479"
+      ]
+    },
+    {
+      "rule": "hub.running.stops-only-its-own",
+      "status": "pass",
+      "statement_hash": "sha256:f7a9fea937ad",
+      "duration_ms": 7347,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/hub-cli.test.js:365",
+        "test/hub-cli.test.js:418",
+        "test/hub-cli.test.js:430",
+        "test/hub-running.test.js:153",
+        "test/hub-running.test.js:219",
+        "test/hub-running.test.js:238",
+        "test/hub-running.test.js:296",
+        "test/hub-running.test.js:316",
+        "test/hub-running.test.js:386",
+        "test/hub-running.test.js:404",
+        "test/hub-running.test.js:427",
+        "test/hub-running.test.js:450",
+        "test/hub-running.test.js:526",
+        "test/serve-hub.test.js:350"
+      ]
+    },
+    {
+      "rule": "commands.init.this-machine-only",
+      "status": "pass",
+      "statement_hash": "sha256:af678ac1a152",
+      "duration_ms": 484,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.several.lint-reads-the-project",
+      "status": "pass",
+      "statement_hash": "sha256:a2090d8e2e07",
+      "duration_ms": 2201,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.evidence.no-screen-needs-an-excuse",
+      "status": "pass",
+      "statement_hash": "sha256:4c7cbc94f0fa",
+      "duration_ms": 827,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "personas.declared.named-and-distinct",
+      "status": "pass",
+      "statement_hash": "sha256:386baa71e0bd",
+      "duration_ms": 549,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "threads.lifecycle.no-question-asked-twice",
+      "status": "pass",
+      "statement_hash": "sha256:8ec190463e94",
+      "duration_ms": 1062,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "screens.setup.setup-is-identity",
+      "status": "pass",
+      "statement_hash": "sha256:9a9388488257",
+      "duration_ms": 522,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "personas.acting.story-names-who-acts",
+      "status": "pass",
+      "statement_hash": "sha256:f7814209184d",
+      "duration_ms": 575,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.evidence.excuse-must-argue",
+      "status": "pass",
+      "statement_hash": "sha256:3bc6240e9f9b",
+      "duration_ms": 864,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.pointer.names-no-blueprint",
+      "status": "pass",
+      "statement_hash": "sha256:ea412d8747cd",
+      "duration_ms": 652,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "commands.records.move",
+      "status": "pass",
+      "statement_hash": "sha256:93e58454e522",
+      "duration_ms": 295,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.several.rules-move",
+      "status": "pass",
+      "statement_hash": "sha256:7695cc234699",
+      "duration_ms": 2169,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.answer.serve-starts-anywhere",
+      "status": "pass",
+      "statement_hash": "sha256:d10908820de6",
+      "duration_ms": 3229,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/serve-hub-cli.test.js:95",
+        "test/serve-hub-cli.test.js:221",
+        "test/serve.test.js:1242",
+        "test/serve.test.js:1285",
+        "test/serve.test.js:1368"
+      ]
+    },
+    {
+      "rule": "locations.default.skills-are-yours-by-default",
+      "status": "pass",
+      "statement_hash": "sha256:dd86f56c7d59",
+      "duration_ms": 461,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.attention.agent-tier-queued",
+      "status": "pass",
+      "statement_hash": "sha256:b813158e0a11",
+      "duration_ms": 1072,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "ownership.design.declared-per-blueprint",
+      "status": "pass",
+      "statement_hash": "sha256:95fef80f3517",
+      "duration_ms": 920,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.evidence.excuse-says-why",
+      "status": "pass",
+      "statement_hash": "sha256:64dd303baabc",
+      "duration_ms": 616,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.attention.names-the-role",
+      "status": "pass",
+      "statement_hash": "sha256:827f89ed0df2",
+      "duration_ms": 658,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.derived.stale-never-passes",
+      "status": "pass",
+      "statement_hash": "sha256:feda1ef23a24",
+      "duration_ms": 958,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.several.reads-cover-all",
+      "status": "pass",
+      "statement_hash": "sha256:a7b80479ff35",
+      "duration_ms": 2255,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.threads.uuid-is-the-identity",
+      "status": "pass",
+      "statement_hash": "sha256:945e5cd8fc01",
+      "duration_ms": 767,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "threads.lifecycle.reasoned-endings",
+      "status": "pass",
+      "statement_hash": "sha256:c841f42fd28b",
+      "duration_ms": 984,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.threads.clashing-labels-ask",
+      "status": "pass",
+      "statement_hash": "sha256:d6cf9b7d1abb",
+      "duration_ms": 1067,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "threads.lifecycle.says-what-it-did",
+      "status": "pass",
+      "statement_hash": "sha256:ea3c4135ac21",
+      "duration_ms": 1038,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "threads.lifecycle.validated-transitions",
+      "status": "pass",
+      "statement_hash": "sha256:c2384ee386f5",
+      "duration_ms": 1050,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.keeping.upgrade-moves-prototypes",
+      "status": "pass",
+      "statement_hash": "sha256:6c8969174ce9",
+      "duration_ms": 1484,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "commands.blueprints.import-takes-what-it-is-pointed-at",
+      "status": "pass",
+      "statement_hash": "sha256:84224634448c",
+      "duration_ms": 416,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "screens.identity.fragment-is-identity",
+      "status": "pass",
+      "statement_hash": "sha256:9484646bb993",
+      "duration_ms": 926,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.derived.reword-never-adds-an-excuse",
+      "status": "pass",
+      "statement_hash": "sha256:7ee63630bd2c",
+      "duration_ms": 976,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "hub.apps.declared-by-name",
+      "status": "pass",
+      "statement_hash": "sha256:2c80caa6a588",
+      "duration_ms": 3766,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/hub-cli.test.js:124",
+        "test/hub-cli.test.js:157",
+        "test/hub-projects.test.js:47",
+        "test/hub-projects.test.js:160",
+        "test/hub-projects.test.js:456"
+      ]
+    },
+    {
+      "rule": "hub.ports.one-list",
+      "status": "pass",
+      "statement_hash": "sha256:f1f772070089",
+      "duration_ms": 2802,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/hub-cli.test.js:217",
+        "test/hub-ports.test.js:39",
+        "test/hub-ports.test.js:114",
+        "test/hub-ports.test.js:124",
+        "test/hub-ports.test.js:158",
+        "test/hub-ports.test.js:186",
+        "test/hub-ports.test.js:228",
+        "test/hub-ports.test.js:252",
+        "test/hub-projects.test.js:512"
+      ]
+    },
+    {
+      "rule": "hub.running.failed-start-shows-output",
+      "status": "pass",
+      "statement_hash": "sha256:f1d2fed1a232",
+      "duration_ms": 7943,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/hub-cli.test.js:386",
+        "test/hub-cli.test.js:409",
+        "test/hub-running.test.js:256"
+      ]
+    },
+    {
+      "rule": "hub.machine.kept-on-the-machine",
+      "status": "pass",
+      "statement_hash": "sha256:686109199fe5",
+      "duration_ms": 3186,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/hub-cli.test.js:40",
+        "test/hub-cli.test.js:527",
+        "test/hub-machine.test.js:29",
+        "test/hub-projects.test.js:96",
+        "test/hub-store.test.js:87"
+      ]
+    },
+    {
+      "rule": "locations.several.new-makes-another",
+      "status": "pass",
+      "statement_hash": "sha256:97e403e3c1ba",
+      "duration_ms": 290,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "screens.setup.fixtures-per-target",
+      "status": "pass",
+      "statement_hash": "sha256:85fe533de4af",
+      "duration_ms": 496,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "screens.setup.nobody-after-a-user-is-warned",
+      "status": "pass",
+      "statement_hash": "sha256:7a7a536b6c44",
+      "duration_ms": 517,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "personas.declared.shared-by-siblings",
+      "status": "pass",
+      "statement_hash": "sha256:71a96cac0de6",
+      "duration_ms": 2373,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "ownership.design.live-rule-names-a-live-screen",
+      "status": "pass",
+      "statement_hash": "sha256:4455e2293cb6",
+      "duration_ms": 670,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "screens.setup.steps-or-prose",
+      "status": "pass",
+      "statement_hash": "sha256:5c6c941f8039",
+      "duration_ms": 549,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "hub.apps.target-names-an-app",
+      "status": "pass",
+      "statement_hash": "sha256:27d3da690337",
+      "duration_ms": 2820,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/hub-targets.test.js:102",
+        "test/hub-targets.test.js:131",
+        "test/hub-targets.test.js:164",
+        "test/hub-targets.test.js:172",
+        "test/hub-targets.test.js:201",
+        "test/hub-targets.test.js:228",
+        "test/serve-hub-cli.test.js:334"
+      ]
+    },
+    {
+      "rule": "commands.shape.old-forms-say-the-new",
+      "status": "pass",
+      "statement_hash": "sha256:1a91b698c42f",
+      "duration_ms": 74,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.pointer.placed-where-agents-read",
+      "status": "pass",
+      "statement_hash": "sha256:0315ecba8c84",
+      "duration_ms": 379,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "threads.lifecycle.redline-is-a-persons",
+      "status": "pass",
+      "statement_hash": "sha256:1908544195fa",
+      "duration_ms": 1517,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "commands.rules.rename",
+      "status": "pass",
+      "statement_hash": "sha256:baa430aa4d1f",
+      "duration_ms": 1285,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.acceptance.roles-recorded-on-the-run",
+      "status": "pass",
+      "statement_hash": "sha256:1d24bfe00266",
+      "duration_ms": 702,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "hub.hosts.prefers-no-blueprint",
+      "status": "pass",
+      "statement_hash": "sha256:e1717cc114eb",
+      "duration_ms": 7178,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/serve-hub-cli.test.js:95",
+        "test/serve-hub-cli.test.js:150",
+        "test/serve-hub-cli.test.js:197",
+        "test/serve-hub-cli.test.js:221",
+        "test/serve-hub-cli.test.js:261",
+        "test/serve-hub-cli.test.js:280",
+        "test/serve-hub.test.js:339"
+      ]
+    },
+    {
+      "rule": "commands.init.one-skill-installer",
+      "status": "pass",
+      "statement_hash": "sha256:491cd8cc7d17",
+      "duration_ms": 82,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.sweep.declares-a-floor",
+      "status": "pass",
+      "statement_hash": "sha256:09aee8e39b46",
+      "duration_ms": 949,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.attention.agent-queue",
+      "status": "pass",
+      "statement_hash": "sha256:c66513b6eeb1",
+      "duration_ms": 1016,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.attention.blocked-queues",
+      "status": "pass",
+      "statement_hash": "sha256:3cc115b5be3c",
+      "duration_ms": 1040,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.acceptance.fix-on-their-thread-comes-back",
+      "status": "pass",
+      "statement_hash": "sha256:82b342b29e0d",
+      "duration_ms": 1121,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.answer.declared-not-discovered",
+      "status": "pass",
+      "statement_hash": "sha256:e6a814857fe7",
+      "duration_ms": 489,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.acceptance.role-comes-from-the-run",
+      "status": "pass",
+      "statement_hash": "sha256:cbfacc9c1f27",
+      "duration_ms": 845,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "threads.lifecycle.says-why-it-exists",
+      "status": "pass",
+      "statement_hash": "sha256:5bb935c7abc6",
+      "duration_ms": 601,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "threads.lifecycle.closes-where-it-was-asked",
+      "status": "pass",
+      "statement_hash": "sha256:dc294f733ed4",
+      "duration_ms": 1894,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "threads.lifecycle.claim-never-accept",
+      "status": "pass",
+      "statement_hash": "sha256:1c0b2e99daa0",
+      "duration_ms": 1494,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/serve.test.js:1055",
+        "test/serve.test.js:1124"
+      ]
+    },
+    {
+      "rule": "locations.keeping.upgrade-moves-once",
+      "status": "pass",
+      "statement_hash": "sha256:49cd12caf11c",
+      "duration_ms": 172,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.default.prototype-beside-the-spec",
+      "status": "pass",
+      "statement_hash": "sha256:63c4c1304ed6",
+      "duration_ms": 362,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.worktree.same-project",
+      "status": "pass",
+      "statement_hash": "sha256:961047131fb4",
+      "duration_ms": 692,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "commands.blueprints.commit-moves-the-home",
+      "status": "pass",
+      "statement_hash": "sha256:7170e620ca41",
+      "duration_ms": 1921,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.registry.projects-are-labels",
+      "status": "pass",
+      "statement_hash": "sha256:a1b53e39c8a9",
+      "duration_ms": 488,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "commands.blueprints.new-makes-one",
+      "status": "pass",
+      "statement_hash": "sha256:90fc601d7dd0",
+      "duration_ms": 272,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "screens.identity.query-is-not-identity",
+      "status": "pass",
+      "statement_hash": "sha256:56d83a30a6b1",
+      "duration_ms": 775,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "hub.ports.claimed-for-a-worktree",
+      "status": "pass",
+      "statement_hash": "sha256:36a092e45676",
+      "duration_ms": 2909,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/hub-claims.test.js:45",
+        "test/hub-claims.test.js:57",
+        "test/hub-claims.test.js:69",
+        "test/hub-claims.test.js:88",
+        "test/hub-claims.test.js:97",
+        "test/hub-claims.test.js:107",
+        "test/hub-claims.test.js:117",
+        "test/hub-claims.test.js:125",
+        "test/hub-claims.test.js:146",
+        "test/hub-claims.test.js:157",
+        "test/hub-claims.test.js:172",
+        "test/hub-claims.test.js:203",
+        "test/hub-claims.test.js:218",
+        "test/hub-cli.test.js:194",
+        "test/hub-ports.test.js:252"
+      ]
+    },
+    {
+      "rule": "hub.ports.collisions-are-warned",
+      "status": "pass",
+      "statement_hash": "sha256:402922ad5c12",
+      "duration_ms": 3959,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/hub-cli.test.js:90",
+        "test/hub-cli.test.js:108",
+        "test/hub-projects.test.js:134",
+        "test/hub-projects.test.js:180",
+        "test/hub-projects.test.js:192",
+        "test/hub-projects.test.js:210",
+        "test/hub-projects.test.js:423",
+        "test/hub-projects.test.js:456",
+        "test/hub-targets.test.js:262"
+      ]
+    },
+    {
+      "rule": "locations.default.folder-names-are-yours",
+      "status": "pass",
+      "statement_hash": "sha256:81e31fdc5b44",
+      "duration_ms": 132,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "ownership.authoring.focus-is-a-declared-anchor",
+      "status": "pass",
+      "statement_hash": "sha256:0f4cacbd010f",
+      "duration_ms": 938,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.keeping.old-layout-warns",
+      "status": "pass",
+      "statement_hash": "sha256:d575b0345c14",
+      "duration_ms": 1880,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "personas.acting.another-personas-screen-is-warned",
+      "status": "pass",
+      "statement_hash": "sha256:dda19b1d6061",
+      "duration_ms": 521,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.acceptance.signoff-defaults-to-eng",
+      "status": "pass",
+      "statement_hash": "sha256:8dd40d6249dc",
+      "duration_ms": 820,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "ownership.design.every-screen-has-rules",
+      "status": "pass",
+      "statement_hash": "sha256:01920019bc11",
+      "duration_ms": 754,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "delivery.plugin.named-for-walkdown",
+      "status": "pass",
+      "statement_hash": "sha256:f528af8a645e",
+      "duration_ms": 83,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "threads.lifecycle.approval-answers-a-moved-question",
+      "status": "pass",
+      "statement_hash": "sha256:31c0208897df",
+      "duration_ms": 1493,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.several.results-filed-by-rule",
+      "status": "pass",
+      "statement_hash": "sha256:e6bc38c97ca2",
+      "duration_ms": 1801,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.travel.judged-against-a-spec",
+      "status": "pass",
+      "statement_hash": "sha256:e055b263a9d3",
+      "duration_ms": 1159,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "delivery.plugin.old-copies-make-way",
+      "status": "pass",
+      "statement_hash": "sha256:05c5546a78f3",
+      "duration_ms": 107,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.travel.provenance-not-currency",
+      "status": "pass",
+      "statement_hash": "sha256:b1efe71a4d3b",
+      "duration_ms": 1323,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.attention.agent-settles-its-own",
+      "status": "pass",
+      "statement_hash": "sha256:f840d377de4b",
+      "duration_ms": 986,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.travel.evidence-by-key",
+      "status": "pass",
+      "statement_hash": "sha256:9a1654d1a68d",
+      "duration_ms": 1103,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.derived.latest-wins",
+      "status": "pass",
+      "statement_hash": "sha256:321c83ca466e",
+      "duration_ms": 934,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.acceptance.verdict-needs-every-role",
+      "status": "pass",
+      "statement_hash": "sha256:fb010aa75b4e",
+      "duration_ms": 853,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.acceptance.sent-back-is-a-fail",
+      "status": "pass",
+      "statement_hash": "sha256:519f1271017a",
+      "duration_ms": 934,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "status.derived.unbacked-pass-goes-stale",
+      "status": "pass",
+      "statement_hash": "sha256:c3d9169bc7f4",
+      "duration_ms": 657,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "threads.lifecycle.not-on-a-retired-rule",
+      "status": "pass",
+      "statement_hash": "sha256:b09baad89679",
+      "duration_ms": 906,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "ownership.design.request-names-its-version",
+      "status": "pass",
+      "statement_hash": "sha256:222aa7fa471e",
+      "duration_ms": 1341,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "threads.lifecycle.acts-for-a-person",
+      "status": "pass",
+      "statement_hash": "sha256:0306629cf026",
+      "duration_ms": 1389,
+      "checks": [
+        "test/cli/shard.mjs:27",
+        "test/serve.test.js:1013",
+        "test/serve.test.js:1165"
+      ]
+    },
+    {
+      "rule": "threads.lifecycle.question-moves-to-its-rule",
+      "status": "pass",
+      "statement_hash": "sha256:ef2b55a9db1c",
+      "duration_ms": 881,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.answer.asking-writes-nothing",
+      "status": "pass",
+      "statement_hash": "sha256:7112ec403004",
+      "duration_ms": 76,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.default.records-yml-informs",
+      "status": "pass",
+      "statement_hash": "sha256:26e8fb639e2a",
+      "duration_ms": 478,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "locations.several.writes-name-one",
+      "status": "pass",
+      "statement_hash": "sha256:2d83cc44a48d",
+      "duration_ms": 1012,
+      "checks": [
+        "test/cli/shard.mjs:27"
+      ]
+    },
+    {
+      "rule": "hub.running.nothing-restarts",
+      "status": "pass",
+      "statement_hash": "sha256:15f5b024f62e",
+      "duration_ms": 6790,
+      "checks": [
+        "test/hub-cli.test.js:540"
+      ]
+    },
+    {
+      "rule": "hub.running.only-trusted-askers",
+      "status": "pass",
+      "statement_hash": "sha256:90ee1953913e",
+      "duration_ms": 924,
+      "checks": [
+        "test/hub-http.test.js:209",
+        "test/hub-http.test.js:244",
+        "test/hub-http.test.js:264",
+        "test/hub-http.test.js:288",
+        "test/hub-http.test.js:310",
+        "test/hub-http.test.js:327",
+        "test/hub-http.test.js:339",
+        "test/hub-http.test.js:362",
+        "test/hub-http.test.js:376",
+        "test/hub-targets.test.js:172",
+        "test/hub-token.test.js:25",
+        "test/hub-token.test.js:35",
+        "test/hub-token.test.js:43",
+        "test/hub-token.test.js:56",
+        "test/serve-hub.test.js:216",
+        "test/serve-hub.test.js:253",
+        "test/serve-hub.test.js:305"
+      ]
+    },
+    {
+      "rule": "hub.separable.review-without-the-hub",
+      "status": "pass",
+      "statement_hash": "sha256:b0ea049b4bae",
+      "duration_ms": 881,
+      "checks": [
+        "test/hub-projects.test.js:34",
+        "test/hub-store.test.js:25",
+        "test/hub-targets.test.js:164",
+        "test/serve-hub-cli.test.js:316"
+      ]
+    },
+    {
+      "rule": "hub.hosts.a-name-per-blueprint",
+      "status": "pass",
+      "statement_hash": "sha256:81216e7276d6",
+      "duration_ms": 469,
+      "checks": [
+        "test/serve-hosts.test.js:111",
+        "test/serve-hosts.test.js:121",
+        "test/serve-hosts.test.js:129",
+        "test/serve-hosts.test.js:136",
+        "test/serve-hosts.test.js:142",
+        "test/serve-hosts.test.js:151",
+        "test/serve-hosts.test.js:158",
+        "test/serve-hosts.test.js:168",
+        "test/serve-hosts.test.js:203",
+        "test/serve-hosts.test.js:246"
+      ]
+    },
+    {
+      "rule": "hub.hosts.served-by-walkdown",
+      "status": "pass",
+      "statement_hash": "sha256:175cfe8dfd40",
+      "duration_ms": 304,
+      "checks": [
+        "test/serve-hosts.test.js:177",
+        "test/serve-hosts.test.js:211"
+      ]
+    },
+    {
+      "rule": "locations.default.one-home-per-blueprint",
+      "status": "pass",
+      "statement_hash": "sha256:43e88185b989",
+      "duration_ms": 95,
+      "checks": [
+        "test/serve.test.js:941"
+      ]
+    }
+  ]
+}

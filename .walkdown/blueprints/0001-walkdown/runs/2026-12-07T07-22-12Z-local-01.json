@@ -1,0 +1,47 @@
+{
+  "run_id": "2026-12-07T07-22-12Z-local-01",
+  "created": "2026-12-07T07:22:12Z",
+  "actor": "topher",
+  "kind": "checks",
+  "target": "local",
+  "git_sha": "47ffc0e2-dirty",
+  "spec_hash": "sha256:72560ded1ef5",
+  "results": [
+    {
+      "rule": "panel.start.address-keeps-the-pick",
+      "status": "pass",
+      "statement_hash": "sha256:f81b1c70e65f",
+      "duration_ms": 7,
+      "checks": [
+        "test/serve.test.js:238"
+      ]
+    },
+    {
+      "rule": "panel.signoff.approved-recorded",
+      "status": "pass",
+      "statement_hash": "sha256:95480ac5b8ed",
+      "duration_ms": 76,
+      "checks": [
+        "test/serve.test.js:525"
+      ]
+    },
+    {
+      "rule": "screens.surfaces.stand-in-app",
+      "status": "pass",
+      "statement_hash": "sha256:6a69c42a5b6c",
+      "duration_ms": 12,
+      "checks": [
+        "test/serve.test.js:738"
+      ]
+    },
+    {
+      "rule": "screens.surfaces.as-built-drawing",
+      "status": "pass",
+      "statement_hash": "sha256:098b9682020b",
+      "duration_ms": 13,
+      "checks": [
+        "test/serve.test.js:753"
+      ]
+    }
+  ]
+}
