@@ -1,0 +1,47 @@
+id: n-0685
+uuid: 5efaf588-42a8-4756-8e2d-d959ace42828
+kind: note
+reason: finding
+author: agent
+created: 2026-12-07T08:24:56.539Z
+anchor:
+  rule: hub.hosts.a-name-per-blueprint
+status: open
+body: >-
+  An unknown host name is answered with a raw JSON error, not with a page that
+  links to the list of blueprints.
+
+
+  Judged at 8c68999c-dirty against a hub on a port of the judge's own. Opening
+  http://nosuch.walkdown.localhost:<port>/ answers 404 with this body:
+  {"error":"nosuch.walkdown.localhost:<port> names no blueprint registered on
+  this machine. Registered here: <ids>.","registered":[...]}. Any path does the
+  same. So does a request that asks for text/html, on 127.0.0.1 and on [::1].
+
+
+  In a browser that is bare JSON text on a blank page. It does say that no
+  blueprint is registered by that name, and the ids are written out. It has no
+  link, no clickable address and no page. The step says the page 'links to the
+  list'.
+
+
+  lib/serve.js sends the 404 with sendJson under hostLabel.
+  test/serve-hosts.test.js ('an unknown name is a 404 that lists the registered
+  ids') checks only the JSON.
+
+
+  Every other step of the rule held. The draft is served from the first
+  blueprint with no ?bp=. A host's root is its review page, and the frame is on
+  the same host. A host answers the same on 127.0.0.1 and on ::1. ?bp= on
+  localhost still works. A serve on another port answers to the same host names.
+
+
+  Evidence: runs/evidence/2026-12-07T08-15-36Z/name-hosts-by-curl.txt,
+  runs/evidence/2026-12-07T08-15-36Z/name-ipv4-ipv6-and-host-check.txt,
+  runs/evidence/2026-12-07T08-15-36Z/name-unknown-host-in-browser.png.
+
+
+  Two ways out. Answer a browser (Accept: text/html) with a small page that says
+  the sentence and links to the list at the server's own address, and keep JSON
+  for API callers. Or reword the step to say the answer lists the registered
+  ids.

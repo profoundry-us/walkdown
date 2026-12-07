@@ -1,0 +1,30 @@
+{
+  "run_id": "2026-12-07T08-15-36Z-local-01",
+  "created": "2026-12-07T08:15:36Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.hosts.prefers-no-blueprint",
+      "status": "pass",
+      "statement_hash": "sha256:e1717cc114eb",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-36Z/prefers-hub-banner-in-project.txt",
+        "runs/evidence/2026-12-07T08-15-36Z/prefers-hub-api-probes.txt",
+        "runs/evidence/2026-12-07T08-15-36Z/prefers-root-chooser.png",
+        "runs/evidence/2026-12-07T08-15-36Z/prefers-serve-blueprint-port-banner.txt",
+        "runs/evidence/2026-12-07T08-15-36Z/prefers-serve-blueprint-port-4772.txt",
+        "runs/evidence/2026-12-07T08-15-36Z/prefers-serve-port-only.txt",
+        "runs/evidence/2026-12-07T08-15-36Z/prefers-already-running.txt",
+        "runs/evidence/2026-12-07T08-15-36Z/prefers-port-held.txt",
+        "runs/evidence/2026-12-07T08-15-36Z/prefers-hub-in-single-blueprint-project.txt"
+      ],
+      "reasoning": "I walked all four steps with real servers on a scratch machine whose hub port is 4771 through WALKDOWN_HUB_PORT (I never touched 4700), each started by pid and stopped by pid. (1) With nothing listening, `walkdown serve` typed inside the shop project listened on the hub port on 127.0.0.1 and [::1]; its first line is the `walkdown serve, answering on port ... for every blueprint registered` line, then `It is this machine's hub, and it prefers no blueprint.`, every blueprint at its own host name and none marked default. A request with no blueprint named gets the list from /api/blueprint (key null, none current) and the root page in a real headless browser shows a `Which project?` chooser, never one blueprint. (2) `serve --blueprint 0001-sp-checkout --port 4772`, with the hub still up, said `This is not the machine's hub`, marked 0001-sp-checkout `(default)`, and `/hub/api/hub` said prefers 0001-sp-checkout, while the hub said prefers null. A serve given only `--port 4773` said it is not the hub and, in a project with two blueprints, had no default. (3) A third `walkdown serve` with no flags, from inside shop and from the machine root, printed `The hub already answers on port 4771, so nothing was started.`, gave the address, listened on nothing new and exited 0. (4) With every server stopped, `serve --blueprint 0001-sp-checkout` with no --port took the hub port, was not the hub, and preferred 0001-sp-checkout; a no-flags `serve` then printed `Nothing was started. Port 4771 is held by a walkdown serve that prefers shop's blueprint, 0001-sp-checkout. That serve is not the hub.`, said to stop it or give it another port, and exited 1. A serve with --blueprint on the port a hub holds says the port is in use and exits 1, and a no-flags serve inside a project with a single blueprint still prefers none. The two screens (serve-hub, serve-hub-already-running) are proposed drafts, not accepted; the output matches them line for line except the redlined differences (the capture shows the port as 4700, and the draft's `It prefers <id>.` line is spread over the default mark and the line under it), which break no step. The anchor cli.serve.port-held has no capture, since a scenario holds one server, so I judged its lines from my own run. Edge: the port-held refusal suggests `--port 6190`, a number that may itself be taken; under 10 percent to matter.",
+      "threads": []
+    }
+  ]
+}

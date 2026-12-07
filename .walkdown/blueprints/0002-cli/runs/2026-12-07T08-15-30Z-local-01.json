@@ -1,0 +1,22 @@
+{
+  "run_id": "2026-12-07T08-15-30Z-local-01",
+  "created": "2026-12-07T08:15:30Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "commands.shape.help-by-noun",
+      "status": "pass",
+      "statement_hash": "sha256:8442e1357d5d",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-30Z/help-by-noun-transcript.txt"
+      ],
+      "reasoning": "I ran `walkdown help` and `walkdown threads help` against a scratch home of my own (WALKDOWN_HOME under the judge's scratchpad, WALKDOWN_HUB_PORT 4771) and again against an empty home from a directory that belongs to no project, so the GIVEN of any machine holds. The help prints the groups Getting ready, Blueprints, Records, Threads, Rules and verdicts, The panel and The hub, in exactly that order, each with its commands and usage lines, and exits 0 both with and without a registered project. `walkdown threads help` prints a usage line and then list, new, show, reply and set, each with its own usage line and a short explanation, and also relabel, which the step does not name but which does not break it. I also ran `walkdown hub help` and `walkdown rules help`, which follow the same shape, `walkdown help threads` (which prints the whole grouped help), and `walkdown nosuchnoun help` (exit 2, says no command and points at `walkdown help`). The design for this screen (prototype-cli/drafts/help.html) is a proposed draft awaiting a person's acceptance and is not accepted; I judged the steps first and compared the draft second, and the printed help matches the draft line for line. The build has no redline on this screen. Nothing outside the steps looked likely to catch a person: I would put a person meeting a wrong or missing group at well under 10 percent.",
+      "threads": []
+    }
+  ]
+}

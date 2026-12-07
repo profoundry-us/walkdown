@@ -1,0 +1,24 @@
+{
+  "run_id": "2026-12-07T08-15-37Z-local-01",
+  "created": "2026-12-07T08:15:37Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.machine.kept-on-the-machine",
+      "status": "pass",
+      "statement_hash": "sha256:686109199fe5",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-37Z/kept-refusals-and-write.txt",
+        "runs/evidence/2026-12-07T08-15-37Z/kept-every-write-needs-project.txt",
+        "runs/evidence/2026-12-07T08-15-37Z/kept-repos-unreadable.txt"
+      ],
+      "reasoning": "I made the example machine in my own scratch home (the hub-blog-bare fixture: shop with range 6100 and its apps, blog registered with no range) and ran the three commands from inside ~/code/shop. `walkdown hub range set --first 6200` with no --project printed `` `walkdown hub range set` changes one project's record on this machine``, `It does not choose the project for you, even from inside that project's folder.`, `The projects registered here are shop, blog.`, a ready command with --project <name>, and `Nothing was written.`, and exited 2. `--project nosuch` printed `No project is registered as nosuch.`, the same list, `Nothing was written.` and exited 2. hub.yml had the same checksum after both. With `--project blog`, still from inside shop, hub.yml gained `blog:` with its folder and `range: 6200` under the project's name, and the command said `blog's range is now 6200 to 6299.` I took path and mtime snapshots of both repositories and of the blueprints before and after and found no change, and to be sure nothing is read either I made both repositories unreadable with chmod 000 and the write still worked. Beyond the steps, app add, app remove, command set, claim, confirm, start and stop with no --project are all refused the same way (exit 2, nothing written), --project SHOP and a folder path are refused as unregistered, and an empty --project is refused. The design (prototype-cli/drafts/hub-write-needs-project.html) is a proposed draft, not accepted. The redline says the build's third moment prints only `blog's range is now 6200 to 6299.` and not the draft's `written under blog` and `nothing in ~/code/shop was read` lines; no step of the rule needs those lines. Edges: a stray extra word after a hub write (`range set ... extra`) crashes with a Node stack trace and exit 1 instead of a refusal, which I put at about 10 percent and report to the sender, and `--project ''` echoes `--project <name> --project ''` in its suggestion, under 10 percent.",
+      "threads": []
+    }
+  ]
+}

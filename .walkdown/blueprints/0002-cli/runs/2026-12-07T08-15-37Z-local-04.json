@@ -1,0 +1,23 @@
+{
+  "run_id": "2026-12-07T08-15-37Z-local-04",
+  "created": "2026-12-07T08:15:37Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.ports.collisions-are-warned",
+      "status": "pass",
+      "statement_hash": "sha256:402922ad5c12",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-37Z/collisions-warn-and-lint.txt",
+        "runs/evidence/2026-12-07T08-15-37Z/collisions-order-reversed-and-lists.txt"
+      ],
+      "reasoning": "I built the example's shop (range 6100 to 6199, web 6100, api 6101, db 5432) and a blog project with no range, whose blueprint posts has a local target at base_url http://localhost:6120 (I edited that blueprint in my scratch home and rehashed it). `hub range set --project blog --first 6150` printed `blog's range is now 6150 to 6249.` and `Warning: that overlaps shop's range at 6150 to 6199 (shop holds 6100 to 6199).`, `Two apps could be given the same port.` and `Moving one project's range on this machine settles it`, with a ready command, and exit 0. `hub app add --project blog --name db --port 5432` recorded the app and said `postgres is using 5432 now. The app may simply be running, so this is not a warning.` and then `Warning: shop and blog both declare port 5432.`, exit 0. `hub app add --project blog --name cache --port 6110` recorded it and warned `6110, which lies in shop's range 6100 to 6199. shop may hand it to a worktree.`, exit 0. `walkdown lint` warned that the target `local` is at port 6120, which lies in shop's range 6100 to 6199, exit 0. hub.yml shows blog with range 6150 and both apps, so each command also recorded. These warnings are made in a scratch home of my own and I never touched a hub. The design (prototype-cli/drafts/hub-range-overlap-warned.html) is a proposed draft, not accepted; the redline is only the suggested port (3200 where the draft draws 6200). Edge between the steps: the overlap is told once, when the range is set. Setting shop to its same range again, or listing with `walkdown hub`, `hub range` or `hub ports`, says nothing about two ranges that still overlap, and `hub ports` never flags them either, so a person who missed the warning has no later place that says so (the lint warning for an app target stays). I put a person meeting this at about 15 percent and am reporting it to the sender, not filing it.",
+      "threads": []
+    }
+  ]
+}

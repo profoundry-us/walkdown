@@ -1,0 +1,23 @@
+{
+  "run_id": "2026-12-07T08-15-37Z-local-02",
+  "created": "2026-12-07T08:15:37Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.machine.listed",
+      "status": "pass",
+      "statement_hash": "sha256:d0761be338f6",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-37Z/listed-example-machine.txt",
+        "runs/evidence/2026-12-07T08-15-37Z/listed-real-sockets.txt"
+      ],
+      "reasoning": "I ran `walkdown hub` on two machines of my own, both under my scratch home with WALKDOWN_HUB_PORT 4771. On the example machine (hub-example plus hub-shop-confirmed fixtures, with the listeners the fixture describes) it printed `walkdown hub: 2 projects on this machine`, shop at ~/code/shop with `range 6100 to 6199`, web 6100 up (node, not started by walkdown), api 6101 not answering, db 5432 up (postgres, its own port, outside the range), `start bin/dev, in ~/code/shop. Confirmed.`, then blog with `range 6200 to 6299`, `apps none yet. Add one with: ...`, and `start none. Set one with: ...`, and exited 0. The state of the machine was byte-identical before and after (file path, size and mtime snapshot), so it writes nothing. `--json` carries the same facts. Then I repeated it with no fake listeners at all, on real sockets: web was a node process I started by hand in another process on a free port at place 0, db a second node process on its own port, api nothing. Web read up and `not started by walkdown`, db read up, api not answering, and an api listening on only [::1] or on 0.0.0.0 also read up, so `up` follows what answers, whoever started it. The draft (prototype-cli/drafts/hub-list.html) is a proposed design, not accepted. The db row adds `; not started by walkdown`, which the draft shows on web only, and the redlines name this; it breaks no step. The draft's empty-machine and third-project moments are outside this rule's steps, and I saw them elsewhere (`hub range` lists a project with no range with its command). I saw nothing a person would likely meet that the steps miss; under 10 percent.",
+      "threads": []
+    }
+  ]
+}

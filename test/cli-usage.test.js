@@ -33,3 +33,15 @@ test('an unknown option is a worded refusal, never a stack trace', () => {
     },
   );
 });
+
+test('an argument a command does not take is a worded refusal too', () => {
+  assert.throws(
+    () => run(['hub', 'ports', 'extra']),
+    (err) => {
+      assert.equal(err.status, 2);
+      assert.match(String(err.stderr), /walkdown hub: Unexpected argument 'extra'/);
+      assert.doesNotMatch(String(err.stderr), /parse_args|at ModuleLoader|internal/);
+      return true;
+    },
+  );
+});

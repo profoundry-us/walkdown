@@ -1,0 +1,29 @@
+{
+  "run_id": "2026-12-07T08-15-36Z-local-02",
+  "created": "2026-12-07T08:15:36Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.hosts.a-name-per-blueprint",
+      "status": "fail",
+      "statement_hash": "sha256:81216e7276d6",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-36Z/name-hosts-by-curl.txt",
+        "runs/evidence/2026-12-07T08-15-36Z/name-ipv4-ipv6-and-host-check.txt",
+        "runs/evidence/2026-12-07T08-15-36Z/name-other-port-4772.txt",
+        "runs/evidence/2026-12-07T08-15-36Z/name-unknown-host-in-browser.png",
+        "runs/evidence/2026-12-07T08-15-36Z/name-host-root-review-page.png",
+        "runs/evidence/2026-12-07T08-15-36Z/name-framed-design-same-host.png"
+      ],
+      "reasoning": "I put a draft into three scratch blueprints (checkout, search and posts, the last of which has a name as well as an id), served them from a real hub on my own port 4771 and from a second serve on 4772, and read them by curl and in a headless browser. Every step but one holds. A draft path at `0001-sp-checkout.walkdown.localhost` returned checkout's draft with no ?bp=, and the same path at the other two hosts returned their own, so each host is its own blueprint. A name stands for an id (`posts.walkdown.localhost`). The root of the posts host is the review page for posts, and the design frame it opens is at the same host. The same host and path answer identically on 127.0.0.1 and on [::1], a Host that is not a loopback name is refused with 403, `localhost` with ?bp= is served as before, and plain `localhost/prototype/...` with no ?bp= is refused with 409 and `name one with ?bp=<id>`. The serve on 4772 answers to the same host names on its own port, and the list printed at the start gives each blueprint's address (cli.serve.blueprint). The step that does not hold is the unknown name. `nosuch.walkdown.localhost` answers 404 with a bare JSON body (`...names no blueprint registered on this machine. Registered here: ...`), whatever the path and even when the request asks for text/html; in a browser it is raw JSON text on a blank page. It says no blueprint is registered by that name, and it names the registered ids, but it does not link to the list: there is no link, no page, and nothing to click. The step says the page links to the list, so the rule fails and a finding is filed. This is a proposed draft design (serve-hub, awaiting a person's acceptance and not accepted) and it does not draw this page, so the draft cannot settle the doubt; the step's wording is the only guide. The finding names two ways out, a small HTML answer with a link or rewording the step. A person who mistypes a host name will see it, which is why I did not weigh it as an edge.",
+      "threads": [
+        "5efaf588-42a8-4756-8e2d-d959ace42828"
+      ]
+    }
+  ]
+}

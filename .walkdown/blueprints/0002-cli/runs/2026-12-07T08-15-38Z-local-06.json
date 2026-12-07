@@ -1,0 +1,24 @@
+{
+  "run_id": "2026-12-07T08-15-38Z-local-06",
+  "created": "2026-12-07T08:15:38Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.ports.one-list",
+      "status": "pass",
+      "statement_hash": "sha256:f1f772070089",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-38Z/one-list-example-claimed.txt",
+        "runs/evidence/2026-12-07T08-15-38Z/one-list-json-and-hub-row.txt",
+        "runs/evidence/2026-12-07T08-15-38Z/one-list-real-sockets-hub-running.txt"
+      ],
+      "reasoning": "I ran `walkdown hub ports` and `--json` on the example machine with shop-search holding 6102 and shop-login holding 6104 and 6105 (hub-example-claimed fixture, my own scratch home, hub port 4771), then again on a machine with real sockets and a real hub running on 4771. Ranges: walkdown's own 4700 to 4799 with the hub row, shop 6100 to 6199 with web up, api not answering and db 5432 up (postgres), and blog 6200 to 6299 with `no apps yet`. Pool: `web 6102 in use node shop, ~/code/shop-search`, `6103 in use node shop. Not started by walkdown; passed over`, `web 6104 free` and `api 6105 free` for shop-login, and `6107 in use unknown program ... passed over`, then `Free to give out: shop 93 of 98, blog 100 of 100.` Standard: only `database 5432 in use postgres ... shop's db` and `cache 6379 in use redis ... No project declares it`, then one line `63 other standard ports are free. walkdown hub standard lists them all.` Every row says in use, free, up or not answering and names the program where the system says. The JSON holds every row with kind, first and last, port, project, app, place, holder (the worktree folder), use, state, program, pid and the listeners, plus `standardRest` 63, so each column is a field. Exit 0, and a state snapshot of the home before and after is identical, so nothing is written. On the real machine, a stray node on a pool port read `in use node ... Not started by walkdown; passed over`, a claimed port with nothing on it read free, and the hub row read `in use node this hub`. The design (prototype-cli/drafts/hub-ports.html) is a proposed draft, not accepted; redlines say db carries `; not started by walkdown` and the standard count reads 63 where the draft drew 24; neither breaks a step. Edge: the JSON text for the hub row says `The hub itself is on 4700` even when a test seam moved the hub to 4771, which only a test home can show, under 10 percent.",
+      "threads": []
+    }
+  ]
+}

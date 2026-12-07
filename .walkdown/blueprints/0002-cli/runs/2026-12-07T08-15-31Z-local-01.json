@@ -1,0 +1,29 @@
+{
+  "run_id": "2026-12-07T08-15-31Z-local-01",
+  "created": "2026-12-07T08:15:31Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "locations.answer.serve-starts-anywhere",
+      "status": "pass",
+      "statement_hash": "sha256:d10908820de6",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-31Z/serve-anywhere-hub-from-outside.txt",
+        "runs/evidence/2026-12-07T08-15-31Z/serve-anywhere-hub-in-single-blueprint-project.txt",
+        "runs/evidence/2026-12-07T08-15-31Z/serve-anywhere-hub-api-probes.txt",
+        "runs/evidence/2026-12-07T08-15-31Z/serve-anywhere-root-chooser.png",
+        "runs/evidence/2026-12-07T08-15-31Z/serve-anywhere-same-as-own-project.txt",
+        "runs/evidence/2026-12-07T08-15-31Z/serve-anywhere-serve-blueprint-noport-banner.txt",
+        "runs/evidence/2026-12-07T08-15-31Z/serve-anywhere-blueprint-serve-takes-hub-port.txt",
+        "runs/evidence/2026-12-07T08-15-31Z/serve-anywhere-registered-after-start.txt"
+      ],
+      "reasoning": "I built an example machine (shop with checkout and search, blog with posts, from tools/cli-fixtures/serve-hub.mjs) in my own scratch home with the hub port set to 4771 through WALKDOWN_HUB_PORT, and started real servers, never touching 4700. Started with no flags from the machine root, which belongs to no blueprint, `walkdown serve` printed `walkdown serve, answering on port 4771 for every blueprint registered on this machine (4).` as its first line, then `It is this machine's hub, and it prefers no blueprint.`, then each blueprint by id with its project and its address at `<id>.walkdown.localhost:4771`, and `No blueprint is the default`. `GET /hub/api/hub` says `{port, prefers: null}`. `GET /api/blueprint` with no blueprint named returns key null, no rows, and the list with none current, while `/api/status` and the other blueprint-bound calls are refused with a message saying to name one with ?bp=<id>. A real headless browser opened at the root shows the `Which project?` chooser listing shop (2 blueprints) and blog, with no rules. For the checkout blueprint, the API answer through the hub by host name and by ?bp= is identical field for field to the answer of a server started with `--blueprint 0001-sp-checkout --port 4772` (only the boot time differs). Started with `--blueprint` and no --port after the others were stopped, the serve took the hub port (4771 here, 4700 for a real one), marked 0001-sp-checkout `(default)`, said `A page that names no blueprint opens 0001-sp-checkout.`, and the API showed it current. A no-flags serve started in a project with one blueprint, and one started inside shop, also preferred none. A blueprint registered with `walkdown blueprints new extra` after the hub was running appeared in `/api/blueprint` and answered at its own host name without a restart, and a storyboard written into posts after the start was shown by the running hub. The screen's design (prototype-cli/drafts/serve-anywhere.html) is a proposed draft, not accepted; the banner matches it, and the redlines (port shown as 4700 in the capture, no exit code drawn, the second half is a test) break no step. Edge: the hub's refusal message still says the server `was not started with --blueprint or in a project with only one`, which is no longer the whole story for a hub; I put a person being misled by that wording at under 10 percent.",
+      "threads": []
+    }
+  ]
+}

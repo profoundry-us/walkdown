@@ -1,0 +1,25 @@
+{
+  "run_id": "2026-12-07T08-15-38Z-local-05",
+  "created": "2026-12-07T08:15:38Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.ports.standard-ports-left-alone",
+      "status": "pass",
+      "statement_hash": "sha256:ce50ee243f19",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-38Z/standard-1.txt",
+        "runs/evidence/2026-12-07T08-15-38Z/standard-2.txt",
+        "runs/evidence/2026-12-07T08-15-38Z/standard-3.txt",
+        "runs/evidence/2026-12-07T08-15-38Z/standard-4.txt"
+      ],
+      "reasoning": "On the example machine in my scratch home (shop's db declared at 5432, Postgres and Redis listening through the fixture's listeners file) I ran `hub standard add 5450 --use \"the team's mail catcher\"`: it said `Added 5450 ... walkdown will not give it out from a pool, or put it in a suggested range.` and exit 0. `hub standard` then listed 66 standard ports, `65 came with walkdown. 1 was added on this machine`, each row with a kind, port, in use or free, program and what it is for, ending `Came with walkdown` or `Added on this machine`. It includes 5432 (in use, postgres, `PostgreSQL. shop's db`), 6379 (in use, redis), 3306, 3000, 5173, 8000, 8080 and the macOS 5000 and 7000, and 5450 `the team's mail catcher. Added on this machine`. I moved shop to 5400 to 5499 and claimed ports for thirty worktrees, two apps each: the claims went 5431 then 5433, and 5449 then 5451, so neither 5432 nor 5450 was handed out, and 5432 stayed shop's declared db. `hub standard remove 5450` took it out, and a later claim got 5450; `remove 5432` was refused (`only a port this machine added can be removed`), exit 2, nothing recorded. Probing further, adding a port that came with walkdown, a non-number, a port above 65535 or one with no --use are refused with exit 2, removing an unknown port is refused, and a range holding standard ports (5400 to 5499, 6300 to 6399, 35700 to 35799) warns that the pool is smaller. On a second, real machine, a node process on 35729 (LiveReload) read `in use  node`, and the system named ControlCenter on 5000 and 7000. The screen's design (prototype-cli/drafts/hub-standard.html) is a proposed draft, not accepted; the redlines (the shipped list has 65 entries not 24, and 5450 has no kind so its NAME reads `-`) break no step. Edge: the added-here port reads `-` where a kind would be, under 10 percent.",
+      "threads": []
+    }
+  ]
+}

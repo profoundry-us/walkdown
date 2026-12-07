@@ -165,7 +165,8 @@ try {
   }
   const usage =
     err?.code === 'ERR_PARSE_ARGS_UNKNOWN_OPTION' ||
-    err?.code === 'ERR_PARSE_ARGS_INVALID_OPTION_VALUE';
+    err?.code === 'ERR_PARSE_ARGS_INVALID_OPTION_VALUE' ||
+    err?.code === 'ERR_PARSE_ARGS_UNEXPECTED_POSITIONAL';
   if (!usage) throw err;
   // A usage mistake is refused the way every refusal here is: what was
   // wrong, on stderr, exit 2 - so a script stops and a person is answered.

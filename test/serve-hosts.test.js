@@ -90,6 +90,28 @@ const json = async (path, host, opts) => {
   return { status: r.status, data: JSON.parse(r.body) };
 };
 const on = (id) => `${id}.walkdown.localhost:${port}`;
+/* The same GET, saying what it accepts, as a browser's address bar does. */
+const fetchAs = (path, host, accept) =>
+  new Promise((resolvePromise, reject) => {
+    const req = request(
+      { host: '127.0.0.1', port, path, agent: false, headers: { host, accept } },
+      (res) => {
+        let text = '';
+        res.on('data', (c) => {
+          text += c;
+        });
+        res.on('end', () =>
+          resolvePromise({
+            status: res.statusCode,
+            type: String(res.headers['content-type'] ?? ''),
+            text,
+          }),
+        );
+      },
+    );
+    req.on('error', reject);
+    req.end();
+  });
 
 before(async () => {
   process.env.WALKDOWN_HOME = suiteHome('serve-hosts');
@@ -163,6 +185,32 @@ test('an unknown name is a 404 that lists the registered ids @rule:hub.hosts.a-n
     assert.ok(data.error.includes(mainId) && data.error.includes(otherId), data.error);
     assert.deepEqual([...data.registered].sort(), [mainId, otherId].sort());
   }
+});
+
+test('a browser at an unknown name gets a page that says so and links to each registered blueprint @rule:hub.hosts.a-name-per-blueprint', async () => {
+  const host = `nobody.walkdown.localhost:${port}`;
+  for (const path of ['/', '/prototype/home.html']) {
+    const res = await fetchAs(path, host, 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8');
+    assert.equal(res.status, 404, path);
+    assert.match(res.type, /^text\/html/);
+    assert.match(
+      res.text,
+      /nobody\.walkdown\.localhost:\d+ names no blueprint registered on this machine\./,
+    );
+    for (const id of [mainId, otherId]) {
+      assert.ok(
+        res.text.includes(
+          `<a href="http://${id.toLowerCase()}.walkdown.localhost:${port}/">${id}</a>`,
+        ),
+        `${path} links to ${id}`,
+      );
+    }
+  }
+  // The panel's own calls, and anything that did not ask for a page, keep the JSON.
+  const api = await fetchAs('/api/blueprint', host, 'text/html');
+  assert.match(api.type, /^application\/json/);
+  const plain = await fetchAs('/', host, '*/*');
+  assert.match(plain.type, /^application\/json/);
 });
 
 test('?bp= still works, and wins over the host @rule:hub.hosts.a-name-per-blueprint', async () => {

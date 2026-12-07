@@ -1,0 +1,25 @@
+{
+  "run_id": "2026-12-07T08-15-37Z-local-03",
+  "created": "2026-12-07T08:15:37Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.ports.a-range-per-project",
+      "status": "pass",
+      "statement_hash": "sha256:eda6eaa843fa",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-37Z/range-1.txt",
+        "runs/evidence/2026-12-07T08-15-37Z/range-2.txt",
+        "runs/evidence/2026-12-07T08-15-37Z/range-3.txt",
+        "runs/evidence/2026-12-07T08-15-37Z/range-4.txt"
+      ],
+      "reasoning": "I used my own scratch machines (hub-shop-bare for the refusals and the move, hub-example plus a registered third project, notes, for the list). `hub range set --project shop --first 4750` was refused in the refusal lines `The range 4750 to 4849 would overlap 4700 to 4799, which are walkdown's own.` and `Those ports hold the hub, and the servers walkdown starts for itself.`, followed by `Nothing was recorded.`, then `No range holds ports 3200 to 3299, and none of them is a standard port. To use them:` and a ready `walkdown hub range set --project shop --first 3200`; exit 2 and hub.yml unchanged. The suggestion really is free: with blog moved onto 3200 it offered 3400, passing 3300 to 3399, which hold 3306 and 3333. `--first 49100` was refused with `A range must lie within 1024 to 49151, so its first port is from 1024 to 49052.`, exit 2, nothing recorded. `--first 6100` recorded 6100 to 6199, exit 0. Adding web at place 0 and api at place 1 and claiming for ~/code/shop-search gave 6102. `--first 6300` then said `shop's range is now 6300 to 6399.`, `It was 6100 to 6199.`, `web and api moved with it, to 6300 and 6301.`, and warned that ~/code/shop-search still holds 6102 from the old range (it also warned that 6300 to 6399 holds the standard ports 6333 and 6379, which is extra and correct). On the example machine with a notes project, `walkdown hub range` listed shop 6100 to 6199, blog 6200 to 6299 and `notes no range yet. Give it one with: ...`. Beyond the steps I tried 1023 and 49053 (refused), 1024 and 49052 (accepted), 4600 (accepted, 4600 to 4699), 4601, 4699, 4700 and 4799 (refused), 4800 (accepted), and 0, 99999999999, abc, 6100.5 and 4750x (each refused with exit 2 and nothing recorded). The two screens are proposed drafts, not accepted; the build differs from the draft only by the redlined suggested port (3200 where the draft draws 6100), which breaks no step. Edge: `hub range --json` quietly ignores the flag, which the help does not offer; under 10 percent.",
+      "threads": []
+    }
+  ]
+}
