@@ -42,4 +42,9 @@ replies:
       range as a change from the example machine. `walkdown hub range set
       --first 6200` with no --project is refused, then --project nosuch, then
       --project blog records 6200 to 6299 under blog.
+  - author: agent
+    created: 2026-12-07T06:16:58Z
+    body: Redrawn on shop and blog, from inside ~/code/shop. range set --first 6200
+      with no --project is refused. A second moment names nosuch and is refused.
+      A third names blog and records 6200 to 6299.
 proposes: /drafts/hub-write-needs-project.html

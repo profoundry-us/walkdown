@@ -37,7 +37,7 @@
     <div class="ln"></div>
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub app add --project shop --name db --port 5432</div>
     <div class="ln" data-testid="cli.hub.app.added">db is at 5432. That port is its own, outside shop's range 6100 to 6199.</div>
-    <div class="ln" data-testid="cli.hub.app.in-use">postgres is using 5432 now. That is what a database is for, so it is not a warning.</div>
+    <div class="ln" data-testid="cli.hub.app.in-use">postgres is using 5432 now. The app may simply be running, so this is not a warning.</div>
     <div class="ln">`walkdown hub ports` lists it.</div>
     <div class="ln">walkdown warns if another project declares the same port.</div>
     <div class="ln exit" data-testid="cli.exit">[exit 0]</div>

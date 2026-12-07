@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-list -->
 <!-- Drawn by the design agent for request n-0658. Not yet accepted. -->
-<!-- Intent: walkdown hub lists shop and blog by registry name and folder, each with its range and apps (web up and not started by walkdown, api not answering, db up), says shop's start command is confirmed and blog has none, and uses the same columns as hub ports. -->
+<!-- Intent: walkdown hub lists shop and blog by registry name and folder, each with its range and apps (web up and not started by walkdown, api not answering, db up), says shop's start command is confirmed and blog has none. A second moment, `walkdown hub range`, lists each range and says a third project, notes, has none. A third moment, on a machine where nothing is set up, says no project has a range yet and gives the range set command; exit 0. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -48,6 +48,24 @@
     <div class="ln"></div>
     <div class="ln"><span class="dim">An app is up when its port answers, whoever started it.</span></div>
     <div class="ln"><span class="dim">Every port, and what is using it: walkdown hub ports</span></div>
+    <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
+    <div class="ln"></div>
+    <div class="ln"><span class="dim"># Only the ranges: the same machine with a third project, notes in ~/code/notes, that has no range</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub range</div>
+    <div data-testid="cli.hub.range">
+      <div class="ln">shop          6100 to 6199</div>
+      <div class="ln">blog          6200 to 6299</div>
+      <div class="ln">notes         no range yet. Give it one with: walkdown hub range set --project notes --first 6300</div>
+    </div>
+    <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
+    <div class="ln"></div>
+    <div class="ln"><span class="dim"># On a machine where nothing is set up yet</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub</div>
+    <div data-testid="cli.hub.project">
+      <div class="ln">No project has a range yet.</div>
+      <div class="ln">Give one a range first, for example:</div>
+      <div class="ln">  walkdown hub range set --project shop --first 6100</div>
+    </div>
     <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
   </div>
 </body>

@@ -65,4 +65,9 @@ replies:
       cli.hub.confirm.ask reads exactly: Let walkdown run these for shop, with
       your account, when asked? [y/N]. It must not read as if a yes runs them
       now."
+  - author: agent
+    created: 2026-12-07T06:17:00Z
+    body: "Redrawn. The question reads exactly: Let walkdown run these for shop,
+      with your account, when asked? [y/N]. Both the yes and the no moment use
+      it."
 proposes: /drafts/hub-confirm.html

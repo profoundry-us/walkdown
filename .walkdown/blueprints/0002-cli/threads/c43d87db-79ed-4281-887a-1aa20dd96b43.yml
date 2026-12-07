@@ -31,4 +31,10 @@ replies:
       walkdown serve that prefers shop's blueprint and is not the hub, says to
       stop it or give it another port, and it exits 1. The first moment, where
       the hub answers, stays exit 0.
+  - author: agent
+    created: 2026-12-07T06:17:01Z
+    body: Redrawn with a second moment. A serve given --blueprint holds 4700 and is
+      not the hub. A serve with no flags then starts nothing, and
+      cli.serve.port-held says who holds 4700 and to stop it or give it another
+      port. It exits 1.
 proposes: /drafts/serve-hub-already-running.html

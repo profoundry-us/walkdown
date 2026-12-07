@@ -66,4 +66,10 @@ replies:
       of hub. A hub started by hand is restarted with Ctrl-C and walkdown serve
       again. An installed hub is restarted with walkdown hub uninstall and then
       walkdown hub install.
+  - author: agent
+    created: 2026-12-07T06:17:01Z
+    body: "Redrawn. The refused entry now says how to restart: Ctrl-C and walkdown
+      serve again for a hub started by hand, and walkdown hub uninstall then
+      walkdown hub install for an installed one. The opening lines match
+      serve-hub."
 proposes: /drafts/serve-newer-blueprint.html

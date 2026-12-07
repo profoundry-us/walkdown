@@ -62,4 +62,8 @@ replies:
       may simply be running. It is said for any app, not only a database:
       postgres is using 5432 now, and this is not a warning because the app may
       simply be running."
+  - author: agent
+    created: 2026-12-07T06:16:59Z
+    body: Redrawn. The in-use line says postgres is using 5432 now, and that this is
+      not a warning because the app may simply be running.
 proposes: /drafts/hub-app-added.html

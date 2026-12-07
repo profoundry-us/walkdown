@@ -1,11 +1,11 @@
 <!doctype html>
 <!-- DESIGN DRAFT: serve-anywhere -->
-<!-- Redrawn by the design agent for request n-0683, from the accepted screen. Not yet accepted. -->
-<!-- Intent: as accepted, except that under ADR 0019 no flag-less serve marks a default wherever it is started: the note no longer blames the folder, and the comparison shows the same command inside ~/shop with no flags marking none, then --blueprint marking its blueprint as the default. -->
+<!-- Drawn by the design agent for request n-0683. Not yet accepted. -->
+<!-- Intent: The same command as serve-hub with the same lines, run from outside any project (~): this machine's hub on 4700 that prefers no blueprint, each registered blueprint at its own host name. Below, the one difference a flag makes: --blueprint with no --port takes 4700 when it is free, is not the hub, and marks that blueprint the default. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>walkdown serve, started outside any blueprint, serves them all</title>
+<title>walkdown serve, started outside any blueprint, is the hub for them all</title>
 <style>
   :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #14161a; }
@@ -19,6 +19,9 @@
   .prompt { color: #8fbcff; }
   .prompt b { color: #7d8590; font-weight: 400; }
   .dim { color: #7d8590; }
+  .head { color: #e8eaee; }
+  .warn { color: #e6c07b; }
+  .out { color: #aab0ba; border-left: 2px solid #3a3f47; padding-left: 10px; margin: 2px 0 2px 2px; }
   .exit { margin-top: 10px; color: #7d8590; }
   .exit.bad { color: #f0a36b; }
   [data-testid] { border-radius: 3px; }
@@ -26,41 +29,42 @@
 </head>
 <body>
   <div class="term">
-    <div class="term-bar"><i></i><i></i><i></i><span>~/Downloads</span></div>
-    <div class="ln prompt" data-testid="cli.prompt"><b>~/Downloads $</b> walkdown serve</div>
-      <div data-testid="cli.serve.serving">
-      <div class="ln">walkdown serve — every blueprint registered on this machine (3)</div>
-      <div class="ln">  0001-sp-checkout  shop       ~/.walkdown/projects/shop/blueprints/checkout</div>
-      <div class="ln">  0002-sp-search    shop       ~/.walkdown/projects/shop/blueprints/search</div>
-      <div class="ln">  0003-am-search    acme_main  ~/.walkdown/projects/acme_main/blueprints/search</div>
-      <div class="ln dim">  No blueprint is the default, wherever it is started. A page that names none asks you to choose one.</div>
-      </div>
-      <div class="ln">  review:  http://localhost:4700/</div>
-      <div class="ln">  in your app:  &lt;script src="http://localhost:4700/embed.js" data-walkdown data-bp="&lt;id&gt;"&gt;&lt;/script&gt;</div>
-      <div class="ln dim">  Ctrl-C to stop</div>
-      <div class="ln">^C</div>
-      <div class="ln"></div>
-      <div class="ln dim"># For comparison: the same command inside a project, with no flags, marks no default either</div>
-      <div class="ln prompt"><b>~/shop $</b> walkdown serve</div>
-      <div class="ln">walkdown serve — every blueprint registered on this machine (3)</div>
-      <div class="ln">  0001-sp-checkout  shop       ~/.walkdown/projects/shop/blueprints/checkout</div>
-      <div class="ln">  0002-sp-search    shop       ~/.walkdown/projects/shop/blueprints/search</div>
-      <div class="ln">  0003-am-search    acme_main  ~/.walkdown/projects/acme_main/blueprints/search</div>
-      <div class="ln dim">  No blueprint is the default, wherever it is started. A page that names none asks you to choose one.</div>
-      <div class="ln">  review:  http://localhost:4700/</div>
-      <div class="ln dim">  Ctrl-C to stop</div>
-      <div class="ln">^C</div>
-      <div class="ln"></div>
-      <div class="ln dim"># For comparison: only --blueprint asks for a default</div>
-      <div class="ln prompt"><b>~/shop $</b> walkdown serve --blueprint checkout</div>
-      <div class="ln">walkdown serve — every blueprint registered on this machine (3)</div>
-      <div class="ln">  0001-sp-checkout  shop       ~/.walkdown/projects/shop/blueprints/checkout  (default)</div>
-      <div class="ln">  0002-sp-search    shop       ~/.walkdown/projects/shop/blueprints/search</div>
-      <div class="ln">  0003-am-search    acme_main  ~/.walkdown/projects/acme_main/blueprints/search</div>
-      <div class="ln dim">  A page that names no blueprint opens 0001-sp-checkout.</div>
-      <div class="ln">  review:  http://localhost:4700/</div>
-      <div class="ln">  in your app:  &lt;script src="http://localhost:4700/embed.js" data-walkdown data-bp="0001-sp-checkout"&gt;&lt;/script&gt;</div>
-      <div class="ln dim">  Ctrl-C to stop</div>
+    <div class="term-bar"><i></i><i></i><i></i><span>~</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~ $</b> walkdown serve</div>
+    <div class="ln" data-testid="cli.serve.serving">walkdown serve, answering on port 4700 for every blueprint registered on this machine (3).</div>
+    <div class="ln" data-testid="cli.serve.hub">It is this machine's hub, and it prefers no blueprint.</div>
+    <div class="ln">Each blueprint, at an address of its own:</div>
+    <div data-testid="cli.serve.blueprint">
+      <div class="ln">  0001-sp-checkout  shop  http://0001-sp-checkout.walkdown.localhost:4700/</div>
+      <div class="ln"><span class="dim">      ~/.walkdown/projects/shop/blueprints/checkout</span></div>
+      <div class="ln">  0002-sp-search    shop  http://0002-sp-search.walkdown.localhost:4700/</div>
+      <div class="ln"><span class="dim">      ~/.walkdown/projects/shop/blueprints/search</span></div>
+      <div class="ln">  0003-bl-posts     blog  http://0003-bl-posts.walkdown.localhost:4700/</div>
+      <div class="ln"><span class="dim">      ~/.walkdown/projects/blog/blueprints/posts</span></div>
+    </div>
+    <div class="ln"><span class="dim">  No blueprint is the default. A page that names none shows this list, and you choose one.</span></div>
+    <div class="ln">  review:  http://localhost:4700/</div>
+    <div class="ln">  ports, apps and commands:  http://hub.walkdown.localhost:4700/hub/</div>
+    <div class="ln">  in your app:  &lt;script src="http://localhost:4700/embed.js" data-walkdown data-bp="&lt;id&gt;"&gt;&lt;/script&gt;</div>
+    <div class="ln"><span class="dim">  Ctrl-C to stop</span></div>
+    <div class="ln">^C</div>
+    <div class="ln"></div>
+    <div class="ln"><span class="dim"># For comparison: only --blueprint asks for a default.</span></div>
+    <div class="ln"><span class="dim"># With no --port it takes 4700 when it is free, and it is not the hub.</span></div>
+    <div class="ln prompt"><b>~/code/shop $</b> walkdown serve --blueprint checkout</div>
+    <div class="ln">walkdown serve on port 4700. This is not the machine's hub.</div>
+    <div class="ln">Each blueprint, at an address of its own:</div>
+    <div class="ln">  0001-sp-checkout  shop  http://0001-sp-checkout.walkdown.localhost:4700/  (default)</div>
+    <div class="ln"><span class="dim">      ~/.walkdown/projects/shop/blueprints/checkout</span></div>
+    <div class="ln">  0002-sp-search    shop  http://0002-sp-search.walkdown.localhost:4700/</div>
+    <div class="ln"><span class="dim">      ~/.walkdown/projects/shop/blueprints/search</span></div>
+    <div class="ln">  0003-bl-posts     blog  http://0003-bl-posts.walkdown.localhost:4700/</div>
+    <div class="ln"><span class="dim">      ~/.walkdown/projects/blog/blueprints/posts</span></div>
+    <div class="ln"><span class="dim">  A page that names no blueprint opens 0001-sp-checkout.</span></div>
+    <div class="ln">  review:  http://localhost:4700/</div>
+    <div class="ln">  in your app:  &lt;script src="http://localhost:4700/embed.js" data-walkdown</div>
+    <div class="ln">                data-bp="0001-sp-checkout"&gt;&lt;/script&gt;</div>
+    <div class="ln"><span class="dim">  Ctrl-C to stop</span></div>
   </div>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- DESIGN DRAFT: serve-hub-already-running -->
 <!-- Drawn by the design agent for request n-0680. Not yet accepted. -->
-<!-- Intent: walkdown serve with no flags, run while the hub already answers on 4700, starts nothing, says the hub is already there and gives its address, and exits 0. -->
+<!-- Intent: walkdown serve with no flags, run while the hub already answers on 4700, starts nothing, says so and gives the address, and exits 0. A second moment: a serve given --blueprint holds 4700 and is not the hub, so a serve with no flags starts nothing, says who holds 4700 and what to do, and exits 1. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -38,6 +38,22 @@
     <div class="ln"><span class="dim">Each blueprint has its own address on it, for example:</span></div>
     <div class="ln"><span class="dim">  http://0001-sp-checkout.walkdown.localhost:4700/</span></div>
     <div class="ln exit" data-testid="cli.exit">[exit 0]</div>
+    <div class="ln"></div>
+    <div class="ln"><span class="dim"># With every server stopped, a serve given --blueprint and no --port takes 4700.</span></div>
+    <div class="ln"><span class="dim"># It is still not the hub.</span></div>
+    <div class="ln prompt"><b>~/code/shop $</b> walkdown serve --blueprint checkout</div>
+    <div class="ln">walkdown serve on port 4700. This is not the machine's hub. It prefers 0001-sp-checkout.</div>
+    <div class="ln"><span class="dim"># Then, in another terminal:</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown serve</div>
+    <div data-testid="cli.serve.port-held">
+      <div class="ln">Nothing was started.</div>
+      <div class="ln">Port 4700 is held by a walkdown serve that prefers shop's blueprint, 0001-sp-checkout.</div>
+      <div class="ln">That serve is not the hub.</div>
+      <div class="ln">Stop it, or give it another port, for example:</div>
+      <div class="ln">  walkdown serve --blueprint checkout --port 6190</div>
+      <div class="ln">Then run `walkdown serve` again to start the hub.</div>
+    </div>
+    <div class="ln exit bad" data-testid="cli.exit">[exit 1]</div>
   </div>
 </body>
 </html>

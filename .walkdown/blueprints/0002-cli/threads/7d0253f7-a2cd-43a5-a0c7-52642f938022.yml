@@ -75,4 +75,11 @@ replies:
       and pid. It says the hub starts at the next login, and that stopping that
       serve and running walkdown hub install again starts it now. It exits 1.
       The other-program moment stays.
+  - author: agent
+    created: 2026-12-07T06:17:00Z
+    body: Redrawn with a moment for the likeliest case. A walkdown serve started by
+      hand holds 4700. The hub is registered and nothing is started. The line
+      names the serve and its pid, says the hub starts at the next login, and
+      says to stop that serve and run install again. It exits 1. The
+      other-program moment stays.
 proposes: /drafts/hub-install.html

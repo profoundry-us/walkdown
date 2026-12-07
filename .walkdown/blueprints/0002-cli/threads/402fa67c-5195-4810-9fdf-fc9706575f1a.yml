@@ -41,4 +41,9 @@ replies:
       port. The screen draws `walkdown hub standard add 5450 --use "the team's
       mail catcher"` first and the list after it, so 5450 reads added on this
       machine here and nowhere else.
+  - author: agent
+    created: 2026-12-07T06:17:01Z
+    body: Redrawn. The screen opens with walkdown hub standard add 5450 --use and
+      its output, then the list, where 5450 reads added on this machine. The add
+      shown here is the only place the example machine has it.
 proposes: /drafts/hub-standard.html

@@ -45,7 +45,17 @@
     <div class="ln">The hub is already installed and running on port 4700. Nothing changed.</div>
     <div class="ln exit">[exit 0]</div>
     <div class="ln"></div>
-    <div class="ln"><span class="dim"># For comparison: after an uninstall, with a program not started by walkdown on 4700</span></div>
+    <div class="ln"><span class="dim"># After an uninstall, with a walkdown serve started by hand on 4700</span></div>
+    <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub install</div>
+    <div data-testid="cli.hub.install.port-in-use">
+      <div class="ln">The hub is registered with launchd, and nothing was started.</div>
+      <div class="ln">Port 4700 is held by a walkdown serve started by hand: node (pid 4821).</div>
+      <div class="ln">The hub starts at your next login.</div>
+      <div class="ln">To start it now, stop that serve, then run `walkdown hub install` again.</div>
+    </div>
+    <div class="ln exit bad" data-testid="cli.exit">[exit 1]</div>
+    <div class="ln"></div>
+    <div class="ln"><span class="dim"># After an uninstall, with a program not started by walkdown on 4700</span></div>
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub install</div>
     <div data-testid="cli.hub.install.port-in-use">
       <div class="ln">The hub is registered with launchd, and nothing was started.</div>

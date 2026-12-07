@@ -47,4 +47,8 @@ replies:
       --project <label> --for <folder> [--app <app>...]. Anchor cli.help.hub is
       now on the help screen in the storyboard. Rule commands.shape.help-by-noun
       now names the hub as the sixth group, after the panel.
+  - author: agent
+    created: 2026-12-07T06:17:02Z
+    body: Redrawn. The claim line reads walkdown hub claim --project <label> --for
+      <folder> [--app <app>...], and every hub line writes --project <label>.
 proposes: /drafts/help.html

@@ -59,4 +59,9 @@ replies:
       Anchor cli.hub.range.suggested offers a first port as a ready command, and
       says no range holds those hundred ports and none is a standard port. It
       never calls them free, because a program may be on one."
+  - author: agent
+    created: 2026-12-07T06:16:59Z
+    body: Redrawn. The refusal calls 4700 to 4799 walkdown's own, the hub and the
+      servers walkdown starts for itself. The offered ports are described as
+      held by no range and holding no standard port, and never as free.
 proposes: /drafts/hub-range-refused.html

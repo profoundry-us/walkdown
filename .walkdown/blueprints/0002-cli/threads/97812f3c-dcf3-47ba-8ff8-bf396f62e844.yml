@@ -67,4 +67,9 @@ replies:
       4700 and that it prefers no blueprint. Anchor cli.serve.blueprint lists
       every registered blueprint at its own host name. Serve-anywhere prints the
       same lines; only the folder differs.
+  - author: agent
+    created: 2026-12-07T06:16:58Z
+    body: "Redrawn. The first line carries cli.serve.serving, and the hub line
+      carries cli.serve.hub. The second server's comment reads: Here it is given
+      6190, a port in shop's range. Its list keeps the home lines."
 proposes: /drafts/serve-hub.html

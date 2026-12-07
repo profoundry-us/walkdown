@@ -63,4 +63,9 @@ replies:
       inside anchor cli.refusal, as part of it. Blog having app web, a confirmed
       start command and no stop command is a change from the example machine,
       and the screen should say so where it sets the scene.
+  - author: agent
+    created: 2026-12-07T06:17:00Z
+    body: Redrawn. The two offered commands, and the line before them, now sit
+      inside the cli.refusal element. A note above the command says blog is a
+      change from the example machine.
 proposes: /drafts/hub-stop-not-started.html

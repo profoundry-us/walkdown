@@ -31,8 +31,9 @@
   <div class="term">
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown serve</div>
-    <div class="ln">walkdown serve is this machine's hub, answering on port 4700. It prefers no blueprint.</div>
-    <div class="ln">Every blueprint this hub can read (2 of 3), each at an address of its own:</div>
+    <div class="ln">walkdown serve, answering on port 4700 for every blueprint registered on this machine (3).</div>
+    <div class="ln">It is this machine's hub, and it prefers no blueprint.</div>
+    <div class="ln">Each blueprint this hub can read (2 of 3), at an address of its own:</div>
     <div data-testid="cli.serve.blueprint">
       <div class="ln">  0001-sp-checkout  shop  http://0001-sp-checkout.walkdown.localhost:4700/</div>
       <div class="ln"><span class="dim">      ~/.walkdown/projects/shop/blueprints/checkout</span></div>
@@ -47,7 +48,9 @@
       <div class="ln">  The hub must be updated before it can show this blueprint. To update it:</div>
       <div class="ln">    git -C ~/.walkdown/walkdown fetch --tags</div>
       <div class="ln">    git -C ~/.walkdown/walkdown checkout v0.6.0</div>
-      <div class="ln">  Then follow UPGRADING.md, section by section, and restart the hub.</div>
+      <div class="ln">  Then follow UPGRADING.md, section by section, and restart the hub:</div>
+      <div class="ln">    a hub started by hand: press Ctrl-C, then run `walkdown serve` again</div>
+      <div class="ln">    an installed hub: run `walkdown hub uninstall`, then `walkdown hub install`</div>
     </div>
     <div class="ln"><span class="dim">  Its page on the hub says the same and shows none of its rules.</span></div>
     <div class="ln"></div>

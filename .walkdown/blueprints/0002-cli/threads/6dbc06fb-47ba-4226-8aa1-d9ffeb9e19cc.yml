@@ -50,4 +50,8 @@ replies:
     body: Revised after the second review. After --start alone removed the stop
       command, the line says the start command waits to be confirmed again. It
       names one command, not both.
+  - author: agent
+    created: 2026-12-07T06:16:59Z
+    body: Redrawn. After --start alone removed the stop command, the line says the
+      start command waits to be confirmed again, and gives the confirm command.
 proposes: /drafts/hub-command-set.html

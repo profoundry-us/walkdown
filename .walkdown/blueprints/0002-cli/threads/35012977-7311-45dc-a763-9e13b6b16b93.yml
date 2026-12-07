@@ -99,4 +99,9 @@ replies:
       words are: walkdown's own, the hub, and the servers walkdown starts for
       itself. There are no scratch copies or dev servers. The example machine
       has no added standard port, so no line here reads added on this machine."
+  - author: agent
+    created: 2026-12-07T06:16:58Z
+    body: "Redrawn. 4700 to 4799 read: walkdown's own, the hub, and the servers
+      walkdown starts for itself. Web 6100 says not started by walkdown. 6103
+      and 6107 have the same detail, apart from the program."
 proposes: /drafts/hub-ports.html

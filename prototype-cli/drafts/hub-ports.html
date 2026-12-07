@@ -36,10 +36,10 @@
     <div class="ln"></div>
     <div data-testid="cli.hub.ports.range">
       <div class="ln"><span class="dim">RANGES  a hundred ports each, named by the first</span></div>
-      <div class="ln">walkdown      4700 to 4799   walkdown's own: the hub, its scratch copies and dev servers</div>
+      <div class="ln">walkdown      4700 to 4799   walkdown's own: the hub, and the servers walkdown starts for itself</div>
       <div class="ln">  hub         4700   <span data-testid="cli.hub.ports.listening">in use         node</span>            this hub</div>
       <div class="ln">shop          6100 to 6199</div>
-      <div class="ln">  web         6100   <span data-testid="cli.hub.ports.listening">up             node</span>            </div>
+      <div class="ln">  web         6100   <span data-testid="cli.hub.ports.listening">up             node</span>            not started by walkdown</div>
       <div class="ln">  api         6101   <span data-testid="cli.hub.ports.listening">not answering  -</span>               </div>
       <div class="ln">  db          5432   <span data-testid="cli.hub.ports.listening">up             postgres</span>        its own port, outside the range</div>
       <div class="ln">blog          6200 to 6299</div>
@@ -52,8 +52,9 @@
       <div class="ln">  -           6103   <span data-testid="cli.hub.ports.listening">in use         node</span>            shop. Not started by walkdown; passed over</div>
       <div class="ln">  web         6104   <span data-testid="cli.hub.ports.listening">free           -</span>               shop, ~/code/shop-login</div>
       <div class="ln">  api         6105   <span data-testid="cli.hub.ports.listening">free           -</span>               shop, ~/code/shop-login</div>
-      <div class="ln">  -           6107   <span data-testid="cli.hub.ports.listening">in use         unknown program</span> shop. Nobody holds it; passed over</div>
+      <div class="ln">  -           6107   <span data-testid="cli.hub.ports.listening">in use         unknown program</span> shop. Not started by walkdown; passed over</div>
       <div class="ln">  Free to give out: shop 93 of 98, blog 100 of 100.</div>
+      <div class="ln">  A port in use that walkdown did not start is passed over when ports are given out.</div>
     </div>
     <div class="ln"></div>
     <div class="ln"><span class="dim">STANDARD  ports common tools use by default. Never given out, never inside a suggested range</span></div>

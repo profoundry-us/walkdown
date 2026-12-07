@@ -54,4 +54,10 @@ replies:
       its own host name. Its anchors are now cli.prompt, cli.serve.serving,
       cli.serve.hub and cli.serve.blueprint. The --blueprint comparison moment
       keeps localhost:4700 and the example machine's names.
+  - author: agent
+    created: 2026-12-07T06:17:02Z
+    body: Redrawn. It prints the same lines as serve-hub, run from ~ instead of the
+      project. Its anchors are cli.serve.serving, cli.serve.hub and
+      cli.serve.blueprint. The --blueprint moment uses the example machine's
+      names and takes 4700 with no --port.
 proposes: /drafts/serve-anywhere.html

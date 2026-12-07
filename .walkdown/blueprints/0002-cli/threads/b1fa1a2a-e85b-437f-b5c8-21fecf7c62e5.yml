@@ -68,4 +68,10 @@ replies:
       notes said to have none, in anchor cli.hub.range. The other is `walkdown
       hub` on a machine where nothing is set up: it says no project has a range
       yet, gives the `walkdown hub range set` command, and exits 0."
+  - author: agent
+    created: 2026-12-07T06:16:58Z
+    body: Redrawn with two more moments. walkdown hub range lists shop, blog and a
+      third project, notes, that has no range, in cli.hub.range. walkdown hub on
+      a machine with nothing set up says no project has a range yet, gives the
+      range set command, and exits 0.
 proposes: /drafts/hub-list.html

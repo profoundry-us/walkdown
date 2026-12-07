@@ -32,13 +32,13 @@
     <div class="term-bar"><i></i><i></i><i></i><span>~/code/shop</span></div>
     <div class="ln prompt" data-testid="cli.prompt"><b>~/code/shop $</b> walkdown hub range set --project shop --first 4750</div>
     <div data-testid="cli.refusal">
-      <div class="ln">The range 4750 to 4849 would overlap walkdown's own ports, 4700 to 4799.</div>
-      <div class="ln">Those ports hold the hub, its scratch copies and walkdown's own dev servers.</div>
+      <div class="ln">The range 4750 to 4849 would overlap 4700 to 4799, which are walkdown's own.</div>
+      <div class="ln">Those ports hold the hub, and the servers walkdown starts for itself.</div>
       <div class="ln">A range must lie within 1024 to 49151, so its first port is from 1024 to 49052.</div>
       <div class="ln">Nothing was recorded.</div>
     </div>
     <div data-testid="cli.hub.range.suggested">
-      <div class="ln">Ports 6100 to 6199 are free on this machine and hold no standard port. To use them:</div>
+      <div class="ln">No range holds ports 6100 to 6199, and none of them is a standard port. To use them:</div>
       <div class="ln">  walkdown hub range set --project shop --first 6100</div>
     </div>
     <div class="ln exit bad" data-testid="cli.exit">[exit 2]</div>
