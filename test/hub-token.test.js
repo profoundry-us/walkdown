@@ -1,6 +1,6 @@
 /*
  * The token the command line sends to prove a request came from this account
- * (ADR 0019 §5). Untagged for now: the rules are being written beside it.
+ * (ADR 0019 §5). Each test names the rule it checks with an @rule: tag, where one fits.
  */
 import assert from 'node:assert/strict';
 import { chmodSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -22,7 +22,7 @@ function fresh() {
 
 const modeOf = (path) => statSync(path).mode & 0o777;
 
-test('the token is 32 random bytes in hex, in a file only this account can read', () => {
+test('the token is 32 random bytes in hex, in a file only this account can read @rule:hub.running.only-trusted-askers', () => {
   const { home, hub } = fresh();
   const token = hub.token();
   assert.match(token, /^[0-9a-f]{64}$/);
@@ -32,7 +32,7 @@ test('the token is 32 random bytes in hex, in a file only this account can read'
   assert.equal(modeOf(join(home, 'hub')), 0o700);
 });
 
-test('the token is the same on every call and from every hub on that home', () => {
+test('the token is the same on every call and from every hub on that home @rule:hub.running.only-trusted-askers', () => {
   const { home, hub } = fresh();
   const token = hub.token();
   assert.equal(hub.token(), token);
@@ -40,7 +40,7 @@ test('the token is the same on every call and from every hub on that home', () =
   assert.notEqual(fresh().hub.token(), token, 'another home has another token');
 });
 
-test('a token file others could read, or that holds no token, is replaced', () => {
+test('a token file others could read, or that holds no token, is replaced @rule:hub.running.only-trusted-askers', () => {
   const { home, hub } = fresh();
   const first = hub.token();
   const file = join(home, 'hub', 'token');
@@ -53,7 +53,7 @@ test('a token file others could read, or that holds no token, is replaced', () =
   assert.match(hub.token(), /^[0-9a-f]{64}$/);
 });
 
-test('checkToken accepts the token and nothing else', () => {
+test('checkToken accepts the token and nothing else @rule:hub.running.only-trusted-askers', () => {
   const { hub } = fresh();
   const token = hub.token();
   assert.equal(hub.checkToken(token), true);

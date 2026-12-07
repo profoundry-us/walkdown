@@ -3,6 +3,7 @@ import { parseArgs } from 'node:util';
 import { collectRules, excuseFor, signoffList, verifyList } from '../../lib/blueprint.js';
 import { targetAddress } from '../../lib/blueprint-host.js';
 import { formatHash, specHash } from '../../lib/hash.js';
+import { answeringFor } from '../../lib/machine-hub.js';
 import { gitSha, treeHash } from '../../lib/run-record.js';
 import { screenFlow } from '../../lib/status.js';
 import { end, loadOrExit, namedOrExit } from './context.js';
@@ -99,12 +100,16 @@ export function run(args) {
   /*
    * Where a screen's app is LOADED, which is not always the `base_url` above:
    * a target `served_by: walkdown` is this blueprint's own host on the server
-   * named by `serve` (ADR 0019 §2). `base_url` stays what the record carries.
+   * named by `serve` (ADR 0019 §2), and a target that names an app is where
+   * this machine's hub puts it (§4). `base_url` stays what the record carries.
    */
-  const appBase = targetAddress(config?.runner?.targets?.[values.target], {
-    id: blueprint.at?.id ?? null,
-    port: new URL(serve).port || null,
-  });
+  const appBase = targetAddress(
+    config?.runner?.targets?.[values.target],
+    answeringFor(blueprint, {
+      id: blueprint.at?.id ?? null,
+      port: new URL(serve).port || null,
+    }),
+  );
   const appUrl = (s) => (s.app?.path && appBase ? appBase + s.app.path : null);
   /*
    * A screen has up to two designs (ADR 0015 §2): the accepted one, and the

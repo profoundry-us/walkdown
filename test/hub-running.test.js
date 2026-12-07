@@ -1,6 +1,6 @@
 /*
  * Starting and stopping a project, and whether it is up (ADR 0019 §5).
- * Untagged for now: the rules are being written beside it.
+ * Each test names the rule it checks with an @rule: tag, where one fits.
  *
  * These start real processes: a tiny Node HTTP server on a port the system
  * picks, never one of the owner's. Every process group a test starts is
@@ -133,7 +133,7 @@ const rejectsRefused = (promise, pattern, flag) =>
     return true;
   });
 
-test('start refuses an unknown project, no command, an unconfirmed command and a missing folder', async () => {
+test('start refuses an unknown project, no command, an unconfirmed command and a missing folder @rule:hub.running.confirmed-by-a-person', async () => {
   const { hub, folder } = await fresh();
   await rejectsRefused(hub.start('ghost'), /no project called "ghost"/);
   await rejectsRefused(hub.start('shop'), /no start command/);
@@ -150,13 +150,13 @@ test('start refuses an unknown project, no command, an unconfirmed command and a
   await rejectsRefused(hub.start('shop'), /does not exist on this machine/);
 });
 
-test('a start brings a server up, status shows it, and a stop by signal takes it down', async () => {
+test('a start brings a server up, status shows it, and a stop by signal takes it down @rule:hub.running.start-outlives-the-asker @rule:hub.running.stops-only-its-own', async () => {
   const { home, hub, port, serve } = await fresh();
   hub.setCommands('shop', { start: serve });
   hub.confirm('shop');
 
   const before = await hub.status('shop');
-  assert.deepEqual(before.apps, [{ name: 'web', port, up: false }]);
+  assert.deepEqual(before.apps, [{ name: 'web', port, up: false, state: 'not answering' }]);
   assert.equal(before.up, false);
   assert.equal(before.startedHere, false);
 
@@ -164,7 +164,7 @@ test('a start brings a server up, status shows it, and a stop by signal takes it
   assert.equal(started.started, true);
   assert.equal(started.already, false);
   assert.equal(started.up, true, hub.tail('shop') ?? '');
-  assert.deepEqual(started.apps, [{ name: 'web', port, up: true }]);
+  assert.deepEqual(started.apps, [{ name: 'web', port, up: true, state: 'up' }]);
   assert.equal(started.tail, null);
 
   const record = JSON.parse(readFileSync(runRecord(home), 'utf8'));
@@ -179,7 +179,7 @@ test('a start brings a server up, status shows it, and a stop by signal takes it
   const stopped = await hub.stop('shop', { wait: 5000 });
   assert.equal(stopped.stopped, true);
   assert.equal(stopped.how, 'signal');
-  assert.deepEqual(stopped.apps, [{ name: 'web', port, up: false }]);
+  assert.deepEqual(stopped.apps, [{ name: 'web', port, up: false, state: 'not answering' }]);
   assert.equal(existsSync(runRecord(home)), false);
   assert.equal(await eventually(() => !groupAlive(record.pid)), true, 'the group is gone');
   const after_ = await hub.status('shop');
@@ -187,7 +187,7 @@ test('a start brings a server up, status shows it, and a stop by signal takes it
   assert.equal(after_.pid, null);
 });
 
-test('what a start runs outlives the process that asked for it', async () => {
+test('what a start runs outlives the process that asked for it @rule:hub.running.start-outlives-the-asker', async () => {
   const { root, home, hub, port, serve } = await fresh();
   hub.setCommands('shop', { start: serve });
   hub.confirm('shop');
@@ -210,13 +210,13 @@ test('what a start runs outlives the process that asked for it', async () => {
   const status = await hub.status('shop');
   assert.equal(status.up, true, 'still answering after the caller exited');
   assert.equal(status.startedHere, true);
-  assert.deepEqual(status.apps, [{ name: 'web', port, up: true }]);
+  assert.deepEqual(status.apps, [{ name: 'web', port, up: true, state: 'up' }]);
 
   const stopped = await hub.stop('shop', { wait: 5000 });
   assert.equal(stopped.stopped, true);
 });
 
-test('a stop uses the stop command when there is one', async () => {
+test('a stop uses the stop command when there is one @rule:hub.running.stops-only-its-own', async () => {
   const { home, folder, hub, serve } = await fresh();
   hub.setCommands('shop', { start: serve, stop: 'kill "$(cat server.pid)"' });
   hub.confirm('shop');
@@ -235,21 +235,25 @@ test('a stop uses the stop command when there is one', async () => {
   assert.equal(await eventually(() => !groupAlive(pid)), true);
 });
 
-test('walkdown refuses to stop what it did not start', async () => {
+test('walkdown refuses to stop what it did not start @rule:hub.running.stops-only-its-own', async () => {
   const { hub, port } = await fresh();
   hub.setCommands('shop', { start: 'true' });
   hub.confirm('shop');
   const other = createServer().listen(port, '127.0.0.1');
   try {
     await new Promise((r) => other.once('listening', r));
-    await rejectsRefused(hub.stop('shop'), /walkdown did not start shop, so it will not stop it/);
+    await rejectsRefused(
+      hub.stop('shop'),
+      /without one walkdown stops only what its own start ran.*not started by walkdown/,
+      'notStarted',
+    );
     assert.equal((await hub.status('shop')).up, true, 'what answers is left alone');
   } finally {
     other.close();
   }
 });
 
-test('a start that exits at once without opening its port returns the end of its output', async () => {
+test('a start that exits at once without opening its port returns the end of its output @rule:hub.running.failed-start-shows-output', async () => {
   const { home, hub } = await fresh();
   hub.setCommands('shop', { start: 'echo "first try" >&2; exit 2' });
   hub.confirm('shop');
@@ -268,7 +272,7 @@ test('a start that exits at once without opening its port returns the end of its
   assert.equal(existsSync(runRecord(home)), false, 'nothing left running, so no record');
 });
 
-test('a start runs nothing when every app already answers', async () => {
+test('a start runs nothing when every app already answers @rule:hub.running.start-outlives-the-asker @rule:hub.machine.listed', async () => {
   const { home, hub, port } = await fresh();
   hub.setCommands('shop', { start: 'touch ran' });
   hub.confirm('shop');
@@ -289,7 +293,7 @@ test('a start runs nothing when every app already answers', async () => {
   }
 });
 
-test('a run record whose process is gone and whose ports are down is cleared without an error', async () => {
+test('a run record whose process is gone and whose ports are down is cleared without an error @rule:hub.running.stops-only-its-own', async () => {
   const { home, hub } = await fresh();
   hub.setCommands('shop', { start: 'true' });
   hub.confirm('shop');
@@ -309,7 +313,7 @@ test('a run record whose process is gone and whose ports are down is cleared wit
   assert.equal(existsSync(runRecord(home)), false);
 });
 
-test('a record from before a reboot is never signalled, and pids 0 and 1 never are', async () => {
+test('a record from before a reboot is never signalled, and pids 0 and 1 never are @rule:hub.running.stops-only-its-own', async () => {
   const { home, hub } = await fresh();
   hub.setCommands('shop', { start: 'true' });
   hub.confirm('shop');
@@ -334,7 +338,7 @@ test('a record from before a reboot is never signalled, and pids 0 and 1 never a
   }
 });
 
-test('a second start is refused while the first is still running without its port', async () => {
+test('a second start is refused while the first is still running without its port @rule:hub.running.start-outlives-the-asker', async () => {
   const { home, hub } = await fresh();
   hub.setCommands('shop', { start: 'sleep 30' });
   hub.confirm('shop');
@@ -349,7 +353,7 @@ test('a second start is refused while the first is still running without its por
   assert.equal(await eventually(() => !groupAlive(pid)), true);
 });
 
-test('a project with no app is started without waiting, and says there is no port to watch', async () => {
+test('a project with no app is started without waiting, and says there is no port to watch @rule:hub.running.start-outlives-the-asker', async () => {
   const { home, hub } = await fresh({ apps: 0 });
   hub.setCommands('shop', { start: 'sleep 30' });
   hub.confirm('shop');
@@ -365,4 +369,177 @@ test('a project with no app is started without waiting, and says there is no por
   const stopped = await hub.stop('shop', { wait: 3000 });
   assert.equal(stopped.stopped, true, 'with no port, stopped means the group is gone');
   assert.equal(groupAlive(pid), false);
+});
+
+/** A server started by hand, as a person would in a terminal: walkdown has no record of it. */
+function byHand(folder, port) {
+  const child = spawn(process.execPath, ['server.mjs', String(port)], {
+    cwd: folder,
+    detached: true,
+    stdio: 'ignore',
+  });
+  strangers.push(child.pid);
+  child.unref();
+  return child;
+}
+
+test('a stop runs the confirmed stop command though the project was started by hand @rule:hub.running.stops-only-its-own', async () => {
+  const { home, folder, hub, port } = await fresh();
+  byHand(folder, port);
+  assert.equal(await eventually(async () => (await hub.status('shop')).up), true);
+  assert.equal(existsSync(runRecord(home)), false, 'walkdown started nothing');
+
+  hub.setCommands('shop', { start: 'true', stop: 'kill "$(cat server.pid)"' });
+  hub.confirm('shop');
+  const stopped = await hub.stop('shop', { wait: 5000 });
+  assert.equal(stopped.how, 'command');
+  assert.equal(stopped.command, 'kill "$(cat server.pid)"');
+  assert.equal(stopped.stopped, true);
+  assert.deepEqual(
+    stopped.apps.map((a) => a.state),
+    ['not answering'],
+  );
+});
+
+test('a stop with no stop command refuses a project walkdown did not start, and says what to run @rule:hub.running.stops-only-its-own', async () => {
+  const { folder, hub, port } = await fresh();
+  hub.setCommands('shop', { start: 'true' });
+  hub.confirm('shop');
+  byHand(folder, port);
+  assert.equal(await eventually(async () => (await hub.status('shop')).up), true);
+
+  const error = await hub.stop('shop').then(
+    () => assert.fail('expected a refusal'),
+    (e) => e,
+  );
+  assert.equal(error.refused, true);
+  assert.equal(error.notStarted, true);
+  assert.match(error.message, /without one walkdown stops only what its own start ran/);
+  assert.match(error.message, /shop's app web was not started by walkdown/);
+  assert.deepEqual(error.offer, {
+    set: 'walkdown hub command set --project shop --stop "…"',
+    confirm: 'walkdown hub confirm --project shop',
+  });
+  assert.deepEqual(error.apps, ['web']);
+  assert.equal((await hub.status('shop')).up, true, 'what answers is left alone');
+});
+
+test('an unconfirmed stop command is not run, and the group walkdown started is not signalled either @rule:hub.running.stops-only-its-own @rule:hub.running.confirmed-by-a-person', async () => {
+  const { home, folder, hub, serve } = await fresh();
+  hub.setCommands('shop', { start: serve });
+  hub.confirm('shop');
+  assert.equal((await hub.start('shop', { wait: 5000 })).up, true);
+  const { pid } = JSON.parse(readFileSync(runRecord(home), 'utf8'));
+
+  // A stop command added alone leaves the start command and asks to be confirmed again.
+  hub.setCommands('shop', { stop: 'touch stop-ran' });
+  await rejectsRefused(
+    hub.stop('shop'),
+    /wait for a person to confirm them.*nothing was run/,
+    'unconfirmed',
+  );
+  assert.equal(existsSync(join(folder, 'stop-ran')), false, 'the command did not run');
+  assert.equal(groupAlive(pid), true, 'the group was not signalled');
+
+  // Taking the stop command away makes the start command's own confirmation count again.
+  hub.setCommands('shop', { stop: '' });
+  assert.equal((await hub.stop('shop', { wait: 5000 })).how, 'signal');
+  assert.equal(await eventually(() => !groupAlive(pid)), true);
+});
+
+test('a stop whose start has exited, with no stop command, refuses and clears the record @rule:hub.running.stops-only-its-own', async () => {
+  const { home, folder, hub, port } = await fresh();
+  hub.setCommands('shop', { start: 'true' });
+  hub.confirm('shop');
+  // What walkdown started has gone, and something else answers on the app's port.
+  const gone = JSON.parse(
+    execFileSync(process.execPath, ['-e', 'process.stdout.write(String(process.pid))'], {
+      encoding: 'utf8',
+    }),
+  );
+  mkdirSync(join(home, 'hub', 'run'), { recursive: true });
+  writeFileSync(runRecord(home), JSON.stringify({ pid: gone, at: '2026-12-06T00:00:00.000Z' }));
+  byHand(folder, port);
+  assert.equal(await eventually(async () => (await hub.status('shop')).up), true);
+  await rejectsRefused(hub.stop('shop'), /has exited, and with no stop command/, 'exited');
+  assert.equal(existsSync(runRecord(home)), false);
+  assert.equal((await hub.status('shop')).up, true, 'what answers is left alone');
+});
+
+test('a project is up once each of its apps answers, and a start reports each @rule:hub.running.start-outlives-the-asker', async () => {
+  const { home, folder, hub, port, serve } = await fresh();
+  const second = await freePort();
+  updateHub(home, (d) => {
+    d.projects.shop.apps = { web: { port }, api: { port: second } };
+  });
+  hub.setCommands('shop', { start: serve });
+  hub.confirm('shop');
+
+  const result = await hub.start('shop', { wait: 600 });
+  assert.equal(result.started, true);
+  assert.equal(result.up, false, 'one app answering is not the project up');
+  assert.deepEqual(
+    result.apps.map((a) => [a.name, a.port, a.state]),
+    [
+      ['web', port, 'up'],
+      ['api', second, 'not answering'],
+    ],
+  );
+  assert.equal(result.command, serve);
+  assert.equal(result.in, folder);
+  assert.equal(result.stillRunning, true);
+  assert.ok(result.waitedMs >= 500, `waited ${result.waitedMs}ms`);
+  assert.equal((await hub.status('shop')).up, false);
+
+  const second_ = createServer().listen(second, '127.0.0.1');
+  try {
+    await new Promise((r) => second_.once('listening', r));
+    assert.equal((await hub.status('shop')).up, true, 'up the moment the last app answers');
+  } finally {
+    second_.close();
+  }
+  await hub.stop('shop', { wait: 3000 });
+});
+
+test('a start that finds some apps up says which were not started by walkdown, in the words a line uses @rule:hub.running.start-outlives-the-asker', async () => {
+  const { home, hub, port } = await fresh();
+  const second = await freePort();
+  updateHub(home, (d) => {
+    d.projects.shop.apps = { web: { port }, api: { port: second } };
+  });
+  hub.setCommands('shop', { start: 'sleep 30' });
+  hub.confirm('shop');
+  const other = createServer().listen(port, '127.0.0.1');
+  try {
+    await new Promise((r) => other.once('listening', r));
+    const result = await hub.start('shop', { wait: 300 });
+    assert.match(
+      result.note,
+      /^web \(\d+\) was up before this start, and not started by walkdown\.$/,
+    );
+  } finally {
+    other.close();
+    await hub.stop('shop', { wait: 3000 });
+  }
+});
+
+test('nothing a start or a stop says uses down or listening @rule:hub.running.stops-only-its-own', async () => {
+  const { home, hub, port } = await fresh();
+  const second = await freePort();
+  updateHub(home, (d) => {
+    d.projects.shop.apps = { web: { port }, api: { port: second } };
+  });
+  hub.setCommands('shop', { start: 'true' });
+  hub.confirm('shop');
+  const said = [];
+  const note = (e) => said.push(e.message, e.note);
+  await hub.stop('shop').catch(note);
+  const started = await hub.start('shop', { wait: 300 });
+  said.push(started.note);
+  await hub.stop('shop').catch(note);
+  hub.setCommands('shop', { start: 'true', stop: 'true' });
+  await hub.stop('shop').catch(note);
+  const spoken = said.filter(Boolean).join('\n');
+  assert.ok(spoken.length > 0);
+  assert.doesNotMatch(spoken, /\bdown\b|listening/i);
 });

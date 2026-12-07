@@ -1,6 +1,6 @@
 /*
  * hub.yml: read, written atomically, and never overwritten when it is broken
- * (ADR 0019 §3). Untagged for now; the rules are being written beside it.
+ * (ADR 0019 §3). Each test names the rule it checks with an @rule: tag, where one fits.
  */
 import assert from 'node:assert/strict';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -22,7 +22,7 @@ const home = () => {
 const hubAt = (h) =>
   createHub({ home: h, probe: { listening: () => [], folderExists: () => true } });
 
-test('a missing hub.yml is an empty hub', () => {
+test('a missing hub.yml is an empty hub @rule:hub.separable.review-without-the-hub', () => {
   assert.deepEqual(readHub(home()), { projects: {}, standard_ports: [], claims: [] });
 });
 
@@ -84,7 +84,7 @@ test('writeHub creates the home folder when it is not there yet', () => {
   assert.deepEqual(readdirSync(h), ['hub.yml']);
 });
 
-test('a hub writes only inside the home it was given', () => {
+test('a hub writes only inside the home it was given @rule:hub.machine.kept-on-the-machine', () => {
   const a = home();
   const b = home();
   hubAt(a).setProject('shop', { folder: '/work/shop' });

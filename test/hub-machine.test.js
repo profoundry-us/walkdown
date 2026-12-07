@@ -1,6 +1,6 @@
 /*
  * lib/machine-hub.js: the one door from walkdown to the hub (ADR 0019 §7).
- * Untagged for now; the rules are being written beside it.
+ * Each test names the rule it checks with an @rule: tag, where one fits.
  */
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
@@ -26,7 +26,7 @@ function machine() {
   return { root, home };
 }
 
-test('the machine hub keeps its records in hub.yml in the walkdown home', () => {
+test('the machine hub keeps its records in hub.yml in the walkdown home @rule:hub.machine.kept-on-the-machine', () => {
   const { home } = machine();
   const hub = machineHub();
   assert.deepEqual(hub.projects(), []);

@@ -1,6 +1,6 @@
 /*
  * Claims: ports handed out of a project's pool to a worktree (ADR 0019 §3).
- * Untagged for now; the rules are being written beside it.
+ * Each test names the rule it checks with an @rule: tag, where one fits.
  */
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -42,7 +42,7 @@ const shop = (hub, first = 10000) => {
   hub.setRange('shop', first);
 };
 
-test('a claim needs a project with a range, and says what to do', () => {
+test('a claim needs a project with a range, and says what to do @rule:hub.ports.claimed-for-a-worktree', () => {
   const { hub } = fresh();
   refusal(() => hub.claim('shop', '/work/wt', ['web']), /no project called "shop"/);
   hub.setProject('shop', { folder: '/work/shop' });
@@ -54,7 +54,7 @@ test('a claim needs a project with a range, and says what to do', () => {
   refusal(() => hub.claim('shop', '/work/wt', ['web', 'web']), /once/);
 });
 
-test('ports are named by app, or by position when a count is asked for', () => {
+test('ports are named by app, or by position when a count is asked for @rule:hub.ports.claimed-for-a-worktree', () => {
   const { hub } = fresh();
   shop(hub);
   const named = hub.claim('shop', '/work/a', ['web', 'api']);
@@ -66,7 +66,7 @@ test('ports are named by app, or by position when a count is asked for', () => {
   assert.ok(all.every((p) => p >= 10000 && p <= 10099));
 });
 
-test('the same holder asking again gets the same ports, and only new names get new ones', () => {
+test('the same holder asking again gets the same ports, and only new names get new ones @rule:hub.ports.claimed-for-a-worktree', () => {
   const { hub, home } = fresh();
   shop(hub);
   const first = hub.claim('shop', '/work/wt', ['web', 'api']);
@@ -85,7 +85,7 @@ test('the same holder asking again gets the same ports, and only new names get n
   assert.deepEqual(reopened.claim('shop', '/work/wt', ['web', 'api', 'docs']), more);
 });
 
-test('a holder cannot take ports from two projects at once', () => {
+test('a holder cannot take ports from two projects at once @rule:hub.ports.claimed-for-a-worktree', () => {
   const { hub } = fresh();
   shop(hub);
   hub.setProject('blog', { folder: '/work/blog' });
@@ -94,7 +94,7 @@ test('a holder cannot take ports from two projects at once', () => {
   refusal(() => hub.claim('blog', '/work/wt', 1), /already holds ports from shop/);
 });
 
-test('a pool never gives out a standard port', () => {
+test('a pool never gives out a standard port @rule:hub.ports.claimed-for-a-worktree @rule:hub.ports.standard-ports-left-alone', () => {
   const { hub } = fresh();
   shop(hub, 5400);
   const { ports } = hub.claim('shop', '/work/wt', 99);
@@ -104,7 +104,7 @@ test('a pool never gives out a standard port', () => {
   assert.equal(new Set(Object.values(ports)).size, 99 - 0);
 });
 
-test('a pool never gives out a port something is listening on now, or an app port', () => {
+test('a pool never gives out a port something is listening on now, or an app port @rule:hub.ports.claimed-for-a-worktree', () => {
   const { hub, state } = fresh();
   shop(hub);
   hub.setApp('shop', 'web', { place: 0 });
@@ -114,7 +114,7 @@ test('a pool never gives out a port something is listening on now, or an app por
   assert.deepEqual(Object.values(ports), [10004, 10005, 10006]);
 });
 
-test("a pool never gives out a port another project's app declares", () => {
+test("a pool never gives out a port another project's app declares @rule:hub.ports.claimed-for-a-worktree", () => {
   const { hub } = fresh();
   shop(hub);
   hub.setProject('blog', { folder: '/work/blog' });
@@ -122,7 +122,7 @@ test("a pool never gives out a port another project's app declares", () => {
   assert.equal(hub.claim('shop', '/work/wt', 1).ports['0'], 10001);
 });
 
-test('a pool that is used up refuses with a sentence saying why and what to do', () => {
+test('a pool that is used up refuses with a sentence saying why and what to do @rule:hub.ports.claimed-for-a-worktree', () => {
   const { hub } = fresh();
   shop(hub);
   for (const n of ['web', 'api', 'docs'])
@@ -143,7 +143,7 @@ test('a pool that is used up refuses with a sentence saying why and what to do',
   assert.deepEqual(small.claims(), []);
 });
 
-test('release gives a holder back its ports, and the ports can be taken again', () => {
+test('release gives a holder back its ports, and the ports can be taken again @rule:hub.ports.claimed-for-a-worktree', () => {
   const { hub } = fresh();
   shop(hub);
   const a = hub.claim('shop', '/work/a', 2);
@@ -154,7 +154,7 @@ test('release gives a holder back its ports, and the ports can be taken again', 
   assert.deepEqual(hub.claim('shop', '/work/b', 2).ports, a.ports);
 });
 
-test('prune gives back only the claims whose folder is gone', () => {
+test('prune gives back only the claims whose folder is gone @rule:hub.ports.claimed-for-a-worktree', () => {
   const { hub, state } = fresh();
   shop(hub);
   hub.claim('shop', '/work/alive', 1);
@@ -167,4 +167,69 @@ test('prune gives back only the claims whose folder is gone', () => {
     ['/work/alive'],
   );
   assert.deepEqual(hub.prune(), []);
+});
+
+test('a claim lists the ports it passed over because a program is using them @rule:hub.ports.claimed-for-a-worktree', () => {
+  const { hub, state } = fresh();
+  shop(hub, 6100);
+  hub.setApp('shop', 'web', { place: 0 });
+  hub.setApp('shop', 'api', { place: 1 });
+  hub.claim('shop', '/work/shop-search', 1);
+  state.listening = [listener(6103), { port: 6107, program: null, pid: null, address: '*' }];
+
+  const result = hub.claim('shop', '/work/shop-login', ['web', 'api']);
+  assert.deepEqual(result.ports, { web: 6104, api: 6105 });
+  assert.deepEqual(
+    result.passedOver.map((p) => [p.port, p.usedBy]),
+    [[6103, 'node']],
+    'only ports below the last one given, and none held by an app or a worktree',
+  );
+
+  // Asking again gives the same two ports and passes over nothing.
+  const again = hub.claim('shop', '/work/shop-login', ['web', 'api']);
+  assert.deepEqual(again, { ports: { web: 6104, api: 6105 }, passedOver: [] });
+
+  // A port the system will not name reads as an unknown program.
+  const more = hub.claim('shop', '/work/shop-docs', 3);
+  assert.deepEqual(
+    more.passedOver.map((p) => [p.port, p.usedBy]),
+    [
+      [6103, 'node'],
+      [6107, 'unknown program'],
+    ],
+  );
+});
+
+test('a claim with no app named gives one port for each app at a place in the range @rule:hub.ports.claimed-for-a-worktree', () => {
+  const { hub } = fresh();
+  shop(hub, 6100);
+  hub.setApp('shop', 'web', { place: 0 });
+  hub.setApp('shop', 'api', { place: 1 });
+  hub.setApp('shop', 'db', { port: 5432 });
+  const result = hub.claim('shop', '/work/shop-login');
+  assert.deepEqual(Object.keys(result.ports), ['web', 'api'], 'db has a port of its own');
+  assert.deepEqual(result.ports, { web: 6102, api: 6103 });
+
+  const { hub: bare } = fresh();
+  shop(bare);
+  refusal(() => bare.claim('shop', '/work/wt'), /no app at a place in its range/);
+});
+
+test("a claim of a folder that is not there yet is still its asker's, and a gone one is dropped by the next write @rule:hub.ports.claimed-for-a-worktree", () => {
+  const { hub, state } = fresh({ gone: ['/work/new'] });
+  shop(hub, 6100);
+  const first = hub.claim('shop', '/work/new', ['web']);
+  assert.deepEqual(
+    hub.claim('shop', '/work/new', ['web']).ports,
+    first.ports,
+    'the same ports again',
+  );
+  hub.claim('shop', '/work/old', ['web']);
+  state.gone = ['/work/old', '/work/new'];
+  assert.deepEqual(hub.claims(), []);
+  hub.claim('shop', '/work/other', ['web']);
+  assert.deepEqual(
+    hub.claims().map((c) => c.holder),
+    ['/work/other'],
+  );
 });

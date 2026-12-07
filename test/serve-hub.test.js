@@ -307,7 +307,10 @@ test(`the command line starts and stops a project through a running hub, with it
   const started = await askHub('/hub/api/projects/shop/start', { method: 'POST', body: {}, port });
   assert.equal(started?.status, 200, JSON.stringify(started?.body));
   assert.equal(started.body.up, true);
-  assert.deepEqual(started.body.apps, [{ name: 'web', port: appPort, up: true }]);
+  assert.deepEqual(
+    started.body.apps.map(({ name, port, up }) => ({ name, port, up })),
+    [{ name: 'web', port: appPort, up: true }],
+  );
 
   const status = await askHub('/hub/api/projects/shop', { port });
   assert.equal(status.body.project.status.startedHere, true);

@@ -1,7 +1,7 @@
 /*
  * The hub can be lifted out (ADR 0019 §7): nothing under lib/hub/ reaches into
  * the rest of walkdown, and nothing outside it reaches in except through
- * lib/machine-hub.js. Untagged for now; the rules are being written beside it.
+ * lib/machine-hub.js. Each test names the rule it checks with an @rule: tag, where one fits.
  *
  * The check reads source text instead of loading the modules, because the
  * failure it guards against is an import that LOADS fine today (`../locations.js`

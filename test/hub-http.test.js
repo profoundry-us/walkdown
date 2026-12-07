@@ -368,7 +368,7 @@ test(`a change is sent as JSON, so no form on any page can make one ${RULE}`, as
   assert.equal(ok.status, 200);
 });
 
-test("the hub's host answers only the hub, and /hub/ on any other host is sent there", async () => {
+test("the hub's host answers only the hub, and /hub/ on any other host is sent there @rule:hub.running.only-trusted-askers", async () => {
   const { ask, port } = await fresh();
   const hubHost = `${HUB_HOST}:${port}`;
 

@@ -1,6 +1,5 @@
 /*
- * Starting the hub at login (ADR 0019 §6). Untagged for now: the rules are
- * being written beside it.
+ * Starting the hub at login (ADR 0019 §6), tagged with the rule each checks.
  *
  * Nothing here runs launchctl or systemctl or writes under the real home:
  * every `userHome` is a temporary folder and every `exec` is a fake that
@@ -62,7 +61,7 @@ function assertWellFormed(text) {
   assert.doesNotMatch(text_, /&(?!amp;|lt;|gt;|quot;|apos;)/);
 }
 
-test('on macOS the login item is a LaunchAgent that runs the hub once at login', () => {
+test('on macOS the login item is a LaunchAgent that runs the hub once at login @rule:hub.login.installed-at-login', () => {
   const { home, userHome, hub } = fresh();
   const item = hub.loginItem(hubArgs(userHome, 'darwin'));
   assert.equal(item.path, join(userHome, 'Library', 'LaunchAgents', 'dev.walkdown.hub.plist'));
@@ -103,7 +102,7 @@ test('the plist escapes what XML would misread, and plutil accepts it where ther
   assert.equal(result.status, 0, result.stdout + result.stderr);
 });
 
-test('on Linux the login item is a systemd user unit that stops only the hub', () => {
+test('on Linux the login item is a systemd user unit that stops only the hub @rule:hub.login.installed-at-login', () => {
   const { home, userHome, hub } = fresh();
   const item = hub.loginItem({ ...hubArgs(userHome, 'linux'), args: ['serve', '50% off $HOME'] });
   assert.equal(item.path, join(userHome, '.config', 'systemd', 'user', 'walkdown-hub.service'));
@@ -145,7 +144,7 @@ test('other platforms, and missing paths, are refused with a sentence', () => {
   );
 });
 
-test('install writes the item and loads it; a second identical install changes nothing', () => {
+test('install writes the item and loads it; a second identical install changes nothing @rule:hub.login.installed-at-login', () => {
   for (const platform of ['darwin', 'linux']) {
     const { home, userHome, ran, exec, hub } = fresh();
     const args = { ...hubArgs(userHome, platform), exec };
@@ -168,7 +167,7 @@ test('install writes the item and loads it; a second identical install changes n
   }
 });
 
-test('install over a changed item unloads the old one before loading the new', () => {
+test('install over a changed item unloads the old one before loading the new @rule:hub.login.installed-at-login', () => {
   const { userHome, ran, exec, hub } = fresh();
   const args = { ...hubArgs(userHome, 'darwin'), exec };
   hub.install(args);
@@ -181,7 +180,7 @@ test('install over a changed item unloads the old one before loading the new', (
   assert.equal(readFileSync(item.path, 'utf8'), item.contents);
 });
 
-test('an identical item that is not loaded is loaded again', () => {
+test('an identical item that is not loaded is loaded again @rule:hub.login.installed-at-login', () => {
   const { userHome, ran, hub } = fresh();
   const notLoaded = (argv) => {
     ran.push(argv);
@@ -206,7 +205,7 @@ test('a load that fails is reported, with what the system said', () => {
   assert.match(result.output, /Bootstrap failed/);
 });
 
-test('uninstall unloads and removes the item, and says so when there is nothing to remove', () => {
+test('uninstall unloads and removes the item, and says so when there is nothing to remove @rule:hub.login.installed-at-login', () => {
   const { userHome, ran, exec, hub } = fresh();
   const args = { ...hubArgs(userHome, 'darwin'), exec };
   const item = hub.loginItem(args);
@@ -226,11 +225,43 @@ test('uninstall unloads and removes the item, and says so when there is nothing 
   assert.equal(hub.installed({ userHome, platform: 'darwin' }).present, false);
 });
 
-test('hubLoginArgs names this node and this install of walkdown, serving', () => {
+test('hubLoginArgs names this node and this install of walkdown, serving @rule:hub.login.installed-at-login', () => {
   const args = hubLoginArgs();
   assert.equal(args.node, process.execPath);
   assert.match(args.script, /\/bin\/walkdown\.js$/);
   assert.equal(existsSync(args.script), true);
   assert.deepEqual(args.args, ['serve']);
   assert.equal(typeof args.userHome, 'string');
+});
+
+test('with the hub port in use, install registers the item and starts nothing, and says who holds it @rule:hub.login.installed-at-login', () => {
+  const root = mkdtempSync(join(tmpdir(), 'wd-hub-login-held-'));
+  roots.push(root);
+  const userHome = join(root, 'person');
+  const ran = [];
+  const exec = (argv) => {
+    ran.push(argv);
+    return { status: 0, output: '' };
+  };
+  const hub = createHub({
+    home: join(root, 'walkdown-home'),
+    probe: { listening: () => [{ port: 4700, program: 'node', pid: 4242, address: '*' }] },
+  });
+  const args = { ...hubArgs(userHome, 'darwin'), exec };
+  const result = hub.install(args);
+  const item = hub.loginItem(args);
+  assert.equal(result.wrote, true);
+  assert.equal(result.loaded, false);
+  assert.deepEqual(result.heldBy, { port: 4700, program: 'node', pid: 4242, usedBy: 'node' });
+  assert.equal(existsSync(item.path), true, 'registered, so the next login starts it');
+  assert.deepEqual(ran, [], 'nothing was loaded, so nothing was started');
+  assert.match(result.note, /4700 is in use by node \(pid 4242\).*next login.*install again/);
+
+  const other = join(root, 'other');
+  const unnamed = createHub({
+    home: join(other, 'walkdown-home'),
+    probe: { listening: () => [{ port: 4700, program: null, pid: null, address: '*' }] },
+  }).install({ ...hubArgs(join(other, 'person'), 'darwin'), exec });
+  assert.equal(unnamed.heldBy.usedBy, 'unknown program');
+  assert.equal(unnamed.heldBy.pid, null);
 });
