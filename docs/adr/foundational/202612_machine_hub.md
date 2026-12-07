@@ -52,13 +52,18 @@ list of blueprints, never one of them.
 
 The hub listens on **4700**, where `walkdown serve` has always listened (Topher,
 2026-12-06), so the embed, the panel and the extension keep the address they have.
-The hundred ports from 4700 are the hub's, and no project's range may hold them (§3).
+The hundred ports from 4700 are walkdown's own: the hub's, and those of the servers
+walkdown starts for its own checks and scratch copies. No project's range may hold
+them (§3).
+
+A `walkdown serve` with no flags is the hub, wherever it is started. Started while a
+hub already answers on 4700, it starts nothing and says where the hub is.
 
 A `walkdown serve` started with `--blueprint` or `--port` is an app like any other.
 It keeps the blueprint it was given as the one a request naming none is answered
 from. The server restarted on every edit while walkdown itself is being changed, the
 servers the browser checks start, and a scratch copy's server are all of this kind.
-They take ports from this project's own range and are never the hub.
+They are never the hub.
 
 ### 2. Each blueprint has its own host name
 
@@ -81,23 +86,31 @@ server it is therefore that server's own pages, with nothing to retarget.
 A blueprint's name may stand for its ID in a host name wherever it may in `?bp=`.
 Every server answers to these host names, the hub or not, and `?bp=` keeps working.
 
+The hub's own page (§3) has a host of its own, `hub.walkdown.localhost:4700`, where
+no blueprint's pages are served. `/hub/` on any other host goes there. A page of an
+app under review therefore never shares an origin with the page that confirms a
+command (§5).
+
 Browsers and Node resolve `*.localhost` to the loopback address without any setup.
-Node resolves it to `::1`, so the hub listens on both loopback addresses. `curl` is
-not yet checked.
+Node resolves it to `::1`, so the hub listens on both loopback addresses.
 
 ### 3. A project has a port range
 
 A project's range, its apps and its commands (§§4, 5) are recorded on the machine,
 in `hub.yml` beside the registry (ADR 0003), under the project's name there. It is a
-file of its own so that §7 holds. They are set through `walkdown hub …`, usually by the agent that sets the project up, and
-nothing about them is read from the repository. A repository may say what it would
+file of its own so that §7 holds. They are set through `walkdown hub …`, usually by
+the agent that sets the project up, and nothing about them is read from the
+repository. The commands follow ADR 0012, a noun and then a verb, and the noun alone
+lists: `hub range set`, `hub app add`, `hub app remove`, `hub command set`,
+`hub standard add`. A repository may say what it would
 like in its own instructions for agents. Two machines may give one project different
 ranges.
 
 A range is 100 ports, named by its first (Topher, 2026-12-06: no project needs
 more, because worktrees take ports and give them back). A range may sit anywhere from
 1024 to 49151: above that, the system hands ports out at random to outgoing
-connections. No range may overlap the hub's own (4700 to 4799). Within a range:
+connections. No range may overlap walkdown's own (4700 to 4799). Moving a range
+while a worktree holds one of its ports warns and names the worktree. Within a range:
 
 | Ports | Used by |
 |---|---|
@@ -114,28 +127,31 @@ listed port as its own app or service (a Rails app on 3000, a database on 5432);
 is shown, and two projects declaring the same one are warned about.
 
 **The hub lists what it knows about ports.** One list, on a page of the hub and from
-the command line, shows every range and whose it is, every port taken from a pool and
-by which worktree, and every standard port with what it is usually for. Each port
-says whether something is listening on it now and, where the system will tell, which
-program.
+the command line (`walkdown hub ports`), shows every range and whose it is, every
+port taken from a pool and by which worktree, and each standard port that is in use,
+declared by a project or added on this machine. The free rest are counted in one
+line, and `walkdown hub standard` lists them all. An app reads up or not answering.
+Any other port reads in use or free and, where the system will tell, names the
+program; where it will not, the line reads `unknown program`.
 
 An app that cannot be told its port declares the one it uses, and that port is
 checked like any other.
 
 walkdown warns when two ranges on a machine overlap, when a declared port lies in
-another project's range, and when something it did not start is already listening on
-a port it is about to use. A person settles a collision by moving one project's
-range on that machine.
+another project's range, and when two projects declare the same port. Declaring an
+app at a port already in use says which program holds it, and that is not a
+warning: the app may simply be running. A person settles a collision by moving one
+project's range on that machine.
 
 An agent asks walkdown for the ports its worktree needs, one per app, and is given
 ports from the pool that nobody else holds.
 
 ### 4. A blueprint names its app; the machine says where it is
 
-A project's entry in the registry lists its apps by name, each with its place in the
-range. A blueprint's
-`local` target names an app (`app: web`) instead of giving an address, and walkdown
-works the address out from the machine's record. A `base_url` written out in full still works
+A project's entry in `hub.yml` lists its apps by name, each with its place in the
+range or a port of its own. A blueprint's `local` target names an app (`app: web`)
+instead of giving an address, and walkdown works the address out from the machine's
+record. A `base_url` written out in full still works
 and is checked against the ranges. Targets that are not on this machine are
 untouched.
 
@@ -147,17 +163,24 @@ The start command brings up everything the project needs (its apps, and any data
 or other service, through Docker, a Procfile or whatever the project uses). Each
 project manages its own logs, restarts and dependencies. walkdown does not.
 
-- **Started** means the app's port answers. It reads the same whoever started it.
+- **Up** means each of the project's apps answers at its port. It reads the same
+  whoever started it.
 - **Start** runs the command through the person's login shell, in the project's
   folder, detached from the hub, so the app survives the hub restarting.
-- **Stop** runs the stop command if there is one, and otherwise signals what start
-  ran. walkdown does not stop what it did not start.
+- **Stop** runs the stop command if there is one, whoever started the project: the
+  command is the project's own, and a person confirmed it. With no stop command it
+  signals what walkdown's own start ran, and it never signals a program walkdown did
+  not start.
+- Setting `--stop` alone keeps the start command and is refused where there is none.
+  Setting `--start` without `--stop` removes an earlier stop command, because a stop
+  written for another start is not to be trusted.
 - A start that does not bring the port up shows the end of the command's output.
 
 **A command runs only after a person has confirmed it on this machine.** The button
 shows the command it will run. The confirmation is recorded against the command's
 text and folder, and a changed command asks again. An agent may ask for a start; an
-unconfirmed command waits for the person. A request to start or stop carries
+unconfirmed command is refused, and the refusal says where a person confirms it.
+Nothing waits to run. A request to start or stop carries
 something a page in a browser cannot forge: the command line sends a token read from
 a file only the person's account can read, and the hub's own pages are known by
 their origin. A page of an app under review may ask for a start or a stop of a
@@ -181,14 +204,17 @@ Nothing is restarted automatically, at login or after a crash.
 
 `walkdown hub install` registers the hub with the system (launchd on macOS, a user
 unit on Linux), and `walkdown hub uninstall` takes it out. Installing starts the hub
-at once as well, unless something is already listening on 4700. A hub that cannot
-take its port stops and is not started again until the next login. The hub is the machine's
-installed walkdown, never one inside a project.
+at once as well, unless something is already listening on 4700: then it is
+registered, nothing is started, and the command says which program holds the port. A
+hub that cannot take its port stops and is not started again until the next login.
+The hub it registers is the walkdown the command was run from, and it says which.
+walkdown is installed from a clone (GUIDE.md), so on most machines there is one.
 
-One walkdown therefore reads every project's blueprint. It refuses a blueprint
-written by a newer walkdown and says the hub needs updating. An older layout gets the
-"upgrade is due" message it gets today. A project keeps its own walkdown for its
-command line and its checks.
+One walkdown therefore reads every project's blueprint. It should refuse a blueprint
+written by a newer walkdown and say the hub needs updating. That is a rule
+(`hub.login.newer-blueprint-refused`) and is **not built**: a blueprint carries no
+stamp of the walkdown that wrote it, and nobody has decided one (open question 2). An
+older layout gets the "upgrade is due" message it gets today.
 
 ### 7. Built so it can be lifted out
 
@@ -218,10 +244,13 @@ to another program, and pointing the one module at it.
 
 ## Open questions
 
-1. Does `curl` resolve `*.localhost` on macOS, and does anything else that reads a
-   blueprint's pages fail to?
-2. How long does a served hub tolerate a blueprint from a newer walkdown before
-   refusing it: at once, or only when it meets something it cannot read?
+1. Does anything that reads a blueprint's pages fail to resolve `*.localhost`? `curl`
+   on macOS does resolve it (checked 2026-12-06).
+2. What stamp says which walkdown wrote a blueprint, and does a hub refuse a newer
+   one at once, or only when it meets something it cannot read?
+3. An agent's shell can be sandboxed, so the command line asks the running hub to
+   start a project instead of starting it itself. With no hub running, it starts the
+   project from where it is. Should it refuse instead?
 
 ## Consequences
 
