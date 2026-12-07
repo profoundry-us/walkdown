@@ -118,7 +118,7 @@ written only by `walkdown hub ...`. In this repo an agent never runs
 `walkdown hub install`, `launchctl` or `systemctl` for real, never confirms a
 command, and never writes the real `hub.yml`, `~/.walkdown/hub/` or
 `~/Library/LaunchAgents`. A test or a scenario gets a home of its own
-(`WALKDOWN_HOME` under the system temp folder or `tmp/`), and only there are
+(`WALKDOWN_HOME` under `/tmp`, `/var/folders` or this repo's `tmp/`), and only there are
 the test seams honoured:
 
     WALKDOWN_HUB_PORT           the hub's port, in place of 4700
@@ -126,6 +126,12 @@ the test seams honoured:
     WALKDOWN_TEST_LOGIN_DIR     where a login item is written, and nothing is loaded
     WALKDOWN_TEST_TTY_ANSWER    y or n: what the person at the terminal types
     WALKDOWN_TEST_START_WAIT_MS how long a start waits for its apps to answer
+
+A `serve` started where the seams are ignored takes 4700 itself. On
+2026-12-07 a change to what counts as a test home switched the seams off in
+every scenario, and a test's serve was left listening on 4700 with nobody
+allowed to stop it. After touching `inTestHome` or a fixture's environment,
+run `test/hub-machine.test.js` before anything that starts a serve.
 
 `lib/hub/` imports nothing from the rest of `lib/` but the vendored YAML
 parser, so it can leave as a package of its own. Everything else reaches it

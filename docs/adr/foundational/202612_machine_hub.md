@@ -200,11 +200,30 @@ Confirming runs nothing.
 
 The hub answers only a request whose `Host` is a loopback name, so a name pointed at
 this machine from outside reaches nothing. A page from an origin the hub does not
-serve is refused, reads included. Two things are let in on purpose and are weaker
-than the rest: any browser extension's page may ask for a start or a stop of a
-confirmed command, because the panel is delivered as one, and a page under review may
-read the end of a project's output. Confirming again after a command is changed and
-then put back exactly as it was is not asked for, because the record is of the text.
+serve is refused, reads included. A page under review belongs to one project: a
+blueprint's own host, and the loopback address of each of its targets, is a page of
+the project the registry puts that blueprint in. Such a page reads the end of its own
+project's output and starts or stops its own project, and is refused any other. An
+app under review is HTML an agent wrote, and the log of the project beside it may
+print that project's secrets. Two things are let in on purpose and are weaker than
+the rest. Any browser extension's page may ask for a start or a stop of any confirmed
+command, because the panel is delivered as one. And the server's own address, which
+is where the panel is served, reaches every project. Confirming again after a command
+is changed and then put back exactly as it was is not asked for, because the record
+is of the text.
+
+The text a person confirms is the text that runs. A command or a folder holding a
+character that cannot be shown, a control character or one that reorders the line,
+is refused when it is set, confirmed, started or stopped, and is drawn with the
+character escaped wherever it is shown.
+
+Three smaller things came out of the same review (2026-12-07). The command line
+sends its token only after the server on the hub's port has said it is a hub, so a
+program that took the port is not handed it. Every write to `hub.yml` takes a lock
+beside it, and a claim picks its ports inside that lock, so two worktrees that ask
+at the same moment get different ports. And a stop signals a process group only
+when its leader started at the time the hub recorded, so a process id the system
+has since given to something else is never signalled.
 
 This keeps a web page out, and a cloned repository. It does not keep out a program
 running as the person, which can read the token and write `hub.yml` itself. An
@@ -297,5 +316,9 @@ folder, and only then, `WALKDOWN_HUB_PORT` moves the hub's port, and
 `WALKDOWN_TEST_LISTENERS`, `WALKDOWN_TEST_LOGIN_DIR`, `WALKDOWN_TEST_TTY_ANSWER` and
 `WALKDOWN_TEST_START_WAIT_MS` stand in for the system's list of ports, the login
 folder, the person at the terminal and the wait for a start. On any other home they
-are ignored, so none of them can confirm a command on a real machine.
+are ignored, so none of them can confirm a command on a real machine. A temporary
+folder is one under `/tmp`, `/var/folders` or this repository's `tmp/`, by those
+fixed names with links followed, and never one that holds the account's home. The
+list is not read from `TMPDIR` or `HOME`, because either could be set to make a real
+home pass for a test's.
 
