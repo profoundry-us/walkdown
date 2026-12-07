@@ -36,6 +36,7 @@ import { locationOfUrl, matchScreen } from '../../lib/screen-match.js';
 import { sitting } from '../../lib/sitting.js';
 import { saysSomething } from '../../lib/vocab.js';
 import { html, live, nothing, render as put } from '../../vendor/lit.js';
+import { appDownTip, appLine, askHub, forgetHub } from './app-start.js';
 import { blueprintsPane, serverRow } from './blueprints.js';
 import {
   loadSeen,
@@ -739,7 +740,15 @@ function buildAppFrame() {
  * not answering while it is not: the strip pushes the page down rather than
  * lying over its top, the lesson of the proposal banner (2026-10-10).
  */
-const stageTop = () => HEAD + (stripShown() ? DOWN_H : 0);
+const stageTop = () => HEAD + (stripShown() ? stripHeight() : 0);
+
+/*
+ * The line is one row, or more where the hub offers to start the app: the
+ * command wraps rather than being cut short, and a failed start shows its
+ * output under it (ADR 0019 §5). The page goes down by whatever it takes.
+ */
+const stripHeight = () =>
+  Math.max(DOWN_H, Math.ceil(D.appDownStrip?.getBoundingClientRect().height ?? 0) + 6);
 
 /*
  * The strip is about the screen in hand: a screen whose app answers says
@@ -803,7 +812,18 @@ function appWentDown(origin) {
   clearInterval(downPoll);
   downPoll = setInterval(async () => {
     if (S.appDown && (await answers(`${S.appDown}/`))) appCameBack({ reload: true });
+    // Still down: ask the hub again, so a command confirmed on its page offers
+    // Start here without a reload (panel.apps.unconfirmed-sends-to-the-hub).
+    else if (S.appDown) askHub(S.appDown);
   }, 3000);
+  askHub(origin);
+}
+
+/** A start reported the app up: look now, rather than at the next check. */
+async function startedUp() {
+  const origin = S.appDown;
+  if (origin && (await answers(`${origin}/`)) && S.appDown === origin)
+    appCameBack({ reload: true });
 }
 
 /*
@@ -816,17 +836,23 @@ function appCameBack({ reload }) {
   downPoll = null;
   const origin = S.appDown;
   S.appDown = null;
+  forgetHub();
   placeAppFrame(S.docked);
   placeGhost(S.docked);
   if (reload && S.frameUrl && originOf(S.frameUrl) === origin) D.appFrame.src = S.frameUrl;
   render();
 }
 
+/** Watches the line's height while it is up. */
+let stripWatch = null;
+
 /** The line under the bar, there exactly while the app does not answer. */
 function syncAppDownStrip() {
   const show = stripShown();
   const was = Boolean(D.appDownStrip);
   if (!show) {
+    stripWatch?.disconnect();
+    stripWatch = null;
     D.appDownStrip?.remove();
     D.appDownStrip = null;
     if (was) {
@@ -843,18 +869,24 @@ function syncAppDownStrip() {
   }
   if (!D.appDownStrip) {
     D.appDownStrip = document.createElement('div');
-    D.appDownStrip.dataset.testid = 'panel.app-down';
     D.appDownStrip.dataset.theme = 'blueprint';
-    D.appDownStrip.setAttribute('role', 'status');
     D.appDownStrip.className =
-      'flex items-center justify-center bg-transparent pointer-events-auto';
+      'flex flex-col items-center justify-center bg-transparent pointer-events-auto';
     D.host.appendChild(D.appDownStrip);
+    // A line that grows or shrinks (a command wrapping, a start's output)
+    // moves the page under it, never over it.
+    stripWatch = new ResizeObserver(() => {
+      if (!D.appDownStrip) return;
+      placeAppFrame(S.docked);
+      placeGhost(S.docked);
+    });
+    stripWatch.observe(D.appDownStrip);
   }
   D.appDownStrip.style.cssText = `position:absolute; top:${HEAD}px; left:${GAP}px;
-    right:${W + GAP * 2}px; height:${DOWN_H - 6}px;`;
-  const host = S.appDown.replace(/^https?:\/\//, '');
-  D.appDownStrip.innerHTML = `<span class="badge badge-warning badge-sm gap-1.5 font-medium">
-    Nothing answers at <code>${esc(host)}</code>. Start the app, or remove this screen's app path.</span>`;
+    right:${W + GAP * 2}px; min-height:${DOWN_H - 6}px; padding-bottom:2px;`;
+  // The accepted line, word for word, unless this machine's hub knows how to
+  // start the app (src/panel/app-start.js).
+  put(appLine(S.appDown, startedUp), D.appDownStrip);
 }
 
 /** The desk space the frame may occupy, and the scale a preset needs. */
@@ -1982,7 +2014,7 @@ function renderBar() {
   const buildTip = !inHand
     ? noScreen
     : down
-      ? `Nothing answers at ${down.replace(/^https?:\/\//, '')}, so the design is shown. Start the app, or remove this screen's app path.`
+      ? appDownTip(down)
       : !sides.build
         ? inHand.app?.path
           ? 'The storyboard names no app for this screen'

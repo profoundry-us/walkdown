@@ -399,3 +399,58 @@ test("the hub's host answers only the hub, and /hub/ on any other host is sent t
   // Anything else on another host is not the hub's to answer.
   assert.equal((await ask('GET', '/hubs', { host: `localhost:${port}` })).status, 599);
 });
+
+test("a project's view says where its commands are confirmed", async () => {
+  const { ask, hubPage, reviewPage } = await fresh();
+  const one = await ask('GET', '/hub/api/projects/blog', { origin: reviewPage });
+  assert.equal(one.status, 200);
+  assert.deepEqual(one.body.confirmAt, {
+    page: `${hubPage}/hub/`,
+    command: 'walkdown hub confirm --project blog',
+  });
+});
+
+test('a start or a stop that names the commands it showed runs nothing once they changed', async () => {
+  const { ask, hub, home, folder, reviewPage } = await fresh();
+  const log = join(home, 'hub', 'logs', 'shop.log');
+
+  const stale = await ask('POST', '/hub/api/projects/shop/start', {
+    origin: reviewPage,
+    body: { shown: { start: 'echo something else', in: folder } },
+  });
+  assert.equal(stale.status, 409);
+  assert.equal(stale.body.changed, true);
+  assert.equal(stale.body.commands.start, 'echo shop says hello; exit 0');
+  assert.match(stale.body.error, /changed after they were shown, so nothing was started/);
+  assert.equal(existsSync(log), false, 'nothing ran');
+
+  const elsewhere = await ask('POST', '/hub/api/projects/shop/start', {
+    origin: reviewPage,
+    body: { shown: { start: 'echo shop says hello; exit 0', in: join(folder, 'other') } },
+  });
+  assert.equal(elsewhere.status, 409);
+  assert.equal(existsSync(log), false, 'a folder changed is a command changed');
+
+  const bad = await ask('POST', '/hub/api/projects/shop/start', {
+    origin: reviewPage,
+    body: { shown: { start: 42 } },
+  });
+  assert.equal(bad.status, 400);
+
+  const same = await ask('POST', '/hub/api/projects/shop/start', {
+    origin: reviewPage,
+    body: { shown: { start: 'echo shop says hello; exit 0', in: folder } },
+  });
+  assert.equal(same.status, 200);
+  assert.equal(same.body.started, true);
+
+  hub.setCommands('blog', { start: 'exit 0', stop: 'exit 0' });
+  hub.confirm('blog');
+  const stop = await ask('POST', '/hub/api/projects/blog/stop', {
+    origin: reviewPage,
+    body: { shown: { stop: 'exit 1', in: folder } },
+  });
+  assert.equal(stop.status, 409);
+  assert.equal(stop.body.changed, true);
+  assert.equal(stop.body.commands.stop, 'exit 0');
+});

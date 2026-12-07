@@ -895,3 +895,256 @@ function expensesBlueprint(home, { local, review }) {
     ].join('\n'),
   );
 }
+
+/*
+ * THE MACHINE HUB'S EXAMPLE MACHINE (ADR 0019), for checks/hub-page.spec.js
+ * and checks/app-start.spec.js.
+ *
+ * A machine of its own, in a temporary folder under the system's temp dir,
+ * and never this checkspace's home: the hub honours its test seams only in a
+ * temporary home (lib/machine-hub.js), and a start runs a real command. That
+ * command is `bin/dev` in a folder made here, a few lines of shell around a
+ * tiny Node server that writes its pid beside itself, so a stop, or the
+ * clean-up, ends exactly what it started and nothing of the person's.
+ *
+ * The rules' example machine is shop in ~/code/shop with range 6100, web at
+ * place 0, api at 1, db on 5432; blog with range 6200; a worktree holding
+ * 6102. The range is 6100 where 6100 and 6101 are free on this machine, and
+ * the next candidate otherwise, so a check never runs against somebody's
+ * server on the port it wants to bring up.
+ *
+ * What is listening comes from `WALKDOWN_TEST_LISTENERS`, a file the checks
+ * rewrite; whether an app answers is a real connection, as it is for a
+ * person.
+ */
+const REPO_ROOT = root;
+
+/** Whether anything answers on a port of this machine. */
+export async function portAnswers(port) {
+  const { isUp } = await import('../lib/hub/listening.js');
+  return isUp(port, 500);
+}
+
+/** A first port whose apps' places are free here: 6100 where it can be. */
+export async function freeRangeFirst() {
+  for (const first of [6100, 6500, 6600, 6800, 7100, 7300, 7500]) {
+    const busy = await Promise.all([0, 1, 2, 3].map((i) => portAnswers(first + i)));
+    if (!busy.some(Boolean)) return first;
+  }
+  throw new Error('No candidate range has its first ports free on this machine.');
+}
+
+/*
+ * The app the start command runs: one Node process answering on every port
+ * it is given, which writes its pid so `bin/dev stop` can end it. A `fail`
+ * file in the folder makes bin/dev print an error and exit before anything
+ * answers; a `hang` file makes it print and wait, with nothing answering.
+ */
+const APP_SERVER = `import { createServer } from 'node:http';
+import { writeFileSync } from 'node:fs';
+const ports = process.argv.slice(2).map(Number);
+writeFileSync('server.pid', String(process.pid));
+for (const port of ports) {
+  createServer((req, res) => {
+    res.writeHead(200, { 'content-type': 'text/html' });
+    res.end('<!doctype html><title>shop</title><h1>The app, answering</h1>');
+  }).listen(port, '127.0.0.1');
+}
+console.log('shop is answering on ' + ports.join(' and '));
+process.on('SIGTERM', () => process.exit(0));
+`;
+
+const devScript = (ports) => `#!/bin/sh
+cd "$(dirname "$0")/.." || exit 1
+if [ "$1" = stop ]; then
+  if [ -f server.pid ]; then kill "$(cat server.pid)" 2>/dev/null; rm -f server.pid; fi
+  echo "shop stopped"
+  exit 0
+fi
+if [ -f fail ]; then
+  echo "web.1  | Error: Cannot find module 'express'"
+  echo "web.1  |   code: 'MODULE_NOT_FOUND'"
+  echo "system | web.1 exited with code 1"
+  exit 1
+fi
+if [ -f hang ]; then
+  echo "web.1  | Compiling assets"
+  echo "web.1  | Waiting for the database"
+  exec sleep 120
+fi
+exec ${JSON.stringify(process.execPath)} server.mjs ${ports.join(' ')}
+`;
+
+/**
+ * Write the example machine into a new temporary folder.
+ *
+ * @param {{ first: number, db?: boolean, commands?: { start: string, stop?: string } | null,
+ *   confirmed?: boolean, claims?: boolean }} o
+ */
+export async function hubMachine({
+  first,
+  db = true,
+  commands = null,
+  confirmed = false,
+  claims = true,
+}) {
+  const { mkdtempSync, chmodSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { stringify } = await import('../vendor/yaml.js');
+  const { createHub } = await import('../lib/hub/index.js');
+
+  const dir = mkdtempSync(join(tmpdir(), 'walkdown-hub-check-'));
+  const home = join(dir, 'home');
+  const code = join(dir, 'code');
+  const shop = join(code, 'shop');
+  const blog = join(code, 'blog');
+  const search = join(code, 'shop-search');
+  const login = join(code, 'shop-login');
+  for (const d of [home, join(shop, 'bin'), blog, search, login]) mkdirSync(d, { recursive: true });
+  writeFileSync(join(shop, 'server.mjs'), APP_SERVER);
+  writeFileSync(join(shop, 'bin', 'dev'), devScript([first, first + 1]));
+  chmodSync(join(shop, 'bin', 'dev'), 0o755);
+
+  // shop's one blueprint, whose local target names the app web.
+  const bpId = '0001-sh-shop';
+  const bp = join(shop, '.walkdown', 'blueprints', bpId);
+  for (const d of ['features', 'proto', 'threads', 'runs', 'evidence', 'drafts'])
+    mkdirSync(join(bp, d), { recursive: true });
+  writeFileSync(
+    join(bp, 'spec.yml'),
+    'blueprint: shop\nprototype: { root: proto/ }\nrunner:\n  targets:\n    local:\n      app: web\n',
+  );
+  writeFileSync(
+    join(bp, 'storyboard.yml'),
+    [
+      'default_screen: join',
+      'screens:',
+      '  - id: join',
+      '    title: Join the waitlist',
+      '    prototype: /join.html',
+      '    app: { path: /join }',
+      '',
+    ].join('\n'),
+  );
+  writeFileSync(
+    join(bp, 'features', 'waitlist.yml'),
+    [
+      'feature: waitlist',
+      'stories:',
+      '  - id: waitlist.join',
+      '    title: Joining the waitlist',
+      '    rules:',
+      '      - id: waitlist.join.email-required',
+      '        statement: The form asks for an email address.',
+      '        verify: [human]',
+      '        screens: [join]',
+      '',
+    ].join('\n'),
+  );
+  writeFileSync(
+    join(bp, 'proto', 'join.html'),
+    '<!doctype html><title>Join</title><h1>Join the waitlist</h1><p>The design.</p>',
+  );
+  writeFileSync(
+    join(home, 'registry.yml'),
+    stringify({
+      next: 2,
+      blueprints: [
+        {
+          id: bpId,
+          project: 'shop',
+          code: 'sh',
+          checkout: shop,
+          home: bp,
+          registered: { by: 'import', at: '2026-12-06T00:00:00Z' },
+        },
+      ],
+    }),
+  );
+
+  const apps = { web: { place: 0 }, api: { place: 1 } };
+  if (db) apps.db = { port: 5432 };
+  writeFileSync(
+    join(home, 'hub.yml'),
+    stringify({
+      projects: {
+        shop: {
+          folder: shop,
+          range: first,
+          apps,
+          ...(commands ? { commands } : {}),
+        },
+        blog: { folder: blog, range: first + 100 },
+      },
+      claims: claims
+        ? [
+            { holder: search, project: 'shop', ports: { web: first + 2 } },
+            { holder: login, project: 'shop', ports: { web: first + 4, api: first + 5 } },
+          ]
+        : [],
+    }),
+  );
+  const hub = createHub({ home, shell: ['/bin/sh', '-c'], probe: { listening: () => [] } });
+  if (commands && confirmed) hub.confirm('shop');
+  const listeners = join(dir, 'listeners.json');
+  writeFileSync(listeners, '[]');
+  return { dir, home, shop, blog, search, login, bpId, first, hub, listeners };
+}
+
+/**
+ * A `walkdown serve` over that machine, in a process of its own on a port the
+ * system picks, so its WALKDOWN_HOME and listeners file are the machine's and
+ * never this run's. It is the server a person's browser would talk to: the
+ * hub's page on its own host, the panel on the blueprint's.
+ */
+export async function serveMachine(m) {
+  const { spawn } = await import('node:child_process');
+  const { pathToFileURL } = await import('node:url');
+  const serve = pathToFileURL(join(REPO_ROOT, 'lib', 'serve.js')).href;
+  const script = `import(${JSON.stringify(serve)}).then(({ startServe }) => startServe(null, { port: 0, cwd: ${JSON.stringify(m.dir)} })).then(({ port }) => console.log('PORT ' + port));`;
+  const env = {
+    ...process.env,
+    WALKDOWN_HOME: m.home,
+    WALKDOWN_TEST_LISTENERS: m.listeners,
+    SHELL: '/bin/sh',
+  };
+  delete env.WALKDOWN_RESOLVE;
+  const child = spawn(process.execPath, ['-e', script], {
+    env,
+    cwd: m.dir,
+    stdio: ['ignore', 'pipe', 'inherit'],
+  });
+  const port = await new Promise((resolvePort, reject) => {
+    let said = '';
+    child.stdout.on('data', (chunk) => {
+      said += chunk;
+      const found = said.match(/PORT (\d+)/);
+      if (found) resolvePort(Number(found[1]));
+    });
+    child.once('exit', (c) =>
+      reject(new Error(`the machine's serve exited (${c}) before it listened`)),
+    );
+  });
+  return { port, child };
+}
+
+/** End what the machine started: its serve, any start a run record names, the app by its pid file. */
+export function endMachine(m, served) {
+  served?.child.kill();
+  const runs = join(m.home, 'hub', 'run');
+  if (existsSync(runs)) {
+    for (const f of readdirSync(runs)) {
+      try {
+        const { pid } = JSON.parse(readFileSync(join(runs, f), 'utf8'));
+        if (Number.isInteger(pid) && pid > 1) process.kill(-pid, 'SIGKILL');
+      } catch {}
+    }
+  }
+  const pidFile = join(m.shop, 'server.pid');
+  if (existsSync(pidFile)) {
+    try {
+      process.kill(Number(readFileSync(pidFile, 'utf8')), 'SIGKILL');
+    } catch {}
+  }
+  rmSync(m.dir, { recursive: true, force: true });
+}

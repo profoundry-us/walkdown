@@ -1,3 +1,54 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>walkdown hub</title></head>
-<body><p>The machine hub. Its page is not drawn yet; its API answers under <code>/hub/api/</code>.</p></body></html>
+<!--
+  The machine hub's own page (ADR 0019 §§3, 5). Served only at
+  hub.walkdown.localhost:<port>/hub/, the one origin that may confirm a
+  command. Plain files and no build step, importing nothing outside this
+  folder, so lib/hub/ can be lifted out whole (§7). hub.js draws everything
+  from /hub/api/ with textContent; nothing from the machine is ever parsed as
+  markup.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>walkdown: the machine hub</title>
+<link rel="stylesheet" href="/hub/hub.css">
+<script type="module" src="/hub/hub.js"></script>
+</head>
+<body>
+  <header>
+    <span class="name">walkdown</span>
+    <span class="where" data-part="where">hub · this machine</span>
+    <span class="live" data-part="live"
+          title="Every few seconds while this page is shown, it checks which ports answer. It never changes a command's text without saying so.">
+      <i></i><span data-part="live-text">Reading the machine hub…</span></span>
+  </header>
+
+  <main>
+    <p class="lede">Every port walkdown knows of on this machine, whose it is, and whether it is in use now.
+      The same list as <code>walkdown hub ports</code>.</p>
+
+    <section class="card" data-part="warnings" aria-label="Warnings"></section>
+    <section class="card" data-part="hub" aria-label="This hub"></section>
+
+    <p class="kicker kicker-out">Projects</p>
+    <div class="projects" data-part="projects"></div>
+
+    <section class="card" data-part="pool" data-testid="hub.pool" aria-label="Pool ports held by worktrees"></section>
+    <section class="card" data-part="nobody" aria-label="In use, held by nobody"></section>
+    <section class="card" data-part="standard" data-testid="hub.standard" aria-label="Standard ports"></section>
+
+    <div class="legend" data-part="legend">
+      <p><b>up</b>: the app answers at its port, whoever started it. <b>not answering</b>: it does not.
+        A project reads up once each of its apps answers.</p>
+      <p><b>in use</b>: a program is on the port now, named where the system says, and otherwise <b>unknown program</b>.
+        <b>free</b>: nothing is on it.</p>
+      <p data-part="stray" hidden></p>
+      <p>The same list as data: <code>walkdown hub ports --json</code></p>
+    </div>
+
+    <noscript><p class="card">The machine hub's page draws its list with a script, and scripts are off.
+      <code>walkdown hub ports</code> gives the same list at a terminal.</p></noscript>
+  </main>
+</body>
+</html>
