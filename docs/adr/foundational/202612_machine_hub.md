@@ -65,6 +65,12 @@ from. The server restarted on every edit while walkdown itself is being changed,
 servers the browser checks start, and a scratch copy's server are all of this kind.
 They are never the hub.
 
+A serve given `--blueprint` and no `--port` still takes 4700, as it always has, and is
+still not the hub. A `walkdown serve` with no flags that finds one there starts
+nothing, says which blueprint that server was started for, and ends with an error,
+because the hub the person asked for is not running. Every server says which of the
+two it is at `GET /hub/api/hub`: its port, and the blueprint it prefers or none.
+
 ### 2. Each blueprint has its own host name
 
 A blueprint's designs, drafts, proposals and as-built pages are served at
@@ -192,6 +198,14 @@ nothing and says where a person can confirm. The hub's page confirms exactly the
 text it showed: a command changed since the page was drawn is shown again instead.
 Confirming runs nothing.
 
+The hub answers only a request whose `Host` is a loopback name, so a name pointed at
+this machine from outside reaches nothing. A page from an origin the hub does not
+serve is refused, reads included. Two things are let in on purpose and are weaker
+than the rest: any browser extension's page may ask for a start or a stop of a
+confirmed command, because the panel is delivered as one, and a page under review may
+read the end of a project's output. Confirming again after a command is changed and
+then put back exactly as it was is not asked for, because the record is of the text.
+
 This keeps a web page out, and a cloned repository. It does not keep out a program
 running as the person, which can read the token and write `hub.yml` itself. An
 agent is such a program. That agents go through `walkdown hub` and never write those
@@ -266,4 +280,16 @@ Built in three parts, each useful without the next.
 
 Each part's rules are written first, and any screen it adds or changes is designed
 and accepted before it is built.
+
+**One exception, by Topher's word (2026-12-06).** All three parts were built in one
+night, before he had walked their designs: the drafts were drawn by the designer
+agent and reviewed twice by a separate agent in his place. The designs still wait for
+his walk, and a screen he sends back is redrawn and rebuilt.
+
+**Tests.** A test never touches the real hub. With `WALKDOWN_HOME` in a temporary
+folder, and only then, `WALKDOWN_HUB_PORT` moves the hub's port, and
+`WALKDOWN_TEST_LISTENERS`, `WALKDOWN_TEST_LOGIN_DIR`, `WALKDOWN_TEST_TTY_ANSWER` and
+`WALKDOWN_TEST_START_WAIT_MS` stand in for the system's list of ports, the login
+folder, the person at the terminal and the wait for a start. On any other home they
+are ignored, so none of them can confirm a command on a real machine.
 
