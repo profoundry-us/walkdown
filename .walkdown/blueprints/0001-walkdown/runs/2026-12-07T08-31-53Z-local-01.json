@@ -1,0 +1,32 @@
+{
+  "run_id": "2026-12-07T08-31-53Z-local-01",
+  "created": "2026-12-07T08:31:53Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "2cd9bb58-dirty",
+  "spec_hash": "sha256:abf3c8989a85",
+  "results": [
+    {
+      "rule": "panel.dock.app-not-answering",
+      "status": "pass",
+      "statement_hash": "sha256:1a81d8c10fa3",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-31-53Z/dock2-probe.txt",
+        "runs/evidence/2026-12-07T08-31-53Z/dock2-join-down.png",
+        "runs/evidence/2026-12-07T08-31-53Z/dock2-sketch-via-picker.png",
+        "runs/evidence/2026-12-07T08-31-53Z/dock2-join-back-via-picker.png",
+        "runs/evidence/2026-12-07T08-31-53Z/dock2-sketch-via-rule.png",
+        "runs/evidence/2026-12-07T08-31-53Z/dock2-join-back-via-rule.png",
+        "runs/evidence/2026-12-07T08-31-53Z/dock2-sketch-opened.png",
+        "runs/evidence/2026-12-07T08-31-53Z/dock2-join-app-back.png",
+        "runs/evidence/2026-12-07T08-31-53Z/dock2-hub-command-line.png"
+      ],
+      "threads": [
+        "15ddbdc3-b800-498f-ac50-c14f2c56b30d"
+      ],
+      "reasoning": "Judged again at 2cd9bb58 on fresh throwaway machines of my own, which loaded the new panel build: a temp home with no start command served on 4779 (WALKDOWN_HUB_PORT=4779), and one with bin/dev confirmed on 4778. I never touched 4700. Shop's blueprint had join, with a design and app path /join, and Sketch only, with no design, app path /sketch and a rule of its own. Nothing answered on localhost:6100. Opened on join, Playwright saw the design at opacity 1 and the app frame about:blank, never the refused page. panel.surface-build was disabled with the tooltip naming localhost:6100 and saying to start the app or remove the screen's app path. The same line sat on the bar in the warning colour, and panel.fade stayed disabled (ArrowRight left it at 0). The failing path from n-0686 now holds both ways. Picker join to Sketch only takes the design down: there is no ghost and the frame is empty, with the line, and the design toggle carries the design-request tooltip. Picker back to join brings join's design back. Opening the sketch-note rule from join's rules list moved to Sketch only, again with nothing in the frame. Opening email-required from All rules brought the design back. Sketch only opened directly is empty, and going to join from there shows the design. With the panel open on join, I started a server on 6100 from the shell. Within seven seconds the App side came back: the frame went to localhost:6100/join and App and the fade were enabled, and a window flag showed no reload. On 4778, with the hub keeping bin/dev, the line read web is not answering at localhost:6100, with the command and Start bin/dev, and the tooltip said Start it from the line below. The only console errors were the panel's refused probes to 6100. Judged against the accepted app-not-answering design. Seen beyond this rule's given and reported, not filed: with the app answering, picking Sketch only from join still shows join's design over the app, with the fade locked. Named, not filed: on the no-design screen the App tooltip still says so the design is shown."
+    }
+  ]
+}

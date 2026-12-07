@@ -6,7 +6,7 @@ author: agent
 created: 2026-12-07T08:27:39.923Z
 anchor:
   rule: panel.dock.app-not-answering
-status: open
+status: settled
 body: >-
   Moving from a screen with a design to one with no design, while the app does
   not answer, leaves the first screen's design in the frame.
@@ -31,3 +31,13 @@ body: >-
   Evidence:
   runs/evidence/2026-12-07T08-15-29Z/dock-build-sketch-after-join-1280.png,
   dock-build-sketch-opened-1280.png, dock-probe-screens.txt.
+replies:
+  - author: agent
+    created: 2026-12-07T08:36:09Z
+    body: "Judged again at 2cd9bb58 on a fresh throwaway machine (serve on 4779, app
+      down). Join to Sketch only by the picker, and by opening Sketch only's
+      rule from the rules list, now shows the line and an empty frame. Going
+      back to join by either route brings join's design back at full opacity.
+      Evidence: runs/evidence/2026-12-07T08-31-53Z/dock2-probe.txt and the
+      dock2-*.png pictures; record 2026-12-07T08-31-53Z-local-01."
+    closes: true
