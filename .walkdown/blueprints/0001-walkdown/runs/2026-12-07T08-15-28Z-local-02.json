@@ -1,0 +1,26 @@
+{
+  "run_id": "2026-12-07T08-15-28Z-local-02",
+  "created": "2026-12-07T08:15:28Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:abf3c8989a85",
+  "results": [
+    {
+      "rule": "hubpage.commands.confirm-start-stop",
+      "status": "pass",
+      "statement_hash": "sha256:8c531368f885",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-28Z/confirm-design-1024.png",
+        "runs/evidence/2026-12-07T08-15-28Z/confirm-build-confirmed-1024.png",
+        "runs/evidence/2026-12-07T08-15-28Z/confirm-build-up-1024.png",
+        "runs/evidence/2026-12-07T08-15-28Z/confirm-build-while-hanging-1024.png",
+        "runs/evidence/2026-12-07T08-15-28Z/confirm-probe-changed-while-open.txt"
+      ],
+      "threads": [],
+      "reasoning": "Driven by real clicks in the built-in browser on http://hub.walkdown.localhost:4778/hub/#shop, a throwaway machine of my own (temp home as HOME, WALKDOWN_HUB_PORT=4778), never 4700. Shop showed Start bin/dev, Stop bin/dev stop and In ~/code/shop (whole path as title), Not confirmed, and Confirm disabled for about a second after load and again after the tab regained focus. Blog offered neither Confirm nor Start and named `walkdown hub command set --project blog --start`. With the page open I changed shop's start at a terminal to a 259-character command: within five seconds the card said shop's commands changed, showed the new text beside was bin/dev, the command wrapped to four rows with nothing cut, and the live check never redrew the text under Confirm otherwise. A confirm POST carrying stale text was refused 409 and hub.yml gained no confirmation. Confirm then recorded a hash in hub.yml, started nothing (no hub/run record, 6100 down) and offered Start bin/dev. Start said Starting shop: bin/dev, in ~/code/shop, the head read up once web and api answered, Stop read Stop bin/dev stop and ran it (both apps down). With a fail file, Start showed web and api did not come up, bin/dev exited (status 1), the last lines in hub.start-output (a PRE, selectable), and Start bin/dev again. With the stop command removed and confirmed again, a start offered a plain Stop with the line that it ends what walkdown's start ran, and it did. Judged against the draft hub-page-confirm, proposed on n-0676 and not accepted; the differences are the redlined ones (grid kept in every moment, one-and-a-half-second wait, failure only on the pressing page, which is known). Edges seen, reported and not filed: after a start pressed in the panel, this page kept its Confirmed... Nothing was started. line while shop was up; a page that showed an earlier failure kept that headline over a later, still-running start's output and offered Start again until pressed (then refused 409 and corrected itself); a Stop through a stop command that does not end the start drops the hub's record of a still-running group (the project's stop command's business, under 10%)."
+    }
+  ]
+}

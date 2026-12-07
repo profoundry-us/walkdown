@@ -1,0 +1,33 @@
+id: n-0686
+uuid: 15ddbdc3-b800-498f-ac50-c14f2c56b30d
+kind: note
+reason: finding
+author: agent
+created: 2026-12-07T08:27:39.923Z
+anchor:
+  rule: panel.dock.app-not-answering
+status: open
+body: >-
+  Moving from a screen with a design to one with no design, while the app does
+  not answer, leaves the first screen's design in the frame.
+
+
+  Seen on a throwaway machine (temp home, serve on 4779). Shop's blueprint had
+  join, with a design and app path /join, and 'Sketch only', with prototype:
+  null and app path /sketch. Nothing answered on localhost:6100. Opened on join,
+  the design showed, as it should. Then 'Sketch only' was picked in the screen
+  picker. The picker, the hash and the line all moved to Sketch only, and the
+  design toggle was disabled with the design-request tooltip. But
+  [data-walkdown-ghost] still held /prototype/join.html at opacity 1. So the
+  frame showed Join the waitlist under Sketch only's name. Opened directly on
+  Sketch only, there was no ghost and the frame was empty, as the step says.
+
+
+  So 'shows the line and nothing in the frame' fails for a screen reached from
+  another screen. The picker and Start walkdown reach screens that way. A person
+  walking would judge that screen against another screen's design.
+
+
+  Evidence:
+  runs/evidence/2026-12-07T08-15-29Z/dock-build-sketch-after-join-1280.png,
+  dock-build-sketch-opened-1280.png, dock-probe-screens.txt.

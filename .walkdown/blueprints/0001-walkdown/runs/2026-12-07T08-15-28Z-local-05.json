@@ -1,0 +1,27 @@
+{
+  "run_id": "2026-12-07T08-15-28Z-local-05",
+  "created": "2026-12-07T08:15:28Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:abf3c8989a85",
+  "results": [
+    {
+      "rule": "panel.apps.failed-start-shows-output",
+      "status": "pass",
+      "statement_hash": "sha256:9c6186d039be",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-28Z/failed-start-design-1280.png",
+        "runs/evidence/2026-12-07T08-15-28Z/failed-start-build-1280.png",
+        "runs/evidence/2026-12-07T08-15-28Z/failed-start-build-900.png",
+        "runs/evidence/2026-12-07T08-15-28Z/failed-start-build-hang-1500.png",
+        "runs/evidence/2026-12-07T08-15-28Z/failed-start-build-hang-26000.png",
+        "runs/evidence/2026-12-07T08-15-28Z/failed-start-probe.txt"
+      ],
+      "threads": [],
+      "reasoning": "Driven in the built-in browser and by a Playwright script of my own against the panel at http://0001-sh-shop.walkdown.localhost:4778/, a throwaway machine (temp home, WALKDOWN_HUB_PORT=4778), never 4700. With shop's bin/dev confirmed and a fail file making it print an error and exit, pressing panel.app-start gave within a second panel.app-start-failed: web did not come up at localhost:6100. bin/dev exited (status 1) after 1s. The last lines it printed:, and panel.app-start-output, a PRE with user-select text, holding the hub's [walkdown] header line then the four lines bin/dev printed. The command and folder stayed shown whole (measured), Start read Start bin/dev again, the not-answering badge stayed, App stayed disabled and the design stayed shown at opacity 1. In the second case (a hang file: the command prints and sleeps, nothing answers), the panel said Starting... for the start's 20 s wait (the known 20 s where the draft says 30 s), then web is still starting. bin/dev has been running for 23s, the output so far in panel.app-start-output, and no Start at all, the design still shown. The only console errors were the refused probes to 6100. Judged against the draft app-start-failed, proposed on n-0679 and not accepted; differences are redlined (the hub's header line before the output, colours, failure shown only on the page that pressed Start). At 900 wide the output box scrolls its last line out of view, still selectable; no step is broken."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "run_id": "2026-12-07T08-15-29Z-local-01",
+  "created": "2026-12-07T08:15:29Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:abf3c8989a85",
+  "results": [
+    {
+      "rule": "panel.dock.app-not-answering",
+      "status": "fail",
+      "statement_hash": "sha256:1a81d8c10fa3",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-29Z/dock-design-accepted-1280.png",
+        "runs/evidence/2026-12-07T08-15-29Z/dock-build-join-down-1280.png",
+        "runs/evidence/2026-12-07T08-15-29Z/dock-build-sketch-after-join-1280.png",
+        "runs/evidence/2026-12-07T08-15-29Z/dock-build-sketch-opened-1280.png",
+        "runs/evidence/2026-12-07T08-15-29Z/dock-probe-screens.txt"
+      ],
+      "threads": [
+        "15ddbdc3-b800-498f-ac50-c14f2c56b30d"
+      ],
+      "reasoning": "Driven in the built-in browser and a Playwright script on a throwaway machine of my own (temp home, serve on 4779 with WALKDOWN_HUB_PORT=4779, no start command; and the 4778 machine for the hub step), never 4700. Shop's blueprint had join (design, app path /join) and a screen Sketch only (no design, app path /sketch), nothing on localhost:6100. Opened on join: the design shown at opacity 1, the app frame about:blank (never the refused page), panel.surface-build disabled with the tooltip Nothing answers at localhost:6100, so the design is shown. Start the app, or remove this screen's app path., the same line on the bar in the warning colour, and panel.fade disabled. Starting a server on 6100 from the shell brought the App side back in six seconds without a reload. Opened directly on Sketch only: the line, an empty frame, and the design toggle disabled with the design-request tooltip. On the 4778 machine with bin/dev on the hub, the line and the tooltip offered the command instead, as panel.apps says. The step that fails: picking Sketch only from join in the screen picker, with the app still down, moved the picker, hash and line to Sketch only but left join's design in the frame at opacity 1, so the screen shows another screen's design. That is how the picker and Start walkdown reach a screen, so it is met by nearly everyone who has such a screen; finding 15ddbdc3. Named, not filed: on the no-design screen the App tooltip still says so the design is shown; an app stopped after the panel loaded it is not noticed, and choosing App then shows the last page the frame held; at a 640px window the badge's text overflows its box upward (under 10%)."
+    }
+  ]
+}

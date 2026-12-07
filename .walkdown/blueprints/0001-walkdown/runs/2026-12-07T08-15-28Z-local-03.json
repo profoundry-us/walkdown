@@ -1,0 +1,27 @@
+{
+  "run_id": "2026-12-07T08-15-28Z-local-03",
+  "created": "2026-12-07T08:15:28Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:abf3c8989a85",
+  "results": [
+    {
+      "rule": "panel.apps.offer-to-start",
+      "status": "pass",
+      "statement_hash": "sha256:3c233b812ca9",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-28Z/offer-start-design-1280.png",
+        "runs/evidence/2026-12-07T08-15-28Z/offer-start-build-1280.png",
+        "runs/evidence/2026-12-07T08-15-28Z/offer-start-build-640.png",
+        "runs/evidence/2026-12-07T08-15-28Z/offer-start-build-after-start-1280.png",
+        "runs/evidence/2026-12-07T08-15-29Z/dock-build-join-down-1280.png",
+        "runs/evidence/2026-12-07T08-15-29Z/dock-probe-screens.txt"
+      ],
+      "threads": [],
+      "reasoning": "Driven in the built-in browser on the panel at http://0001-sh-shop.walkdown.localhost:4778/, shop's blueprint on a throwaway machine of my own (temp home as HOME, WALKDOWN_HUB_PORT=4778; /api/blueprint named the temp shop blueprint), never 4700. With bin/dev confirmed on the hub's page and nothing on 6100: panel.app-down read web is not answering at localhost:6100., panel.app-command shop starts with bin/dev, in ~/code/shop. (folder's title the whole path) and panel.app-start Start bin/dev. Measured at 1280, 900 and 640 wide, the command's scrollWidth never exceeded its width and at 640 it wrapped to a second row, Start moving under it. Pressed by a real click, it said Starting shop: bin/dev, in ~/code/shop. The design stays shown until web answers., and within 300 ms the line was gone, App and the fade enabled and the frame at http://localhost:6100/join, with a window flag proving no reload. On a second throwaway machine with no start command (port 4779) the accepted line stayed: Nothing answers at localhost:6100. Start the app, or remove this screen's app path., with no Start and no command. The only console errors were the refused probes to 6100. Judged against the draft app-not-answering-start, proposed on n-0677 and not accepted; the differences are redlined (warning badge, pills, the line wrapping). Below 10%, named only: at a 640px window the not-answering badge's text is taller than its box and its first row runs up under the bar."
+    }
+  ]
+}

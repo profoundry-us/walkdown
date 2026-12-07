@@ -1,0 +1,25 @@
+{
+  "run_id": "2026-12-07T08-15-28Z-local-01",
+  "created": "2026-12-07T08:15:28Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:abf3c8989a85",
+  "results": [
+    {
+      "rule": "hubpage.list.one-page",
+      "status": "pass",
+      "statement_hash": "sha256:bfff7d469985",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-28Z/hubpage-list-build-1280.png",
+        "runs/evidence/2026-12-07T08-15-28Z/hubpage-list-design-1280.png",
+        "runs/evidence/2026-12-07T08-15-28Z/hubpage-list-build-warning.png",
+        "runs/evidence/2026-12-07T08-15-28Z/hubpage-list-ports-json-after-range-set.json"
+      ],
+      "threads": [],
+      "reasoning": "Driven in the built-in browser and Playwright at http://hub.walkdown.localhost:4777/hub/, a throwaway example machine of my own (checkspace hubMachine in a temp home, WALKDOWN_HUB_PORT=4777, /hub/api/hub answering port 4777), never 4700. Shop and blog head their cards by registry name with ranges 6100 to 6199 and 6200 to 6299; web at 6100 (a stand-in server) reads up, Not started by walkdown, api 6101 and db 5432 read not answering (5432 is free on this machine, so the head reads api and db not answering, which is the truth here); blog says No apps yet. The pool lists 6102, 6104 and 6105 with shop · web/api and the worktree folder; 6103 (node) and 6107 (unknown program) sit apart under In use, held by nobody, each saying a program is using it so it is passed over, 6103 adding Not started by walkdown. Standard ports show PostgreSQL 5432 (Declared as shop's db) and Redis 6379 in use by redis, and the line 63 other standard ports are free opens a list of exactly 63 rows. The key says free: nothing is on it; the top said No warnings. Every row matched `walkdown hub ports --json` run against the same home. Starting a server on 6101 from the shell turned api to up and the head to db not answering within six seconds, no reload (a window flag survived). After `walkdown hub range set --project blog --first 6150` at a terminal, hub.warning appeared without a reload, word for word the ranges-overlap message `hub ports --json` gives. No console errors. Judged against the draft hub-page, which is proposed on n-0675 and not accepted: the differences seen are the redlined ones (commands and blog's command line drawn on this page, and as the count joined, 63 standard ports rather than 22, folders shown whole outside the home folder), plus one not redlined that breaks no step: the warning reads as `hub ports` words it (shop's range ... overlaps blog's ...) with no For example line, where the draft words it from blog's side."
+    }
+  ]
+}

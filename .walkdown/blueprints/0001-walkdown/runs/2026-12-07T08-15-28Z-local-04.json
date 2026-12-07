@@ -1,0 +1,25 @@
+{
+  "run_id": "2026-12-07T08-15-28Z-local-04",
+  "created": "2026-12-07T08:15:28Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "8c68999c-dirty",
+  "spec_hash": "sha256:abf3c8989a85",
+  "results": [
+    {
+      "rule": "panel.apps.unconfirmed-sends-to-the-hub",
+      "status": "pass",
+      "statement_hash": "sha256:4fc2af892ff4",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-15-28Z/unconfirmed-design-1280.png",
+        "runs/evidence/2026-12-07T08-15-28Z/unconfirmed-build-1280.png",
+        "runs/evidence/2026-12-07T08-15-28Z/unconfirmed-build-640.png",
+        "runs/evidence/2026-12-07T08-15-28Z/unconfirmed-probe.txt"
+      ],
+      "threads": [],
+      "reasoning": "Driven in the built-in browser on the panel at http://0001-sh-shop.walkdown.localhost:4778/, a throwaway machine of my own (temp home, WALKDOWN_HUB_PORT=4778 standing for 4700), with shop's bin/dev not confirmed and nothing on 6100. panel.app-command read shop starts with bin/dev, in ~/code/shop. Not confirmed yet., whole at 1280 and wrapped onto a second row at a 700px viewport (scrollWidth within width each time). There was no Start. panel.app-confirm-on-hub read It must be confirmed on the hub's page first, with href http://hub.walkdown.localhost:4778/hub/#shop and target _blank; the design-side tooltip says the command waits to be confirmed on the hub's page. From the panel's origin a confirm POST was refused 403 and a start of blog refused 403 as not this page's project; hub.yml was unchanged. Following the link landed on the hub's own host at #shop with shop's card outlined (the built-in pane opened it in the same tab; I then kept the panel in one tab and the hub in another). Confirmed there by a click, and back on the panel tab, with no reload, Start bin/dev appeared, the link went and the command lost Not confirmed yet. Judged against the draft app-not-answering-unconfirmed, proposed on n-0678 and not accepted; differences are redlined (link on its own row, tooltip wording, badge). One edge reported, not filed: a click on Confirm that also brings the window to the front is swallowed by the hold, so the first press after coming from another window does nothing."
+    }
+  ]
+}
