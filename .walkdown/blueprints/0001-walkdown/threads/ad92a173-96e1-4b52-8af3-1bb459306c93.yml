@@ -51,4 +51,9 @@ replies:
     created: 2026-12-07T06:10:25Z
     body: Revised after the second review. The command and its folder are shown in
       full at any width; they wrap onto another row and are never cut short.
+  - author: agent
+    created: 2026-12-07T06:18:49Z
+    body: Revised after the second review. The command, its folder and Not confirmed
+      yet wrap onto more rows and are never cut, checked at 1024 wide with a
+      long command. Once the hub's page confirms it, Start bin/dev appears.
 proposes: /drafts/app-not-answering-unconfirmed.html

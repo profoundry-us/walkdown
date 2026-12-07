@@ -57,4 +57,11 @@ replies:
       never cut short. A second moment is needed: the command is still running
       and web has not answered. The panel says web is still starting, shows the
       output so far, and offers no second Start."
+  - author: agent
+    created: 2026-12-07T06:18:49Z
+    body: "Revised after the second review. The button reads Start bin/dev again,
+      and the command and its folder wrap and are never cut. A second case is
+      drawn: the command is still running. The box says web is still starting,
+      shows the output so far in panel.app-start-output, and offers no second
+      Start."
 proposes: /drafts/app-start-failed.html

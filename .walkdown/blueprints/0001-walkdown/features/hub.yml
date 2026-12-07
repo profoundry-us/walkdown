@@ -35,9 +35,10 @@ stories:
             - 6103 and 6107, used by programs and held by nobody, are listed apart from the pool ports that worktrees hold
             - Each reads a program is using it, so it is passed over when ports are given out. 6103 reads not started by walkdown
             - The key says free means nothing is on it
-            - Each warning `walkdown hub ports` gives is shown in anchor `hub.warning`
+            - With nothing to warn of, as on the example machine, the top of the page says there are no warnings
+            - As a change, after `walkdown hub range set --project blog --first 6150`, anchor `hub.warning` shows the warning `walkdown hub ports` gives, that blog's range overlaps shop's
             - The page agrees with `walkdown hub ports --json`, and whether each app is up stays current without a reload
-          statement_hash: sha256:1d3c32e4d629
+          statement_hash: sha256:bfff7d469985
 
   - id: hubpage.commands
     title: A person confirms, starts and stops a project on the hub's page
@@ -59,20 +60,20 @@ stories:
             - Project blog in ~/code/blog has no start command, as on the example machine
           when:
             - Open the hub's page at http://hub.walkdown.localhost:4700/hub/
-            - Change shop's start command at a terminal while the page is open
             - Press anchor `hub.confirm` on shop
             - Press anchor `hub.start` on shop, then anchor `hub.stop` once shop is up
+            - As another case, with shop's commands not yet confirmed, change shop's start command at a terminal while the page is open
           then:
             - Anchor `hub.command` shows shop's start and stop commands in full, wrapping and never cut short, and `hub.command-folder` the folder they run in
             - The page's live check updates whether ports answer, and never redraws a command's text under a Confirm button
-            - When the command changes, the page says shop's commands changed, shows the new text beside what it was, and offers Confirm again only for the new text
             - Confirm records the confirmation against exactly the text shown, starts nothing, and then offers Start bin/dev
             - Starting says it is starting, and shop's head reads up once each of its apps answers
             - Anchor `hub.stop` then reads Stop bin/dev stop, and runs that command
             - A project with no stop command that walkdown's start ran offers a plain Stop, with a line saying it ends what walkdown's start ran
             - A failed start shows the final lines of the command's output under the project, in anchor `hub.start-output`
             - Blog offers neither Confirm nor Start, and says how to give it a start command with `walkdown hub command set`
-          statement_hash: sha256:0dbaf220ba7e
+            - In the other case, the page says shop's commands changed, shows the new text beside what it was, and offers Confirm again only for the new text
+          statement_hash: sha256:8c531368f885
 
   - id: panel.apps
     title: The panel can start an app that is not answering

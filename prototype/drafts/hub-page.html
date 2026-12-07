@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-page -->
-<!-- Drawn for design request n-0675 (rule hubpage.list.one-page). Not yet accepted. Revised after the review, 2026-12-06. -->
-<!-- Intent: the hub's own page at hub.walkdown.localhost:4700/hub/ is the browser's view of `walkdown hub ports`: warnings first, then each project with its range and apps reading up or not answering, the pool ports taken with their app and worktree, and the standard ports that matter, every other port reading in use (and by which program) or free; one line counts the free standard ports and opens the full list. -->
+<!-- Drawn for design request n-0675 (rule hubpage.list.one-page). Not yet accepted. Revised after the second review, 2026-12-07. -->
+<!-- Intent: the hub's own page at hub.walkdown.localhost:4700/hub/ is the browser's view of `walkdown hub ports`: warnings first, then each project with its range and apps reading up or not answering (its head reads up, or names the apps not answering), the pool ports worktrees hold, the ports programs use that nobody holds, and the standard ports that matter, every other port reading in use (and by which program) or free; one line counts the free standard ports and opens the full list. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -114,6 +114,7 @@
   .output { margin: .4rem 0 0; padding: .4rem .6rem; max-height: 9rem; overflow: auto; border-radius: .25rem;
     background: var(--b2); font: 11.5px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
   .elided { opacity: .6; border-style: dotted; }
+  .steady { margin: .5rem 0 0; }
 
   /* Mockup framing, not part of the design. */
   .moments-head { margin-top: 1.5rem; padding-top: 1rem; border-top: 2px dashed var(--line);
@@ -126,7 +127,7 @@
     <span class="name">walkdown</span>
     <span class="where">hub · this machine · hub.walkdown.localhost:4700</span>
     <!-- Whether each app is up is kept current without a reload. -->
-    <span class="live" title="The page checks every port again every few seconds">
+    <span class="live" title="Every few seconds the page checks which ports answer. It never redraws a command's text.">
       <i></i>Kept current. Checked 2s ago.</span>
   </header>
 
@@ -150,7 +151,7 @@
       </div>
       <table>
         <tr><td class="who">this hub</td><td class="port">4700</td>
-          <td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>node</code></span></td><td class="detail">this page</td></tr>
+          <td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>node</code></span></td><td class="detail">This page</td></tr>
       </table>
     </section>
 
@@ -160,17 +161,17 @@
       <div class="project-head" data-testid="hub.project">
         <span class="pname">shop</span>
         <span class="mono sub">~/code/shop</span>
-        <span class="state is-quiet"><i></i>not answering</span>
+        <span class="state is-quiet"><i></i>api not answering</span>
         <span class="range mono" data-testid="hub.range">6100 to 6199</span>
       </div>
       <table>
         <tr><th class="who">App</th><th class="port">Port</th><th class="now">Now</th><th>Detail</th></tr>
         <tr data-testid="hub.app"><td class="who">web</td><td class="port">6100</td>
-          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">not started by walkdown</td></tr>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">Not started by walkdown</td></tr>
         <tr data-testid="hub.app"><td class="who">api</td><td class="port">6101</td>
           <td class="now"><span class="state is-quiet"><i></i>not answering</span></td><td class="detail"></td></tr>
         <tr data-testid="hub.app"><td class="who">db</td><td class="port">5432</td>
-          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">its own port, outside the range. Not started by walkdown</td></tr>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">Its own port, outside the range. Not started by walkdown</td></tr>
       </table>
       <p class="elsewhere">shop's commands, Confirm, Start and Stop: as drawn on hub-page-confirm.</p>
     </section>
@@ -179,20 +180,15 @@
       <div class="project-head" data-testid="hub.project">
         <span class="pname">blog</span>
         <span class="mono sub">~/code/blog</span>
-        <span class="state is-quiet"><i></i>not answering</span>
+        
         <span class="range mono" data-testid="hub.range">6200 to 6299</span>
       </div>
-      <table>
-        <tr><th class="who">App</th><th class="port">Port</th><th class="now">Now</th><th>Detail</th></tr>
-        <tr data-testid="hub.app"><td class="who">web</td><td class="port">6200</td>
-          <td class="now"><span class="state is-quiet"><i></i>not answering</span></td><td class="detail"></td></tr>
-      </table>
-      <p class="elsewhere">blog's commands, Start and Stop: as drawn on hub-page-confirm.</p>
+      <p class="calm">No apps yet. Give it one with <code>walkdown hub app add --project blog --name web --place 0</code></p>
     </section>
 
-    <!-- Pool ports taken: the worktree folder is the thing a person looks for. -->
-    <section class="card" data-testid="hub.pool" aria-label="Pool ports taken">
-      <p class="kicker">Pool ports taken</p>
+    <!-- Pool ports worktrees hold: the worktree folder is the thing a person looks for. -->
+    <section class="card" data-testid="hub.pool" aria-label="Pool ports held by worktrees">
+      <p class="kicker">Pool ports held by worktrees</p>
       <p class="sub" style="margin:0 0 .4rem">The rest of each range, given to worktrees one port per app, and given back when the worktree is gone.</p>
       <table>
         <tr><th class="who">Taken for</th><th class="port">Port</th><th class="now">Now</th><th>Held by</th></tr>
@@ -202,12 +198,21 @@
           <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"><span class="mono">~/code/shop-login</span></td></tr>
         <tr><td class="who">shop · api</td><td class="port">6105</td>
           <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"><span class="mono">~/code/shop-login</span></td></tr>
-        <tr><td class="who">shop</td><td class="port">6103</td>
-          <td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>node</code></span></td><td class="detail">nobody holds it. Not started by walkdown, so it is skipped when ports are given out</td></tr>
-        <tr><td class="who">shop</td><td class="port">6107</td>
-          <td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by unknown program</span></td><td class="detail">nobody holds it. Not started by walkdown, so it is skipped when ports are given out</td></tr>
       </table>
-      <div class="foot"><p>Free to give out: shop 93 of 98, blog 99 of 99.</p></div>
+      <div class="foot"><p>Free to give out: shop 93 of 98, blog 100 of 100.</p></div>
+    </section>
+
+    <!-- Ports in a pool that a program uses and nobody holds: listed apart, so
+         they are never read as a worktree's. -->
+    <section class="card" aria-label="In use, held by nobody">
+      <p class="kicker">In use, held by nobody</p>
+      <table>
+        <tr><th class="who">In the range of</th><th class="port">Port</th><th class="now">Now</th><th>Detail</th></tr>
+        <tr><td class="who">shop</td><td class="port">6103</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>node</code></span></td><td class="detail">A program is using it, so it is passed over when ports are given out. Not started by walkdown.</td></tr>
+        <tr><td class="who">shop</td><td class="port">6107</td>
+          <td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by unknown program</span></td><td class="detail">A program is using it, so it is passed over when ports are given out.</td></tr>
+      </table>
     </section>
 
     <!-- Standard ports: those in use, declared as an app, or added on this
@@ -219,7 +224,7 @@
       <table>
         <tr><th class="who">Usually for</th><th class="port">Port</th><th class="now">Now</th><th>Detail</th></tr>
         <tr><td class="who">PostgreSQL</td><td class="port">5432</td>
-          <td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>postgres</code></span></td><td class="detail">shop's db</td></tr>
+          <td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>postgres</code></span></td><td class="detail">Declared as shop's db</td></tr>
         <tr><td class="who">Redis</td><td class="port">6379</td>
           <td class="now" data-testid="hub.listening"><span class="state is-used"><i></i>in use by <code>redis</code></span></td><td class="detail"></td></tr>
       </table>
@@ -239,9 +244,9 @@
         <tr><td class="who">SQL Server</td><td class="port">1433</td>
           <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail"></td></tr>
         <tr><td class="who">dev servers</td><td class="port">3000</td>
-          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">the usual Rails and Node default</td></tr>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">The usual Rails and Node default</td></tr>
         <tr><td class="who">dev servers</td><td class="port">3001</td>
-          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">the next one up from 3000</td></tr>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">The next one up from 3000</td></tr>
         <tr><td class="who">dev servers</td><td class="port">4000</td>
           <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">Phoenix, Jekyll</td></tr>
         <tr><td class="who">dev servers</td><td class="port">4200</td>
@@ -253,7 +258,7 @@
         <tr><td class="who">dev servers</td><td class="port">8000</td>
           <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">Django, Python</td></tr>
         <tr><td class="who">dev servers</td><td class="port">8080</td>
-          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">the usual second HTTP port</td></tr>
+          <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">The usual second HTTP port</td></tr>
         <tr><td class="who">dev servers</td><td class="port">8081</td>
           <td class="now" data-testid="hub.listening"><span class="state is-quiet"><i></i>free</span></td><td class="detail">Metro</td></tr>
         <tr><td class="who">dev servers</td><td class="port">1313</td>
@@ -276,9 +281,9 @@
 
     <div class="legend">
       <p><b>up</b>: the app answers at its port, whoever started it. <b>not answering</b>: it does not.
-        A project is up once each of its apps answers.</p>
-      <p><b>in use</b>: a program has the port now, named where the system says, and otherwise <b>unknown program</b>.
-        <b>free</b>: nothing has it.</p>
+        A project reads up once each of its apps answers.</p>
+      <p><b>in use</b>: a program is on the port now, named where the system says, and otherwise <b>unknown program</b>.
+        <b>free</b>: nothing is on it.</p>
       <p>The same list as data: <code>walkdown hub ports --json</code></p>
     </div>
 

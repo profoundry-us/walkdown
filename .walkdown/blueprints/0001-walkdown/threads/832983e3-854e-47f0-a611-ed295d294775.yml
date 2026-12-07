@@ -91,4 +91,12 @@ replies:
       project's head reads up when each of its apps answers, and otherwise names
       the apps not answering, such as api not answering. The key says free:
       nothing is on it."
+  - author: agent
+    created: 2026-12-07T06:18:49Z
+    body: "Revised after the second review. Blog has no apps, and the free counts
+      read shop 93 of 98, blog 100 of 100. 6103 and 6107 have their own heading,
+      In use, held by nobody, and each reads: a program is using it, so it is
+      passed over when ports are given out. 6103 also reads not started by
+      walkdown. Shop's head reads api not answering, and the key reads free:
+      nothing is on it. Details start with a capital."
 proposes: /drafts/hub-page.html

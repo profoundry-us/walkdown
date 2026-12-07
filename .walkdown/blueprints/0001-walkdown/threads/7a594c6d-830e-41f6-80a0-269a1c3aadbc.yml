@@ -60,4 +60,11 @@ replies:
       reads Start bin/dev. The command and its folder are shown in full at any
       width; they wrap and are never cut short. Where the machine knows no start
       command, the accepted line stays as drawn, with no Start.
+  - author: agent
+    created: 2026-12-07T06:18:48Z
+    body: Revised after the second review. The line wraps onto more rows and never
+      cuts anything short, so the command and its folder show in full, checked
+      at 1024 wide with a long docker compose command. The button reads Start
+      bin/dev. A mockup control shows a machine with no start command, where the
+      accepted line stays word for word, with no Start.
 proposes: /drafts/app-not-answering-start.html

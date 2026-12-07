@@ -78,4 +78,14 @@ replies:
       page is open, the page says so, shows the new text, and offers Confirm
       again only for it. Stop reads Stop bin/dev stop, or plain Stop with a line
       saying it ends what walkdown's start ran."
+  - author: agent
+    created: 2026-12-07T06:18:49Z
+    body: "Revised after the second review. Only shop and blog appear, and blog has
+      no start command and offers neither button. A note under Confirm says the
+      text above does not change by itself. A moment shows shop's command
+      changed while the page is open, with what it was. After Confirm, shop
+      offers Start bin/dev, and once up, Stop bin/dev stop. A failed start
+      offers Start bin/dev again. Two labelled changes show shop with no stop
+      command: a plain Stop after walkdown's start, and no Stop when walkdown
+      did not start it."
 proposes: /drafts/hub-page-confirm.html

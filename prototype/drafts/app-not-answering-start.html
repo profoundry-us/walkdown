@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- DESIGN DRAFT: app-not-answering-start -->
-<!-- Drawn for design request n-0677 (rule panel.apps.offer-to-start), from the accepted app-not-answering. Not yet accepted. -->
-<!-- Intent: the accepted not-answering screen, unchanged but for its line: it names web, shows the confirmed command and its folder, and offers Start; pressed, it says shop is starting and the design stays in front until web answers. -->
+<!-- Drawn for design request n-0677 (rule panel.apps.offer-to-start), from the accepted app-not-answering. Not yet accepted. Revised after the second review, 2026-12-07. -->
+<!-- Intent: the accepted not-answering screen, but where this machine knows shop's confirmed start command the line reads web is not answering at localhost:6100, shows the command and its folder in full (wrapping, never cut), and offers Start bin/dev; pressed, it says shop is starting and the design stays in front until web answers. Where no start command is known, the accepted line stays as it was, with no Start. -->
 <html lang="en" data-theme="wireframe">
 <head>
 <meta charset="utf-8">
@@ -19,7 +19,8 @@
   #screen { width: 10.5rem; height: 1.6rem; min-height: 0; font-size: 11.5px; padding-block: 0; }
   .layer { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: var(--color-base-100); }
 
-  /* The open tooltip, as in the accepted design. */
+  /* The tooltip, as in the accepted design, except that it opens on hover
+     here: held open, it would cover the command and Start on the line. */
   .tip-wrap { position: relative; display: inline-flex; }
   .tip { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 30;
     width: 17rem; padding: .5rem .65rem; border-radius: .4rem; font-size: 11.5px; line-height: 1.4;
@@ -30,14 +31,11 @@
   #design-tip { left: auto; right: -6px; transform: none; }
   #design-tip::before { left: auto; right: 14px; }
   #app-tip { left: -6px; transform: none; }
-  /* Unlike the accepted draft, App's tooltip is not held open here: held open,
-     it would cover the command and Start on the line below. It opens on hover,
-     as it does in the build. */
   #app-wrap:not(:hover) #app-tip { display: none; }
   #app-tip::before { left: 18px; }
   .tip b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
 
-  /* The line on the bar: the warning colour, one line, never wrapping. */
+  /* The line on the bar, as accepted: the warning colour. */
   .app-down { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%;
     font-size: 11.5px; color: var(--color-warning-content); background: color-mix(in oklab, var(--color-warning) 22%, transparent);
     border: 1px solid color-mix(in oklab, var(--color-warning) 60%, transparent); border-radius: .35rem; padding: 2px 8px; }
@@ -45,11 +43,30 @@
   .app-down span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .app-down code { font-size: 11px; font-weight: 600; }
 
-  /* New in this draft: the command beside the line, and Start. Plain ink, so
-     the warning stays the one coloured thing on the row. */
-  .app-command { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; opacity: .8; }
+  /* New in these drafts. The row wraps: the command, its folder and the
+     button's text are never cut short. A long command takes a second row. */
+  .line-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; max-width: 100%; }
+  .app-command { flex: 0 1 auto; min-width: 0; font-size: 11.5px; line-height: 1.45; opacity: .85;
+    white-space: normal; overflow-wrap: anywhere; text-align: left; }
   .app-command code { font-size: 11px; font-weight: 600; }
-  #start-btn { height: 1.45rem; min-height: 0; font-size: 11.5px; }
+  .app-command .nb { white-space: nowrap; font-weight: 600; }
+  .start-btn { height: auto; min-height: 1.45rem; padding-block: 2px; font-size: 11.5px; white-space: normal;
+    overflow-wrap: anywhere; text-align: left; max-width: 100%; }
+  .start-btn code { font-size: 11px; font-weight: 600; }
+  /* The way to the hub's page: a link, never a button, because nothing on
+     this page confirms anything. */
+  .confirm-on-hub { font-size: 11.5px; font-weight: 600; text-decoration: underline;
+    text-underline-offset: 2px; text-decoration-style: dashed; }
+
+  /* What a start printed, under the line it belongs to. Same warning edge as
+     the line, so the two read as one notice; the output is plain, selectable text. */
+  .start-box { width: min(44rem, 100%); margin-top: 6px; padding: 8px 10px; font-size: 11.5px; line-height: 1.45;
+    border: 1px solid color-mix(in oklab, var(--color-warning) 60%, transparent); border-radius: .35rem; background: var(--color-base-100); }
+  .start-box code { font-size: 11px; font-weight: 600; overflow-wrap: anywhere; }
+  .start-output { margin: 6px 0; padding: 6px 8px; max-height: 7.5rem; overflow: auto; border-radius: .3rem;
+    background: var(--color-base-200); font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; cursor: text; }
+  .start-foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
   .wl { height: 100%; display: grid; place-items: center; }
   .wl-card { width: 22rem; padding: 1.75rem; border: 1px solid var(--color-base-300); border-radius: .75rem; }
@@ -106,17 +123,16 @@
     </span>
   </header>
 
-  <!-- The line on the bar, as accepted. Beside it, new: the command it would
-       run, in its folder, and Start. The whole row stays until web answers. -->
-  <div class="relative z-10 flex items-center justify-center gap-3 border-b border-dashed border-base-content/25 bg-base-100 px-3 pb-1.5" id="down-row">
-    <div class="app-down" data-testid="panel.app-down" role="status">
-      <i class="dot"></i>
-      <span>web is not answering at <code>localhost:6100</code>.</span>
+  <!-- The line on the bar's lower edge, under the fade it explains. It stays
+       until the app answers, and it wraps rather than cut anything short. -->
+  <div class="relative z-10 flex flex-col items-center border-b border-dashed border-base-content/25 bg-base-100 px-3 pb-1.5" id="down-row">
+    <div class="line-row">
+      <div class="app-down" data-testid="panel.app-down" role="status"><i class="dot"></i>
+        <span>web is not answering at <code>localhost:6100</code>.</span></div>
+      <span class="app-command" data-testid="panel.app-command">shop starts with <code>bin/dev</code>, in <code>~/code/shop</code>.</span>
+      <button class="btn btn-xs btn-neutral start-btn" data-testid="panel.app-start" data-act="start"
+         title="Runs this in shop's folder, in your login shell">Start <code>bin/dev</code></button>
     </div>
-    <span class="app-command" data-testid="panel.app-command" id="command"
-          title="shop's start command, confirmed on this machine. It runs in your login shell, apart from the panel and the hub.">shop starts with <code>bin/dev</code>, in <code>~/code/shop</code>.</span>
-    <button class="btn btn-xs btn-neutral" data-testid="panel.app-start" id="start-btn"
-            title="Run bin/dev in ~/code/shop">Start</button>
   </div>
 
   <main class="relative z-10 flex h-[calc(100vh-4.6rem)] gap-3 p-3">
@@ -134,11 +150,13 @@
         <button class="btn btn-xs btn-ghost gap-1">⛶ Screens</button>
       </div>
       <div class="flex-1 overflow-y-auto p-2 text-xs" data-testid="panel.rules-list" id="rules"></div>
-      <!-- Mockup control, not part of the design: press Start on the bar, then
-           let web answer, to see the App side come back without a reload. -->
-      <div class="border-t border-dashed border-base-content/25 p-2 text-[10.5px] leading-relaxed opacity-60">
-        Try it: press Start on the bar, then
-        <button class="btn btn-xs btn-ghost border-dashed" id="answer">let web answer</button>
+      <!-- Mockup controls, not part of the design. -->
+      <div class="flex flex-wrap items-center gap-1 border-t border-dashed border-base-content/25 p-2 text-[10.5px] leading-relaxed opacity-60">
+        <span>Try it:</span>
+        <button class="btn btn-xs btn-ghost border-dashed" data-try="answer">let web answer</button>
+        <button class="btn btn-xs btn-ghost border-dashed" data-try="long">a long command</button>
+        <button class="btn btn-xs btn-ghost border-dashed" data-try="known">a machine with no start command</button>
+        <p class="mt-1">Where this machine knows no start command for web, the line stays as accepted: "Nothing answers at localhost:6100. Start the app, or remove this screen's app path." It offers no Start.</p>
       </div>
     </aside>
   </main>
@@ -158,8 +176,77 @@
       rules: [['waitlist.export', [['□', 'opacity-30', 'says-why-it-waits']]]],
     },
   };
-  // starting: Start was pressed and web has not answered yet.
-  const state = { screen: 'join', answering: false, starting: false, fade: 0 };
+  function lineHTML(s, o) {
+  const CMD = s.long
+    ? { cmd: 'docker compose -f ops/dev.yml up --build web api worker', dir: '~/code/clients/acme/shop-platform-monorepo/services' }
+    : { cmd: 'bin/dev', dir: '~/code/shop' };
+  const id = (on, name) => (on ? ` data-testid="${name}"` : '');
+  const c = `<code>${CMD.cmd}</code>`;
+  const d = `<code>${CMD.dir}</code>`;
+  if (!s.known) {
+    // No start command known on this machine: the accepted line, word for word.
+    return `<div class="line-row">
+      <div class="app-down"${id(true, 'panel.app-down')} role="status"><i class="dot"></i>
+        <span>Nothing answers at <code>localhost:6100</code>. Start the app, or remove this screen's app path.</span></div>
+    </div>`;
+  }
+  const down = `<div class="app-down"${id(true, 'panel.app-down')} role="status"><i class="dot"></i>
+        <span>web is not answering at <code>localhost:6100</code>.</span></div>`;
+  let said = `shop starts with ${c}, in ${d}.`;
+  if (!s.confirmed) said += ' <span class="nb">Not confirmed yet.</span>';
+  if (s.phase === 'starting') said = `Starting shop: ${c}, in ${d}. The design stays shown until web answers.`;
+  const command = `<span class="app-command"${id(o.cmdAnchor, 'panel.app-command')}>${said}</span>`;
+  let action = '';
+  if (!s.confirmed) {
+    action = `<a class="confirm-on-hub"${id(true, 'panel.app-confirm-on-hub')} href="http://hub.walkdown.localhost:4700/hub/#shop"
+         target="_blank" rel="noopener" title="Opens the hub's page at shop's entry, in a new tab">It must be confirmed on the hub's page first ↗</a>`;
+  } else if (s.phase === 'idle') {
+    action = `<button class="btn btn-xs btn-neutral start-btn"${id(true, 'panel.app-start')} data-act="start"
+         title="Runs this in shop's folder, in your login shell">Start ${c}</button>`;
+  } else if (s.phase === 'starting') {
+    action = `<button class="btn btn-xs btn-neutral start-btn" disabled>Starting…</button>`;
+  }
+  let box = '';
+  if (s.phase === 'failed') {
+    box = `<div class="start-box">
+      <div${id(true, 'panel.app-start-failed')}>web did not come up at <code>localhost:6100</code>. ${c} exited (status 1) after 2s. The last lines it printed:</div>
+      <pre class="start-output"${id(true, 'panel.app-start-output')}>web.1  | Error: Cannot find module 'express'
+web.1  |     at Module._resolveFilename (node:internal/modules/cjs/loader:1225:15)
+web.1  |   code: 'MODULE_NOT_FOUND'
+system | web.1 exited with code 1</pre>
+      <div class="start-foot">
+        <span class="opacity-80">Fix the error above, then start it again.</span>
+        <button class="btn btn-xs btn-neutral start-btn ml-auto"${id(true, 'panel.app-start')} data-act="start"
+                title="Runs this in shop's folder, in your login shell">Start ${c} again</button>
+      </div>
+    </div>`;
+  }
+  if (s.phase === 'still') {
+    box = `<div class="start-box">
+      <div>web is still starting. ${c} has been running for 45s, and nothing answers at <code>localhost:6100</code> yet. Its output so far:</div>
+      <pre class="start-output"${id(true, 'panel.app-start-output')}>web.1  | Compiling assets…
+web.1  | Waiting for the database at localhost:5432
+web.1  | Waiting for the database at localhost:5432
+web.1  | Waiting for the database at localhost:5432</pre>
+      <div class="start-foot"><span class="opacity-80">This start is still running, so there is no second Start. The design stays shown until web answers.</span></div>
+    </div>`;
+  }
+  return `<div class="line-row">
+      ${down}
+      ${command}
+      ${action}
+    </div>${box}`;
+}
+  const tipText = (s) => s.known
+  ? 'web is not answering at <b>localhost:6100</b>, so the design is shown. Start it from the line below, or remove this screen\'s app path.'
+  : 'Nothing answers at <b>localhost:6100</b>, so the design is shown. Start the app, or remove this screen\'s app path.';
+  const OPTS = {"cmdAnchor":true};
+  // known: this machine knows a start command for web. phase: idle, starting,
+  // failed (the command exited) or still (it is still running).
+  const state = Object.assign({ screen: 'join', answering: false, fade: 0 }, {"known":true,"confirmed":true,"phase":"idle","long":false});
+  const q = new URLSearchParams(location.search);
+  if (q.has('long')) state.long = true;
+  if (q.get('case')) state.phase = q.get('case');
   const $ = (id) => document.getElementById(id);
 
   function render() {
@@ -169,8 +256,9 @@
     $('fade').disabled = appOut; $('fade').value = state.fade;
     $('app-btn').disabled = appOut;
     $('app-tip').hidden = !appOut;
+    $('app-tip').innerHTML = tipText(state);
     $('down-row').hidden = !appOut;
-    document.querySelector('main').style.height = appOut ? '' : 'calc(100vh - 2.5rem)';
+    $('down-row').innerHTML = lineHTML(state, OPTS);
     $('design-btn').disabled = !s.design;
     $('design-tip').hidden = !!s.design || !appOut;
     $('design-btn').title = s.design ? 'Show the design' : 'This screen has no design yet. File a design request on it, and a design gets drawn.';
@@ -182,22 +270,27 @@
       `<div class="px-2 pb-0.5 pt-1.5 text-[10px] font-bold uppercase tracking-widest opacity-40">${story}</div>` +
       rows.map(([g, c, n]) => `<button class="flex w-full items-center gap-2 rounded px-2 py-1 text-left hover:bg-base-200">
         <span class="w-3.5 shrink-0 text-center ${c}">${g}</span><span class="truncate">${n}</span></button>`).join('')).join('');
-
-    // The command and Start. Pressed, the button says it is starting and is
-    // out until web answers or the start fails (app-start-failed).
-    $('command').innerHTML = state.starting
-      ? 'Starting shop: <code>bin/dev</code>, in <code>~/code/shop</code>. The design stays shown until web answers.'
-      : 'shop starts with <code>bin/dev</code>, in <code>~/code/shop</code>.';
-    $('start-btn').disabled = state.starting;
-    $('start-btn').textContent = state.starting ? 'Starting…' : 'Start';
-    $('answer').textContent = state.answering ? 'stop web' : 'let web answer';
+    // The line takes room from the frame, never covers it.
+    const main = document.querySelector('main');
+    main.style.height = appOut ? `calc(100vh - ${main.offsetTop}px)` : 'calc(100vh - 2.5rem)';
   }
   $('fade').addEventListener('input', () => { state.fade = +$('fade').value; render(); });
   $('design-btn').onclick = () => { state.fade = 0; render(); };
   $('app-btn').onclick = () => { state.fade = 100; render(); };
   $('screen').onchange = () => { state.screen = $('screen').value; render(); };
-  $('start-btn').onclick = () => { state.starting = true; render(); };
-  $('answer').onclick = () => { state.answering = !state.answering; state.starting = false; render(); };
+  // Start, wherever it is drawn.
+  $('down-row').addEventListener('click', (e) => {
+    if (e.target.closest('[data-act="start"]')) { state.phase = 'starting'; render(); }
+  });
+  const TRY = {
+    answer: () => { state.answering = !state.answering; if (state.answering) state.phase = 'idle'; },
+    long: () => { state.long = !state.long; },
+    known: () => { state.known = !state.known; state.phase = 'idle'; },
+    confirm: () => { state.confirmed = true; },
+    failed: () => { state.phase = 'failed'; state.answering = false; },
+    still: () => { state.phase = 'still'; state.answering = false; },
+  };
+  document.querySelectorAll('[data-try]').forEach((b) => { b.onclick = () => { TRY[b.dataset.try](); render(); }; });
   render();
 </script>
 <script src="/embed.js" data-walkdown></script>

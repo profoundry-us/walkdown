@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- DESIGN DRAFT: hub-page-confirm -->
-<!-- Drawn for design request n-0676 (rule hubpage.commands.confirm-start-stop), from the hub-page draft. Not yet accepted. Revised after the review, 2026-12-06. -->
-<!-- Intent: the hub's page shows shop's start and stop commands and their folder in full with Confirm, which confirms exactly that text and starts nothing; text that has since changed is refused and shown again. Blog, confirmed and not answering, offers Start naming bin/dev; once web answers blog reads up, and Stop is offered only because walkdown's start ran it; a failed start shows the end of its output. -->
+<!-- Drawn for design request n-0676 (rule hubpage.commands.confirm-start-stop), from the hub-page draft. Not yet accepted. Revised after the second review, 2026-12-07. -->
+<!-- Intent: the hub's page shows shop's start and stop commands and their folder in full, wrapping, with Confirm, which confirms exactly that text and starts nothing; the live check never redraws that text, and a command changed while the page is open is marked with what it was and confirmed only as new text. Confirmed, shop offers Start bin/dev, then Stop bin/dev stop once each app answers; a failed start shows the end of its output. Blog, with no start command, offers neither and says how to give it one. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -114,6 +114,7 @@
   .output { margin: .4rem 0 0; padding: .4rem .6rem; max-height: 9rem; overflow: auto; border-radius: .25rem;
     background: var(--b2); font: 11.5px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
   .elided { opacity: .6; border-style: dotted; }
+  .steady { margin: .5rem 0 0; }
 
   /* Mockup framing, not part of the design. */
   .moments-head { margin-top: 1.5rem; padding-top: 1rem; border-top: 2px dashed var(--line);
@@ -126,7 +127,7 @@
     <span class="name">walkdown</span>
     <span class="where">hub · this machine · hub.walkdown.localhost:4700</span>
     <!-- Whether each app is up is kept current without a reload. -->
-    <span class="live" title="The page checks every port again every few seconds">
+    <span class="live" title="Every few seconds the page checks which ports answer. It never redraws a command's text.">
       <i></i>Kept current. Checked 2s ago.</span>
   </header>
 
@@ -147,31 +148,31 @@
       </div>
       <table>
         <tr><td class="who">this hub</td><td class="port">4700</td>
-          <td class="now"><span class="state is-used"><i></i>in use by <code>node</code></span></td><td class="detail">this page</td></tr>
+          <td class="now"><span class="state is-used"><i></i>in use by <code>node</code></span></td><td class="detail">This page</td></tr>
       </table>
     </section>
 
     <p class="kicker" style="margin:.25rem 0 -.5rem">Projects</p>
 
-    <!-- shop: commands set at a terminal, not yet confirmed. The link from the
-         panel (app-not-answering-unconfirmed) lands here, at #shop. -->
+    <!-- shop, as a change from the example machine: its commands are set and
+         not yet confirmed. The panel's link (app-not-answering-unconfirmed)
+         lands here, at #shop. -->
     <section class="card" id="shop" aria-label="shop">
       <div class="project-head" data-testid="hub.project">
         <span class="pname">shop</span>
         <span class="mono sub">~/code/shop</span>
-        <span class="state is-quiet"><i></i>not answering</span>
+        <span class="state is-quiet"><i></i>api not answering</span>
         <span class="range mono">6100 to 6199</span>
       </div>
       <table>
         <tr><th class="who">App</th><th class="port">Port</th><th class="now">Now</th><th>Detail</th></tr>
         <tr><td class="who">web</td><td class="port">6100</td>
-          <td class="now"><span class="state is-quiet"><i></i>not answering</span></td><td class="detail"></td></tr>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">Not started by walkdown</td></tr>
         <tr><td class="who">api</td><td class="port">6101</td>
           <td class="now"><span class="state is-quiet"><i></i>not answering</span></td><td class="detail"></td></tr>
         <tr><td class="who">db</td><td class="port">5432</td>
-          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">its own port, outside the range. Not started by walkdown</td></tr>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">Its own port, outside the range. Not started by walkdown</td></tr>
       </table>
-
       <div class="commands needs-you">
         <p class="cmd-state"><b>Not confirmed.</b> walkdown runs these with your whole account. Read them in full before you confirm.</p>
         <div class="cmd-grid" data-testid="hub.command">
@@ -186,81 +187,46 @@
                   title="Confirms exactly the commands and folder shown above">Confirm these commands</button>
           <span class="sub">Confirming starts nothing. A change to either command or the folder asks again.</span>
         </div>
+        <p class="steady"><span class="sub">The text above does not change by itself. If a command changes while this page is open, the page says so and shows the new text beside what it was.</span></p>
       </div>
     </section>
 
-    <!-- blog: confirmed, and not answering. Start names the command it will run. -->
+    <!-- blog: no start command, as on the example machine. -->
     <section class="card" id="blog" aria-label="blog">
       <div class="project-head" data-testid="hub.project">
         <span class="pname">blog</span>
         <span class="mono sub">~/code/blog</span>
-        <span class="state is-quiet"><i></i>not answering</span>
+        
         <span class="range mono">6200 to 6299</span>
       </div>
-      <table>
-        <tr><th class="who">App</th><th class="port">Port</th><th class="now">Now</th><th>Detail</th></tr>
-        <tr><td class="who">web</td><td class="port">6200</td>
-          <td class="now"><span class="state is-quiet"><i></i>not answering</span></td><td class="detail"></td></tr>
-      </table>
-      <div class="commands">
-        <p class="cmd-state"><b>Confirmed</b> on this machine, Dec 5.</p>
-        <div class="cmd-grid">
-          <span class="cmd-label">Start</span><code class="cmd">bin/dev</code>
-          <span class="cmd-label">Stop</span><span class="sub">No stop command.</span>
-          <span class="cmd-label">In</span><code class="cmd">~/code/blog</code>
-        </div>
-        <div class="actions">
-          <button class="btn btn-neutral" data-testid="hub.start" title="Run bin/dev in ~/code/blog">Start <code>bin/dev</code></button>
-        </div>
-      </div>
+      <p class="calm">No apps yet.</p>
+      <div class="no-command">No start command on this machine, so there is nothing to confirm or start. Give it one with
+        <code>walkdown hub command set --project blog --start "&lt;command&gt;"</code></div>
     </section>
 
     <!-- Pool ports and standard ports: as on hub-page, left out of this draft
          so it stays on the commands. -->
     <section class="card elided">
-      <p class="kicker">Pool ports taken · Standard ports</p>
-      <p class="sub" style="margin:0">As on hub-page: the pool ports with their app and worktree, then the standard ports that matter, and one line that counts the free rest.</p>
+      <p class="kicker">Pool ports · In use, held by nobody · Standard ports</p>
+      <p class="sub" style="margin:0">As on hub-page.</p>
     </section>
 
     <!-- ===================================================================
-         The same page a moment later. Each is one project's entry after the
-         press named above it; the rest of the page does not change.
+         The same page a moment later. Each is shop's entry after the press
+         named above it; the rest of the page does not change.
          =================================================================== -->
     <div class="moments-head">The same page, a moment later</div>
 
-    <p class="moment-label">1 · After Confirm on shop. Nothing was started; shop now offers Start.</p>
-    <section class="card" aria-label="shop, confirmed">
-      <div class="project-head" data-testid="hub.project">
-        <span class="pname">shop</span>
-        <span class="mono sub">~/code/shop</span>
-        <span class="state is-quiet"><i></i>not answering</span>
-        <span class="range mono">6100 to 6199</span>
-      </div>
-      <div class="commands flush">
-        <p class="cmd-state done"><b>Confirmed</b>, against exactly these commands and this folder. Nothing was started.</p>
-        <div class="cmd-grid" data-testid="hub.command">
-          <span class="cmd-label">Start</span><code class="cmd">bin/dev</code>
-          <span class="cmd-label">Stop</span><code class="cmd">bin/dev stop</code>
-        </div>
-        <div class="cmd-grid" data-testid="hub.command-folder">
-          <span class="cmd-label">In</span><code class="cmd">~/code/shop</code>
-        </div>
-        <div class="actions">
-          <button class="btn btn-neutral" data-testid="hub.start" title="Run bin/dev in ~/code/shop">Start <code>bin/dev</code></button>
-        </div>
-      </div>
-    </section>
-
-    <p class="moment-label">2 · shop's start command was changed at a terminal, then Confirm was pressed on the page still showing the old one.</p>
+    <p class="moment-label">If shop's start command is changed at a terminal while the page is open. The live check marks it and never swaps the text quietly; a Confirm pressed on the old text is refused the same way.</p>
     <section class="card" aria-label="shop, command changed">
       <div class="project-head" data-testid="hub.project">
         <span class="pname">shop</span>
         <span class="mono sub">~/code/shop</span>
-        <span class="state is-quiet"><i></i>not answering</span>
+        <span class="state is-quiet"><i></i>api not answering</span>
         <span class="range mono">6100 to 6199</span>
       </div>
       <div class="commands needs-you flush">
-        <p class="cmd-state"><b>Not confirmed.</b> shop's commands changed after this page showed them, so nothing was confirmed. Here is the new text. Read it, then confirm again.</p>
+        <p class="cmd-state"><b>shop's commands changed</b> while this page was open, so nothing is confirmed. The new text is beside what it was. Confirm confirms only the new text.</p>
         <div class="cmd-grid" data-testid="hub.command">
           <span class="cmd-label">Start</span><code class="cmd"><mark>bin/dev --all</mark> <span class="was">was bin/dev</span></code>
           <span class="cmd-label">Stop</span><code class="cmd">bin/dev stop</code>
@@ -275,97 +241,154 @@
       </div>
     </section>
 
-    <p class="moment-label">3 · After Start on blog, while web is not answering yet.</p>
-    <section class="card" aria-label="blog, starting">
+    <p class="moment-label">1 · After Confirm on shop. Nothing was started; shop now offers Start.</p>
+    <section class="card" aria-label="shop, confirmed">
       <div class="project-head" data-testid="hub.project">
-        <span class="pname">blog</span>
-        <span class="mono sub">~/code/blog</span>
-        <span class="state is-quiet"><i></i>not answering</span>
-        <span class="range mono">6200 to 6299</span>
+        <span class="pname">shop</span>
+        <span class="mono sub">~/code/shop</span>
+        <span class="state is-quiet"><i></i>api not answering</span>
+        <span class="range mono">6100 to 6199</span>
+      </div>
+      <div class="commands flush">
+        <p class="cmd-state done"><b>Confirmed</b>, against exactly these commands and this folder. Nothing was started.</p>
+        <div class="cmd-grid" data-testid="hub.command">
+          <span class="cmd-label">Start</span><code class="cmd">bin/dev</code>
+          <span class="cmd-label">Stop</span><code class="cmd">bin/dev stop</code>
+        </div>
+        <div class="cmd-grid" data-testid="hub.command-folder">
+          <span class="cmd-label">In</span><code class="cmd">~/code/shop</code>
+        </div>
+        <div class="actions">
+          <button class="btn btn-neutral" data-testid="hub.start" title="Runs bin/dev in ~/code/shop">Start <code>bin/dev</code></button>
+        </div>
+      </div>
+    </section>
+
+    <p class="moment-label">2 · After Start, while api is not answering yet.</p>
+    <section class="card" aria-label="shop, starting">
+      <div class="project-head" data-testid="hub.project">
+        <span class="pname">shop</span>
+        <span class="mono sub">~/code/shop</span>
+        <span class="state is-quiet"><i></i>api not answering</span>
+        <span class="range mono">6100 to 6199</span>
       </div>
       <table>
-        <tr><td class="who">web</td><td class="port">6200</td>
+        <tr><th class="who">App</th><th class="port">Port</th><th class="now">Now</th><th>Detail</th></tr>
+        <tr><td class="who">web</td><td class="port">6100</td>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">Not started by walkdown</td></tr>
+        <tr><td class="who">api</td><td class="port">6101</td>
           <td class="now"><span class="state is-quiet"><i></i>not answering</span></td><td class="detail"></td></tr>
+        <tr><td class="who">db</td><td class="port">5432</td>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">Its own port, outside the range. Not started by walkdown</td></tr>
       </table>
       <div class="commands">
-        <p class="cmd-state">Starting blog: <code>bin/dev</code>, in <code>~/code/blog</code>. Waiting for web to answer at 6200.</p>
+        <p class="cmd-state">Starting shop: <code>bin/dev</code>, in <code>~/code/shop</code>. Waiting for each app to answer.</p>
         <div class="actions"><button class="btn btn-neutral" disabled>Starting…</button></div>
       </div>
     </section>
 
-    <p class="moment-label">4 · web answered, so blog reads up. walkdown's start ran it, so Stop is offered.</p>
-    <section class="card" aria-label="blog, up">
+    <p class="moment-label">3 · Each app answers, so shop reads up and offers Stop with its stop command.</p>
+    <section class="card" aria-label="shop, up">
       <div class="project-head" data-testid="hub.project">
-        <span class="pname">blog</span>
-        <span class="mono sub">~/code/blog</span>
+        <span class="pname">shop</span>
+        <span class="mono sub">~/code/shop</span>
         <span class="state is-up"><i></i>up</span>
-        <span class="range mono">6200 to 6299</span>
+        <span class="range mono">6100 to 6199</span>
       </div>
       <table>
-        <tr><td class="who">web</td><td class="port">6200</td>
-          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">started by walkdown, after 4s</td></tr>
+        <tr><th class="who">App</th><th class="port">Port</th><th class="now">Now</th><th>Detail</th></tr>
+        <tr><td class="who">web</td><td class="port">6100</td>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">Not started by walkdown</td></tr>
+        <tr><td class="who">api</td><td class="port">6101</td>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail"></td></tr>
+        <tr><td class="who">db</td><td class="port">5432</td>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">Its own port, outside the range. Not started by walkdown</td></tr>
       </table>
       <div class="commands">
         <div class="actions">
-          <button class="btn" data-testid="hub.stop" title="Ends what walkdown's start ran">Stop</button>
-          <span class="sub">blog has no stop command, so Stop ends what walkdown's start ran.</span>
+          <button class="btn" data-testid="hub.stop" title="Runs bin/dev stop in ~/code/shop">Stop <code>bin/dev stop</code></button>
         </div>
       </div>
     </section>
 
-    <p class="moment-label">For comparison · blog up, but not started by walkdown. With no stop command, there is no Stop.</p>
-    <section class="card" aria-label="blog, up, not started by walkdown">
+    <p class="moment-label">4 · Instead of 2: Start pressed, and api did not come up.</p>
+    <section class="card" aria-label="shop, start failed">
       <div class="project-head" data-testid="hub.project">
-        <span class="pname">blog</span>
-        <span class="mono sub">~/code/blog</span>
-        <span class="state is-up"><i></i>up</span>
-        <span class="range mono">6200 to 6299</span>
+        <span class="pname">shop</span>
+        <span class="mono sub">~/code/shop</span>
+        <span class="state is-quiet"><i></i>api not answering</span>
+        <span class="range mono">6100 to 6199</span>
       </div>
       <table>
-        <tr><td class="who">web</td><td class="port">6200</td>
-          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">not started by walkdown</td></tr>
-      </table>
-      <div class="commands">
-        <p class="cmd-state sub" style="opacity:.8">web was not started by walkdown, and blog has no stop command, so walkdown has nothing it may stop.
-          To stop it from here, give blog a stop command: <code>walkdown hub command set --project blog --stop "&lt;command&gt;"</code></p>
-      </div>
-    </section>
-
-    <p class="moment-label">5 · Start pressed on blog, and web did not come up.</p>
-    <section class="card" aria-label="blog, start failed">
-      <div class="project-head" data-testid="hub.project">
-        <span class="pname">blog</span>
-        <span class="mono sub">~/code/blog</span>
-        <span class="state is-quiet"><i></i>not answering</span>
-        <span class="range mono">6200 to 6299</span>
-      </div>
-      <table>
-        <tr><td class="who">web</td><td class="port">6200</td>
+        <tr><th class="who">App</th><th class="port">Port</th><th class="now">Now</th><th>Detail</th></tr>
+        <tr><td class="who">web</td><td class="port">6100</td>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">Not started by walkdown</td></tr>
+        <tr><td class="who">api</td><td class="port">6101</td>
           <td class="now"><span class="state is-quiet"><i></i>not answering</span></td><td class="detail"></td></tr>
+        <tr><td class="who">db</td><td class="port">5432</td>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">Its own port, outside the range. Not started by walkdown</td></tr>
       </table>
       <div class="commands failed">
-        <p class="cmd-state">web did not come up at 6200. <code>bin/dev</code> exited (status 1) after 2s. The last lines it printed:</p>
-        <pre class="output" data-testid="hub.start-output">web.1  | Error: Cannot find module 'eleventy'
-web.1  |     at Module._resolveFilename (node:internal/modules/cjs/loader:1225:15)
-web.1  |   code: 'MODULE_NOT_FOUND'
-system | web.1 exited with code 1</pre>
+        <p class="cmd-state">api did not come up at 6101. <code>bin/dev</code> exited (status 1) after 2s. The last lines it printed:</p>
+        <pre class="output" data-testid="hub.start-output">api.1  | Error: Cannot find module 'express'
+api.1  |     at Module._resolveFilename (node:internal/modules/cjs/loader:1225:15)
+api.1  |   code: 'MODULE_NOT_FOUND'
+system | api.1 exited with code 1</pre>
         <div class="actions">
-          <button class="btn btn-neutral" data-testid="hub.start" title="Run bin/dev in ~/code/blog">Start again <code>bin/dev</code></button>
-          <span class="sub">Fix the error above, then start blog again.</span>
+          <button class="btn btn-neutral" data-testid="hub.start" title="Runs bin/dev in ~/code/shop">Start <code>bin/dev</code> again</button>
+          <span class="sub">Fix the error above, then start shop again.</span>
         </div>
       </div>
     </section>
 
-    <p class="moment-label">For comparison · a project with no start command offers neither Confirm nor Start.</p>
-    <section class="card" aria-label="docs, no command">
+    <div class="moments-head">Changes from the example machine: shop with no stop command</div>
+
+    <p class="moment-label">shop is up, walkdown's start ran it, and it has no stop command: a plain Stop.</p>
+    <section class="card" aria-label="shop, up, no stop command, started by walkdown">
       <div class="project-head" data-testid="hub.project">
-        <span class="pname">docs</span>
-        <span class="mono sub">~/code/docs</span>
-        
-        <span class="range mono">6300 to 6399</span>
+        <span class="pname">shop</span>
+        <span class="mono sub">~/code/shop</span>
+        <span class="state is-up"><i></i>up</span>
+        <span class="range mono">6100 to 6199</span>
       </div>
-      <div class="no-command" style="border-top:0;margin-top:0;padding-top:0">No start command on this machine. Give it one with
-        <code>walkdown hub command set --project docs --start "&lt;command&gt;" --in &lt;folder&gt;</code></div>
+      <table>
+        <tr><th class="who">App</th><th class="port">Port</th><th class="now">Now</th><th>Detail</th></tr>
+        <tr><td class="who">web</td><td class="port">6100</td>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">Started by walkdown</td></tr>
+        <tr><td class="who">api</td><td class="port">6101</td>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail"></td></tr>
+        <tr><td class="who">db</td><td class="port">5432</td>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">Its own port, outside the range. Not started by walkdown</td></tr>
+      </table>
+      <div class="commands">
+        <div class="actions">
+          <button class="btn" title="Ends what walkdown's start ran">Stop</button>
+          <span class="sub">shop has no stop command, so Stop ends what walkdown's start ran.</span>
+        </div>
+      </div>
+    </section>
+
+    <p class="moment-label">shop is up, not started by walkdown, and it has no stop command: no Stop.</p>
+    <section class="card" aria-label="shop, up, no stop command, not started by walkdown">
+      <div class="project-head" data-testid="hub.project">
+        <span class="pname">shop</span>
+        <span class="mono sub">~/code/shop</span>
+        <span class="state is-up"><i></i>up</span>
+        <span class="range mono">6100 to 6199</span>
+      </div>
+      <table>
+        <tr><th class="who">App</th><th class="port">Port</th><th class="now">Now</th><th>Detail</th></tr>
+        <tr><td class="who">web</td><td class="port">6100</td>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">Not started by walkdown</td></tr>
+        <tr><td class="who">api</td><td class="port">6101</td>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail"></td></tr>
+        <tr><td class="who">db</td><td class="port">5432</td>
+          <td class="now"><span class="state is-up"><i></i>up</span></td><td class="detail">Its own port, outside the range. Not started by walkdown</td></tr>
+      </table>
+      <div class="commands">
+        <p class="cmd-state sub" style="opacity:.8">shop was not started by walkdown and has no stop command, so walkdown has nothing it may stop.
+          To stop it from here, give it one: <code>walkdown hub command set --project shop --stop "&lt;command&gt;"</code></p>
+      </div>
     </section>
   </main>
 </body>
