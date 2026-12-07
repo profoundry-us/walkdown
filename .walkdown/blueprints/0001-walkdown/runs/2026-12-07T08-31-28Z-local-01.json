@@ -1,0 +1,22 @@
+{
+  "run_id": "2026-12-07T08-31-28Z-local-01",
+  "created": "2026-12-07T08:31:28Z",
+  "actor": "topher",
+  "kind": "checks",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "b82cfc76-dirty",
+  "tree_hash": "sha256:a546f302ae8f",
+  "spec_hash": "sha256:abf3c8989a85",
+  "results": [
+    {
+      "rule": "panel.dock.app-not-answering",
+      "status": "pass",
+      "statement_hash": "sha256:1a81d8c10fa3",
+      "duration_ms": 6546,
+      "checks": [
+        "checks/panel.spec.js:706"
+      ]
+    }
+  ]
+}

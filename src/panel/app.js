@@ -1474,6 +1474,9 @@ export function render() {
   // strength. Asked on every render, because the frame can be found out
   // before the storyboard has said which screen this is.
   if (appDownFor(screenInHand()) && !S.ghost && ghostSource(screenInHand())) return setFade(1);
+  // A screen with no design has nothing to put there. The design of the
+  // screen before it, left up, would be judged as this screen's (n-0686).
+  if (appDownFor(screenInHand()) && S.ghost && !ghostSource(screenInHand())) return setGhost(false);
   // A rule just opened on a screen with a proposed version: up it comes.
   if (S.raiseProposed && S.raiseProposed === screenInHand()?.id) {
     S.raiseProposed = null;

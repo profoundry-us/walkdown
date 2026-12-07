@@ -724,6 +724,13 @@ for (const withDesign of [true, false]) {
           prototype: withDesign ? '/screens/review.html' : null,
           app: { path: `${DOWN}/down` },
         },
+        // A second screen at the same dead address, with nothing drawn.
+        {
+          id: 'app-down-bare',
+          title: 'App down, bare',
+          prototype: null,
+          app: { path: `${DOWN}/bare` },
+        },
       ];
       await route.fulfill({ response: res, json: data });
     });
@@ -772,6 +779,17 @@ for (const withDesign of [true, false]) {
       await page.getByTestId('panel.screen-picker').click();
       await page.locator('[data-screen="app-down"]').first().click();
       await expect(strip).toBeVisible();
+      // Reached from a screen with a design, one with none shows nothing: the
+      // design left behind would be judged as this screen's (n-0686).
+      await expect(page.locator('[data-walkdown-ghost]')).toHaveCSS('opacity', '1');
+      await page.getByTestId('panel.screen-picker').click();
+      await page.locator('[data-screen="app-down-bare"]').first().click();
+      await expect(strip).toBeVisible();
+      await expect(page.getByTestId('panel.surface-design')).toBeDisabled();
+      await expect(page.locator('[data-walkdown-ghost]')).toHaveCount(0);
+      await page.getByTestId('panel.screen-picker').click();
+      await page.locator('[data-screen="app-down"]').first().click();
+      await expect(page.locator('[data-walkdown-ghost]')).toHaveCSS('opacity', '1');
     }
 
     // The app starts: the App side comes back, without reloading walkdown.
