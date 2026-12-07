@@ -1,0 +1,26 @@
+{
+  "run_id": "2026-12-07T08-32-43Z-local-01",
+  "created": "2026-12-07T08:32:43Z",
+  "actor": "agent",
+  "kind": "walkdown",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "0b72361e-dirty",
+  "spec_hash": "sha256:c396962e5f00",
+  "results": [
+    {
+      "rule": "hub.hosts.a-name-per-blueprint",
+      "status": "pass",
+      "statement_hash": "sha256:81216e7276d6",
+      "evidence": [
+        "runs/evidence/2026-12-07T08-32-43Z/pass3-steps-transcript.txt",
+        "runs/evidence/2026-12-07T08-32-43Z/pass3-unknown-host-in-browser.txt",
+        "runs/evidence/2026-12-07T08-32-43Z/pass3-unknown-host-page.png",
+        "runs/evidence/2026-12-07T08-32-43Z/pass3-host-root-and-frames.txt",
+        "runs/evidence/2026-12-07T08-32-43Z/pass3-host-root-review-page.png"
+      ],
+      "reasoning": "A fresh judgment on tree 0b72361e, with the steps run again on a scratch machine of my own: a hub on 4771 and a serve --blueprint 0001-sp-checkout --port 4772, each started and stopped by pid, in a temp home with WALKDOWN_HUB_PORT set, and 4700 never touched. The proposed design (serve-hub, awaiting a person's acceptance and not accepted) is unchanged and does not draw the unknown-host page; I judged the steps first. A draft path at the 0001-sp-checkout host returned checkout's draft with no ?bp=, and the 0003-bl-posts host returned its own. The root of posts.walkdown.localhost opened the review page in a real headless browser, and its design frame was on the same host. The unknown name nosuch.walkdown.localhost answered 404 as an HTML page for a browser (Accept text/html), saying `nosuch.walkdown.localhost:4771 names no blueprint registered on this machine.` with each registered blueprint as a link to its own host; clicking one opened that blueprint's review page. The same page came over [::1] and the links on the 4772 serve stay on 4772. A script, a POST and an /api/ path still get the JSON, and a Host holding <script> shows escaped. A host answers the same on 127.0.0.1 and [::1], localhost with ?bp= is served as before (and without it, on a path that differs per blueprint, is refused with 409 telling the person to name one), the serve on 4772 answers to the same host names on its own port, and the banner gives each blueprint's address at its host name (cli.serve.blueprint). The break attempts of the earlier pass (odd hosts, query paths, HEAD, a machine with no blueprint) are in that pass's evidence and I repeated only the escaping and the content-type split here. Edges named, not filed: `Accept: text/html;q=0` still gets the page, and a non-loopback Host answers / and /api/blueprint with 200, which is outside this rule; each under 10 percent for this rule.",
+      "threads": []
+    }
+  ]
+}
