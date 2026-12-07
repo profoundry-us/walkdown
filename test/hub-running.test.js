@@ -625,6 +625,32 @@ test('a start keeps its leader start time as the system reports it, and a stop b
   assert.equal(stopped.how, 'signal');
 });
 
+test('a start that puts its server in the background and exits is still stopped by signal @rule:hub.running.stops-only-its-own', async () => {
+  // `bin/dev` that ends in `&`: the shell walkdown ran is gone, and its
+  // server lives on in the group that shell led. The group is still ours.
+  const { home, hub, serve, port } = await fresh();
+  hub.setCommands('shop', { start: `${serve} &` });
+  hub.confirm('shop');
+  const started = await hub.start('shop', { wait: 5000 });
+  assert.equal(started.up, true);
+  const record = JSON.parse(readFileSync(runRecord(home), 'utf8'));
+  await eventually(() => {
+    try {
+      process.kill(record.pid, 0);
+      return false;
+    } catch {
+      return true;
+    }
+  });
+  assert.equal(groupAlive(record.pid), true, 'the group outlives the shell that led it');
+  const stopped = await hub.stop('shop', { wait: 5000 });
+  assert.equal(stopped.stopped, true);
+  assert.equal(stopped.how, 'signal');
+  // The port closes a moment before the process is gone.
+  assert.equal(await eventually(() => !groupAlive(record.pid)), true);
+  assert.ok(port);
+});
+
 test('the commands a refused stop offers quote the name for a shell @rule:hub.running.stops-only-its-own', async () => {
   const { home, folder } = await fresh({ apps: 0 });
   const hub = createHub({ home, shell: SHELL, probe: { listening: () => [] } });

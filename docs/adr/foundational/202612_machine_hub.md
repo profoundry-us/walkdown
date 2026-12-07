@@ -203,9 +203,11 @@ this machine from outside reaches nothing. A page from an origin the hub does no
 serve is refused, reads included. A page under review belongs to one project: a
 blueprint's own host, and the loopback address of each of its targets, is a page of
 the project the registry puts that blueprint in. Such a page reads the end of its own
-project's output and starts or stops its own project, and is refused any other. An
-app under review is HTML an agent wrote, and the log of the project beside it may
-print that project's secrets. Two things are let in on purpose and are weaker than
+project's output and starts or stops its own project, and is refused any other. It
+still reads the list of projects and their ports, and another project's commands
+are left out of what it is given. An app under review is HTML an agent wrote, and
+the log of the project beside it, or its start command, may hold that project's
+secrets. Two things are let in on purpose and are weaker than
 the rest. Any browser extension's page may ask for a start or a stop of any confirmed
 command, because the panel is delivered as one. And the server's own address, which
 is where the panel is served, reaches every project. Confirming again after a command
@@ -223,7 +225,11 @@ program that took the port is not handed it. Every write to `hub.yml` takes a lo
 beside it, and a claim picks its ports inside that lock, so two worktrees that ask
 at the same moment get different ports. And a stop signals a process group only
 when its leader started at the time the hub recorded, so a process id the system
-has since given to something else is never signalled.
+has since given to something else is never signalled. A start command that ends in
+`&` leaves its servers running in a group whose leader has exited. That group is
+still the one the start made, because the system gives its number to no new process
+while it lives, so it is stopped, and a start is not judged until what it ran has
+come up or is all gone.
 
 This keeps a web page out, and a cloned repository. It does not keep out a program
 running as the person, which can read the token and write `hub.yml` itself. An

@@ -3,7 +3,7 @@
  * Each test names the rule it checks with an @rule: tag, where one fits.
  */
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import {
   existsSync,
   mkdirSync,
@@ -143,4 +143,26 @@ test('a test home stays a test home when HOME is a temporary folder too', () => 
     encoding: 'utf8',
   });
   assert.deepEqual(JSON.parse(out), [true, '4781']);
+});
+
+test('a seam that is set and ignored says so once, on stderr', () => {
+  const probe = [
+    "import { testSeam } from './lib/machine-hub.js';",
+    "const a = testSeam('WALKDOWN_HUB_PORT');",
+    "const b = testSeam('WALKDOWN_HUB_PORT');",
+    'console.log(JSON.stringify([a ?? null, b ?? null]));',
+  ].join('\n');
+  const repo = dirname(dirname(fileURLToPath(import.meta.url)));
+  // A home that is not temporary, and is never made: the seam only reads the environment.
+  const real = join(homedir(), '.walkdown-inTestHome-probe-never-created');
+  const ran = spawnSync(process.execPath, ['--input-type=module', '-e', probe], {
+    cwd: repo,
+    env: { ...process.env, WALKDOWN_HOME: real, WALKDOWN_HUB_PORT: '4781' },
+    encoding: 'utf8',
+  });
+  assert.deepEqual(JSON.parse(ran.stdout), [null, null]);
+  const said = ran.stderr.match(/WALKDOWN_HUB_PORT is set and was ignored/g) ?? [];
+  assert.equal(said.length, 1, ran.stderr);
+  assert.match(ran.stderr, /WALKDOWN_HOME is not a temporary folder/);
+  assert.equal(existsSync(real), false);
 });

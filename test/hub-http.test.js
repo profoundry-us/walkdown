@@ -552,6 +552,15 @@ test(`a page under review reads the output of, starts and stops only its own pro
     // The lists are read as they were.
     for (const path of ['hub', 'ports', 'standard', 'projects', 'projects/blog'])
       assert.equal((await ask('GET', `/hub/api/${path}`, { origin })).status, 200, path);
+    // But another project's commands are not in them: only its own.
+    const one = await ask('GET', '/hub/api/projects/blog', { origin });
+    assert.equal(one.body.project.commands, null, `${origin} blog alone`);
+    assert.equal(one.body.project.commandsWithheld, true);
+    const all = await ask('GET', '/hub/api/projects', { origin });
+    const listed = Object.fromEntries(all.body.projects.map((p) => [p.name, p]));
+    assert.equal(listed.blog.commands, null, `${origin} blog in the list`);
+    assert.ok(listed.shop.commands?.start, `${origin} still reads shop's own commands`);
+    assert.ok(Array.isArray(listed.blog.apps), 'and still sees its apps');
   }
   assert.equal(existsSync(join(home, 'hub', 'run', 'blog.json')), false, 'nothing of blog ran');
 

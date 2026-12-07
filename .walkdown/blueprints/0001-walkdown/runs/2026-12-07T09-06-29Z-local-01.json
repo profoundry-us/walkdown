@@ -1,0 +1,61 @@
+{
+  "run_id": "2026-12-07T09-06-29Z-local-01",
+  "created": "2026-12-07T09:06:29Z",
+  "actor": "topher",
+  "kind": "checks",
+  "target": "local",
+  "base_url": "http://localhost:4700",
+  "git_sha": "bed3175a-dirty",
+  "tree_hash": "sha256:56e5c27478d0",
+  "spec_hash": "sha256:abf3c8989a85",
+  "results": [
+    {
+      "rule": "panel.apps.offer-to-start",
+      "status": "pass",
+      "statement_hash": "sha256:3c233b812ca9",
+      "duration_ms": 2443,
+      "checks": [
+        "checks/app-start.spec.js:47"
+      ]
+    },
+    {
+      "rule": "panel.apps.unconfirmed-sends-to-the-hub",
+      "status": "pass",
+      "statement_hash": "sha256:4fc2af892ff4",
+      "duration_ms": 4249,
+      "checks": [
+        "checks/app-start.spec.js:110",
+        "checks/app-start.spec.js:237"
+      ]
+    },
+    {
+      "rule": "panel.apps.failed-start-shows-output",
+      "status": "pass",
+      "statement_hash": "sha256:9c6186d039be",
+      "duration_ms": 4163,
+      "checks": [
+        "checks/app-start.spec.js:176"
+      ]
+    },
+    {
+      "rule": "hubpage.list.one-page",
+      "status": "pass",
+      "statement_hash": "sha256:bfff7d469985",
+      "duration_ms": 6437,
+      "checks": [
+        "checks/hub-page.spec.js:49"
+      ]
+    },
+    {
+      "rule": "hubpage.commands.confirm-start-stop",
+      "status": "pass",
+      "statement_hash": "sha256:8c531368f885",
+      "duration_ms": 18318,
+      "checks": [
+        "checks/hub-page.spec.js:194",
+        "checks/hub-page.spec.js:360",
+        "checks/hub-page.spec.js:403"
+      ]
+    }
+  ]
+}
