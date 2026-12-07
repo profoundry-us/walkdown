@@ -33,6 +33,15 @@ import { CHECKSPACE, HOME } from './checkspace.mjs';
  * address that really served it and can be asserted.
  */
 const DECLARED_ORIGIN = new URL(DECLARED).origin;
+/*
+ * And where the panel frames walkdown's own app side now: its own pages, on
+ * this run's server, at the copy's own host name. The blueprint's `local`
+ * target is `served_by: walkdown` (ADR 0019 §2), so the app is wherever the
+ * answering walkdown is, and the declared address above is only what a run
+ * records. Still the server this run started - the same port - so n-0112's
+ * point stands: nothing off this run is ever framed.
+ */
+const OWN_APP = `http://0001-cs-blueprint.walkdown.localhost:${new URL(WD_ORIGIN).port}`;
 // A one-pixel PNG, for a check that needs a picture and not what is in it.
 const PICTURE = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
@@ -815,16 +824,17 @@ test('put away, the badge still crosses between the design and what shipped', {
    * origin is what keeps that from drifting back unnoticed.
    */
   await expect
-    .poll(() => page.frames().some((f) => f.url().startsWith(`${WD_ORIGIN}/as-built/`)), {
+    .poll(() => page.frames().some((f) => f.url().startsWith(`${OWN_APP}/as-built/`)), {
       message: 'the app surface is the walkdown this run started',
       timeout: 10000,
     })
     .toBe(true);
   for (const f of page.frames())
     if (f !== page.mainFrame() && /^https?:/.test(f.url()))
-      expect(f.url().startsWith(WD_ORIGIN), `a surface off this run's server: ${f.url()}`).toBe(
-        true,
-      );
+      expect(
+        [WD_ORIGIN, OWN_APP].some((o) => f.url().startsWith(o)),
+        `a surface off this run's server: ${f.url()}`,
+      ).toBe(true);
 
   // Crossing did not cost re-opening the panel.
   await expect(page.getByText('WALKDOWN', { exact: true })).toBeVisible();
@@ -1209,12 +1219,9 @@ test('the screen picker opens over the design, not underneath it', {
   // surface resolves against the served target's base_url, and matching on
   // the path alone was satisfied by a stranger's server on 4700 (n-0112).
   await expect
-    .poll(
-      () => page.frames().some((f) => f.url().startsWith(`${WD_ORIGIN}/as-built/review.html`)),
-      {
-        timeout: 10000,
-      },
-    )
+    .poll(() => page.frames().some((f) => f.url().startsWith(`${OWN_APP}/as-built/review.html`)), {
+      timeout: 10000,
+    })
     .toBe(true);
   await page.waitForLoadState('networkidle');
 
@@ -1358,7 +1365,7 @@ test('a screen picked by hand stays picked after the frame lands on it', {
   // choice survives the landing rather than being reset by it (n-0098).
   await expect
     .poll(
-      () => page.frames().some((f) => f.url().startsWith(`${WD_ORIGIN}/as-built/rule-detail.html`)),
+      () => page.frames().some((f) => f.url().startsWith(`${OWN_APP}/as-built/rule-detail.html`)),
       { timeout: 10000 },
     )
     .toBe(true);
@@ -3512,7 +3519,7 @@ test("walkdown's own address keeps the blueprint and the page, so a reload comes
   await page.getByTestId('panel.screens-list').locator('[data-screen="rule-detail"]').click();
   await expect
     .poll(() => decodeURIComponent(new URL(page.url()).hash.slice(1)), { timeout: 10000 })
-    .toMatch(new RegExp(`^${WD_ORIGIN}/as-built/rule-detail.html`));
+    .toMatch(new RegExp(`^${OWN_APP}/as-built/rule-detail.html`));
 
   // Reload: no chooser, the same board, the frame on the same page.
   await page.reload();
@@ -3520,7 +3527,7 @@ test("walkdown's own address keeps the blueprint and the page, so a reload comes
   await expect(page.getByTestId('panel.project')).not.toContainText('Pick a project');
   await expect
     .poll(
-      () => page.frames().some((f) => f.url().startsWith(`${WD_ORIGIN}/as-built/rule-detail.html`)),
+      () => page.frames().some((f) => f.url().startsWith(`${OWN_APP}/as-built/rule-detail.html`)),
       {
         timeout: 10000,
       },
@@ -3555,24 +3562,18 @@ test("walkdown's own address keeps the blueprint and the page, so a reload comes
   await page.goto(`${WD_ORIGIN}/?bp=blueprint`);
   await expect(page.getByTestId('panel.bar')).toBeVisible();
   await expect
-    .poll(
-      () => page.frames().some((f) => f.url().startsWith(`${WD_ORIGIN}/as-built/review.html`)),
-      {
-        timeout: 10000,
-      },
-    )
+    .poll(() => page.frames().some((f) => f.url().startsWith(`${OWN_APP}/as-built/review.html`)), {
+      timeout: 10000,
+    })
     .toBe(true);
   await expect
     .poll(() => decodeURIComponent(new URL(page.url()).hash.slice(1)))
-    .toMatch(new RegExp(`^${WD_ORIGIN}/as-built/review.html`));
+    .toMatch(new RegExp(`^${OWN_APP}/as-built/review.html`));
   await page.reload();
   await expect
-    .poll(
-      () => page.frames().some((f) => f.url().startsWith(`${WD_ORIGIN}/as-built/review.html`)),
-      {
-        timeout: 10000,
-      },
-    )
+    .poll(() => page.frames().some((f) => f.url().startsWith(`${OWN_APP}/as-built/review.html`)), {
+      timeout: 10000,
+    })
     .toBe(true);
 
   // A blueprint this server does not have is dropped from the address too,
@@ -4894,7 +4895,7 @@ test('the screen picker offers a storyboard of kept pictures, and remembers the 
   await expect(list).toBeHidden();
   await expect
     .poll(
-      () => page.frames().some((f) => f.url().startsWith(`${WD_ORIGIN}/as-built/rule-detail.html`)),
+      () => page.frames().some((f) => f.url().startsWith(`${OWN_APP}/as-built/rule-detail.html`)),
       { timeout: 10000 },
     )
     .toBe(true);

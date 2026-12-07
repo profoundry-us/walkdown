@@ -24,6 +24,10 @@ runner:
   targets:
     local:
       base_url: http://localhost:4700   # the review page is walkdown's own UI
+      # The app is this blueprint's own pages on whichever walkdown answers,
+      # framed at <id>.walkdown.localhost:<port> (ADR 0019 §2). base_url stays
+      # as the place verdicts were recorded against.
+      served_by: walkdown
 
 prototype:
   root: prototype/                      # wireframe mockups of the panel

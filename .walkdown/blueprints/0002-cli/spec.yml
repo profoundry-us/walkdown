@@ -34,6 +34,8 @@ runner:
       # (status matches by base_url). `walkdown serve` also draws the CLI's
       # screens, so this is where they are looked at.
       base_url: http://localhost:4700
+      # Framed at this blueprint's own host on the walkdown answering (ADR 0019 §2).
+      served_by: walkdown
 
 # What each command should print, as the design agent drew it: a page per
 # screen in the same terminal frame the as-built uses (tools/cli-captures.mjs

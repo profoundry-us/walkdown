@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { parseArgs } from 'node:util';
 import { collectRules, excuseFor, signoffList, verifyList } from '../../lib/blueprint.js';
+import { targetAddress } from '../../lib/blueprint-host.js';
 import { formatHash, specHash } from '../../lib/hash.js';
 import { gitSha, treeHash } from '../../lib/run-record.js';
 import { screenFlow } from '../../lib/status.js';
@@ -95,7 +96,16 @@ export function run(args) {
     String(
       4730 + (Number.parseInt(createHash('sha1').update(id).digest('hex').slice(0, 8), 16) % 60),
     );
-  const appUrl = (s) => (s.app?.path && baseUrl ? baseUrl + s.app.path : null);
+  /*
+   * Where a screen's app is LOADED, which is not always the `base_url` above:
+   * a target `served_by: walkdown` is this blueprint's own host on the server
+   * named by `serve` (ADR 0019 §2). `base_url` stays what the record carries.
+   */
+  const appBase = targetAddress(config?.runner?.targets?.[values.target], {
+    id: blueprint.at?.id ?? null,
+    port: new URL(serve).port || null,
+  });
+  const appUrl = (s) => (s.app?.path && appBase ? appBase + s.app.path : null);
   /*
    * A screen has up to two designs (ADR 0015 §2): the accepted one, and the
    * version a live design request proposes, which `readDesigns` derives. The

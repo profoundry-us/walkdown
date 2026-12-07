@@ -44,7 +44,12 @@
    */
   const asked = decodeURIComponent(location.hash.slice(1));
   const params = new URLSearchParams(location.search);
-  const bp = params.get('bp') ?? '';
+  /*
+   * Opened at a blueprint's own host (ADR 0019 §2), the server writes that
+   * blueprint's ID into `named`, and the host names it as `?bp=` would.
+   */
+  const named = '__HOST_BP__';
+  const bp = params.get('bp') ?? (named.startsWith('__HOST') ? '' : named);
   /*
    * And what to open once the board is up: `?rule=<id>` lands on that rule's
    * detail, `?thread=<id>` on that thread - the address a link from outside
